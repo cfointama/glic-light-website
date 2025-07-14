@@ -48,23 +48,23 @@ const Footer = () => {
             <div className="space-y-2 text-muted-foreground">
               <div className="flex items-center space-x-2">
                 <MapPin className="h-4 w-4 text-primary" />
-                <span>123 Faith Avenue, City, State 12345</span>
+                <span>7221 American Way, Dallas, TX 75237</span>
               </div>
               <div className="flex items-center space-x-2">
                 <Phone className="h-4 w-4 text-primary" />
-                <span>(555) 123-4567</span>
+                <span>(682) 777-3470 / (972) 607-5234</span>
               </div>
             </div>
             
             {/* Social Media */}
             <div className="flex space-x-4 pt-2">
-              <a href="#" className="text-muted-foreground hover:text-primary divine-transition">
+              <a href="https://www.facebook.com/glicdallas" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary divine-transition">
                 <Facebook className="h-5 w-5" />
               </a>
-              <a href="#" className="text-muted-foreground hover:text-primary divine-transition">
+              <a href="https://www.youtube.com/@glicdallas" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary divine-transition">
                 <Youtube className="h-5 w-5" />
               </a>
-              <a href="#" className="text-muted-foreground hover:text-primary divine-transition">
+              <a href="https://www.instagram.com/glicfamily" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary divine-transition">
                 <Instagram className="h-5 w-5" />
               </a>
             </div>

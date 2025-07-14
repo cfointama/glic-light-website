@@ -46,7 +46,7 @@ const Contact = () => {
                         </div>
                         <div>
                           <h3 className="font-semibold text-foreground">Address</h3>
-                          <p className="text-muted-foreground">123 Faith Avenue<br />City, State 12345</p>
+                          <p className="text-muted-foreground">7221 American Way<br />Dallas, TX 75237</p>
                         </div>
                       </div>
                     </CardContent>
@@ -60,9 +60,9 @@ const Contact = () => {
                         </div>
                         <div>
                           <h3 className="font-semibold text-foreground">Phone</h3>
-                          <p className="text-muted-foreground">(555) 123-4567</p>
+                          <p className="text-muted-foreground">(682) 777-3470<br />(972) 607-5234</p>
                           <a 
-                            href="https://wa.me/15551234567" 
+                            href="https://wa.me/16827773470" 
                             className="text-primary hover:underline flex items-center gap-1 mt-1"
                           >
                             <MessageSquare className="h-4 w-4" />
@@ -81,7 +81,7 @@ const Contact = () => {
                         </div>
                         <div>
                           <h3 className="font-semibold text-foreground">Email</h3>
-                          <p className="text-muted-foreground">info@glic.org</p>
+                          <p className="text-muted-foreground">info@globallightchurch.org</p>
                         </div>
                       </div>
                     </CardContent>
@@ -174,7 +174,7 @@ const Contact = () => {
                     <MapPin className="h-16 w-16 text-primary mx-auto mb-4" />
                     <h3 className="text-xl font-semibold text-foreground mb-2">Interactive Map</h3>
                     <p className="text-muted-foreground">
-                      123 Faith Avenue, City, State 12345
+                      7221 American Way, Dallas, TX 75237
                     </p>
                     <Button className="mt-4" variant="outline">
                       Open in Google Maps

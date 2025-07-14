@@ -58,13 +58,13 @@ const Navbar = () => {
 
           {/* Social Icons */}
           <div className="hidden lg:flex items-center space-x-4">
-            <a href="#" className="text-muted-foreground hover:text-primary divine-transition">
+            <a href="https://www.facebook.com/glicdallas" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary divine-transition">
               <Facebook className="h-5 w-5" />
             </a>
-            <a href="#" className="text-muted-foreground hover:text-primary divine-transition">
+            <a href="https://www.youtube.com/@glicdallas" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary divine-transition">
               <Youtube className="h-5 w-5" />
             </a>
-            <a href="#" className="text-muted-foreground hover:text-primary divine-transition">
+            <a href="https://www.instagram.com/glicfamily" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary divine-transition">
               <Instagram className="h-5 w-5" />
             </a>
           </div>
@@ -108,13 +108,13 @@ const Navbar = () => {
                 </Button>
               </div>
               <div className="flex items-center justify-center space-x-6 pt-4">
-                <a href="#" className="text-muted-foreground hover:text-primary divine-transition">
+                <a href="https://www.facebook.com/glicdallas" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary divine-transition">
                   <Facebook className="h-5 w-5" />
                 </a>
-                <a href="#" className="text-muted-foreground hover:text-primary divine-transition">
+                <a href="https://www.youtube.com/@glicdallas" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary divine-transition">
                   <Youtube className="h-5 w-5" />
                 </a>
-                <a href="#" className="text-muted-foreground hover:text-primary divine-transition">
+                <a href="https://www.instagram.com/glicfamily" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary divine-transition">
                   <Instagram className="h-5 w-5" />
                 </a>
               </div>
