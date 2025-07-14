@@ -39,7 +39,7 @@ const Index = () => {
                 <Card className="spiritual-card relative">
                   <CardContent className="p-8 text-center">
                     <img 
-                      src="/lovable-uploads/d8478321-95a6-4c4c-a7dd-d171f2a07b3f.png" 
+                      src="/lovable-uploads/cb04a7c5-2947-4332-a8f3-ed9f3321f84f.png" 
                       alt="Global Light International Church" 
                       className="w-32 h-32 mx-auto mb-6 rounded-full object-cover"
                     />

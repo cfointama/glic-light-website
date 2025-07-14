@@ -23,7 +23,7 @@ const Navbar = () => {
           <div className="flex items-center">
             <NavLink to="/" className="flex items-center space-x-3">
               <img 
-                src="/lovable-uploads/d8478321-95a6-4c4c-a7dd-d171f2a07b3f.png" 
+                src="/lovable-uploads/cb04a7c5-2947-4332-a8f3-ed9f3321f84f.png" 
                 alt="Global Light International Church" 
                 className="h-12 w-12 rounded-full object-cover"
               />
