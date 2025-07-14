@@ -9,7 +9,7 @@ const Footer = () => {
           <div className="space-y-4">
             <div className="flex items-center space-x-3">
               <img 
-                src="/lovable-uploads/498cd6f8-1207-40af-9344-dc419fb54f30.png" 
+                src="/lovable-uploads/d8478321-95a6-4c4c-a7dd-d171f2a07b3f.png" 
                 alt="Global Light International Church" 
                 className="h-10 w-auto"
               />
