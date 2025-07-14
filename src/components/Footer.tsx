@@ -11,7 +11,7 @@ const Footer = () => {
               <img 
                 src="/lovable-uploads/d8478321-95a6-4c4c-a7dd-d171f2a07b3f.png" 
                 alt="Global Light International Church" 
-                className="h-10 w-auto"
+                className="h-10 w-10 rounded-full object-cover"
               />
               <div>
                 <h3 className="text-lg font-bold text-primary">GLIC</h3>

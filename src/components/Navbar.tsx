@@ -25,7 +25,7 @@ const Navbar = () => {
               <img 
                 src="/lovable-uploads/d8478321-95a6-4c4c-a7dd-d171f2a07b3f.png" 
                 alt="Global Light International Church" 
-                className="h-12 w-auto"
+                className="h-12 w-12 rounded-full object-cover"
               />
               <div className="hidden sm:block">
                 <h1 className="text-xl font-bold text-primary">GLIC</h1>
