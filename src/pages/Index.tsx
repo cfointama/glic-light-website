@@ -13,8 +13,22 @@ const Index = () => {
       
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="hero-gradient text-white py-32">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="relative text-white py-32 overflow-hidden">
+          {/* Video Background */}
+          <video 
+            className="absolute inset-0 w-full h-full object-cover z-0"
+            autoPlay
+            muted
+            loop
+            playsInline
+          >
+            <source src="/glicvideo.mp4" type="video/mp4" />
+          </video>
+          
+          {/* Overlay for better text readability */}
+          <div className="absolute inset-0 bg-black/40 z-10"></div>
+          
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               <div>
                 <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
