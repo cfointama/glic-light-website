@@ -9,33 +9,63 @@ const Sermons = () => {
   const sermons = [
     {
       id: 1,
-      title: "Walking in God's Light",
-      pastor: "Pastor Smith",
-      date: "December 15, 2024",
-      series: "Light of the World",
-      videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+      title: "Starting Strong: God's Purpose for 2025",
+      pastor: "Pastor David Williams",
+      date: "January 12, 2025",
+      series: "New Beginnings",
+      videoUrl: "https://www.youtube.com/embed/WKGvIdPzTNg",
       audioUrl: "#",
-      thumbnail: "/placeholder.svg"
+      thumbnail: "/lovable-uploads/cb04a7c5-2947-4332-a8f3-ed9f3321f84f.png"
     },
     {
       id: 2,
-      title: "The Power of Faith",
-      pastor: "Pastor Johnson",
-      date: "December 8, 2024",
-      series: "Faith Foundations",
-      videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+      title: "The Light That Overcomes Darkness",
+      pastor: "Pastor Sarah Johnson",
+      date: "January 5, 2025",
+      series: "Light of the World",
+      videoUrl: "https://www.youtube.com/embed/4r00ocsqSP8",
       audioUrl: "#",
-      thumbnail: "/placeholder.svg"
+      thumbnail: "/lovable-uploads/cb04a7c5-2947-4332-a8f3-ed9f3321f84f.png"
     },
     {
       id: 3,
-      title: "Grace Abundant",
-      pastor: "Pastor Smith",
-      date: "December 1, 2024",
-      series: "Amazing Grace",
-      videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+      title: "Faith for the Journey Ahead",
+      pastor: "Pastor David Williams",
+      date: "December 29, 2024",
+      series: "Year End Reflections",
+      videoUrl: "https://www.youtube.com/embed/2ymxiODczIw",
       audioUrl: "#",
-      thumbnail: "/placeholder.svg"
+      thumbnail: "/lovable-uploads/cb04a7c5-2947-4332-a8f3-ed9f3321f84f.png"
+    },
+    {
+      id: 4,
+      title: "Christmas Message: The Prince of Peace",
+      pastor: "Pastor David Williams",
+      date: "December 22, 2024",
+      series: "Christmas Hope",
+      videoUrl: "https://www.youtube.com/embed/1choBo3YtW0",
+      audioUrl: "#",
+      thumbnail: "/lovable-uploads/cb04a7c5-2947-4332-a8f3-ed9f3321f84f.png"
+    },
+    {
+      id: 5,
+      title: "Preparing Our Hearts for Christ",
+      pastor: "Pastor Sarah Johnson",
+      date: "December 15, 2024",
+      series: "Advent Season",
+      videoUrl: "https://www.youtube.com/embed/VonH-J-dy8c",
+      audioUrl: "#",
+      thumbnail: "/lovable-uploads/cb04a7c5-2947-4332-a8f3-ed9f3321f84f.png"
+    },
+    {
+      id: 6,
+      title: "Walking in Divine Purpose",
+      pastor: "Pastor Michael Thompson",
+      date: "December 8, 2024",
+      series: "Purpose Driven Life",
+      videoUrl: "https://www.youtube.com/embed/lV_-n2NvCjQ",
+      audioUrl: "#",
+      thumbnail: "/lovable-uploads/cb04a7c5-2947-4332-a8f3-ed9f3321f84f.png"
     }
   ];
 
@@ -160,10 +190,10 @@ const Sermons = () => {
               <Card className="spiritual-card">
                 <CardContent className="p-8">
                   <Badge className="mb-4 bg-primary text-primary-foreground">Current Series</Badge>
-                  <h3 className="text-3xl font-bold mb-4 text-foreground">Light of the World</h3>
+                  <h3 className="text-3xl font-bold mb-4 text-foreground">New Beginnings</h3>
                   <p className="text-muted-foreground text-lg mb-6">
-                    Discover how Jesus calls us to be the light in a dark world. This series explores 
-                    what it means to live as children of light and impact our communities.
+                    Start the year strong with God's purpose and plan for your life. This series explores 
+                    how to align your goals with God's will and step into His divine purpose for 2025.
                   </p>
                   <Button className="divine-button">
                     View All Messages
@@ -173,14 +203,14 @@ const Sermons = () => {
 
               <Card className="spiritual-card">
                 <CardContent className="p-8">
-                  <Badge className="mb-4" variant="outline">Upcoming Series</Badge>
-                  <h3 className="text-3xl font-bold mb-4 text-foreground">New Year, New Hope</h3>
+                  <Badge className="mb-4" variant="outline">Previous Series</Badge>
+                  <h3 className="text-3xl font-bold mb-4 text-foreground">Light of the World</h3>
                   <p className="text-muted-foreground text-lg mb-6">
-                    Starting January 2025, join us for a powerful series about God's promises 
-                    for renewal, restoration, and fresh hope in the new year.
+                    Discover how Jesus calls us to be the light in a dark world. This completed series explores 
+                    what it means to live as children of light and impact our communities.
                   </p>
                   <Button variant="outline">
-                    Learn More
+                    View All Messages
                   </Button>
                 </CardContent>
               </Card>
