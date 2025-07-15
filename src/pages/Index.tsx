@@ -41,7 +41,7 @@ const Index = () => {
           {/* Overlay for better text readability */}
           <div className="absolute inset-0 bg-black/40 z-10"></div>
           
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
+          <div className="content-wrapper relative z-20">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               <div>
                 <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
@@ -65,9 +65,11 @@ const Index = () => {
                 <div className="absolute inset-0 bg-primary/20 rounded-3xl blur-3xl glow-pulse"></div>
                 <div className="absolute -top-4 -left-4 w-8 h-8 bg-primary/30 rounded-full blur-sm glow-pulse"></div>
                 <div className="absolute -bottom-2 -right-2 w-6 h-6 bg-accent/40 rounded-full blur-sm glow-pulse animation-delay-1000"></div>
-                <Card className="spiritual-card relative rounded-full mx-4">
+                <Card className="flowing-container relative mx-4">
                   <CardContent className="p-8 text-center">
-                    <img src="/lovable-uploads/cb04a7c5-2947-4332-a8f3-ed9f3321f84f.png" alt="Global Light International Church" className="w-32 h-32 mx-auto mb-6 rounded-full object-cover" />
+                    <div className="video-story-container mb-6">
+                      <img src="/lovable-uploads/cb04a7c5-2947-4332-a8f3-ed9f3321f84f.png" alt="Global Light International Church" className="w-full h-full object-cover rounded-2xl" />
+                    </div>
                     <h3 className="text-2xl font-bold mb-4 text-foreground">Join Us This Sunday</h3>
                     <div className="space-y-2 text-muted-foreground">
                       <div className="flex items-center justify-center gap-2">
@@ -87,23 +89,25 @@ const Index = () => {
         </section>
 
         {/* Welcome Message */}
-        <section className="py-20 spiritual-gradient">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <Badge className="mb-6 bg-primary text-primary-foreground text-lg px-4 py-2">Welcome Home</Badge>
-            <h2 className="text-4xl md:text-5xl font-bold mb-8 text-foreground">
-              You Belong Here
-            </h2>
-            <p className="text-xl text-muted-foreground leading-relaxed">
-              At Global Light International Church, we believe that every person is created with a divine purpose. 
-              Whether you're taking your first steps of faith or have been walking with God for years, 
-              our church family is here to welcome you, support you, and help you grow in your journey with Christ.
-            </p>
+        <section className="py-20 abstract-section spiritual-gradient">
+          <div className="content-wrapper text-center">
+            <div className="curved-container p-12 max-w-4xl mx-auto">
+              <Badge className="mb-6 bg-primary text-primary-foreground text-lg px-4 py-2">Welcome Home</Badge>
+              <h2 className="text-4xl md:text-5xl font-bold mb-8 text-foreground">
+                You Belong Here
+              </h2>
+              <p className="text-xl text-muted-foreground leading-relaxed">
+                At Global Light International Church, we believe that every person is created with a divine purpose. 
+                Whether you're taking your first steps of faith or have been walking with God for years, 
+                our church family is here to welcome you, support you, and help you grow in your journey with Christ.
+              </p>
+            </div>
           </div>
         </section>
 
         {/* Quick Actions */}
-        <section className="py-20 bg-background">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="py-20 diagonal-section bg-background">
+          <div className="content-wrapper">
             <div className="text-center mb-16">
               <h2 className="text-4xl font-bold mb-6 text-foreground">Get Connected</h2>
               <p className="text-xl text-muted-foreground">
@@ -111,13 +115,16 @@ const Index = () => {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <Card className="spiritual-card group hover:scale-105 divine-transition">
+            <div className="storytelling-grid">
+              <Card className="organic-card group">
                 <CardContent className="p-8 text-center">
-                  <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6 group-hover:glow-effect divine-transition">
+                  <div className="hexagon-container w-16 h-16 bg-primary mx-auto mb-6 flex items-center justify-center group-hover:glow-effect divine-transition">
                     <Play className="h-8 w-8 text-primary-foreground" />
                   </div>
                   <h3 className="text-2xl font-semibold mb-4 text-foreground">Latest Sermons</h3>
+                  <div className="video-story-container mb-6">
+                    <img src="/lovable-uploads/cb04a7c5-2947-4332-a8f3-ed9f3321f84f.png" alt="Sermon Preview" className="w-full h-full object-cover rounded-2xl" />
+                  </div>
                   <p className="text-muted-foreground mb-6">
                     Be inspired by God's word through our weekly messages and sermon series.
                   </p>
@@ -127,12 +134,15 @@ const Index = () => {
                 </CardContent>
               </Card>
 
-              <Card className="spiritual-card group hover:scale-105 divine-transition">
+              <Card className="organic-card group">
                 <CardContent className="p-8 text-center">
-                  <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6 group-hover:glow-effect divine-transition">
+                  <div className="hexagon-container w-16 h-16 bg-primary mx-auto mb-6 flex items-center justify-center group-hover:glow-effect divine-transition">
                     <Calendar className="h-8 w-8 text-primary-foreground" />
                   </div>
                   <h3 className="text-2xl font-semibold mb-4 text-foreground">Upcoming Events</h3>
+                  <div className="video-story-container mb-6">
+                    <img src="/lovable-uploads/883b8ed3-dc12-4239-87db-21f571c4f8cd.png" alt="Event Preview" className="w-full h-full object-cover rounded-2xl" />
+                  </div>
                   <p className="text-muted-foreground mb-6">
                     Join us for special events, community gatherings, and fellowship opportunities.
                   </p>
@@ -142,12 +152,15 @@ const Index = () => {
                 </CardContent>
               </Card>
 
-              <Card className="spiritual-card group hover:scale-105 divine-transition">
+              <Card className="organic-card group">
                 <CardContent className="p-8 text-center">
-                  <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6 group-hover:glow-effect divine-transition">
+                  <div className="hexagon-container w-16 h-16 bg-primary mx-auto mb-6 flex items-center justify-center group-hover:glow-effect divine-transition">
                     <Heart className="h-8 w-8 text-primary-foreground" />
                   </div>
                   <h3 className="text-2xl font-semibold mb-4 text-foreground">Give & Support</h3>
+                  <div className="video-story-container mb-6">
+                    <img src="/lovable-uploads/d8478321-95a6-4c4c-a7dd-d171f2a07b3f.png" alt="Give Preview" className="w-full h-full object-cover rounded-2xl" />
+                  </div>
                   <p className="text-muted-foreground mb-6">
                     Partner with us in advancing God's kingdom through your generous giving.
                   </p>
@@ -161,8 +174,8 @@ const Index = () => {
         </section>
 
         {/* Mission Statement */}
-        <section className="py-20 spiritual-gradient">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="py-20 wave-section spiritual-gradient">
+          <div className="content-wrapper">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               <div>
                 <Badge className="mb-4 bg-primary text-primary-foreground">Our Mission</Badge>
@@ -177,10 +190,10 @@ const Index = () => {
                 </Button>
               </div>
 
-              <Card className="spiritual-card">
+              <Card className="flowing-container">
                 <CardContent className="p-8">
                   <div className="text-center mb-6">
-                    <div className="w-20 h-20 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                    <div className="hexagon-container w-20 h-20 bg-primary mx-auto mb-4 flex items-center justify-center">
                       <Users className="h-10 w-10 text-primary-foreground" />
                     </div>
                     <h3 className="text-2xl font-bold text-foreground">Join Our Family</h3>
@@ -219,8 +232,8 @@ const Index = () => {
         </section>
 
         {/* Service Times */}
-        <section className="py-20 bg-background">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="py-20 layered-section bg-background">
+          <div className="content-wrapper">
             <div className="text-center mb-16">
               <h2 className="text-4xl font-bold mb-6 text-foreground">Join Us for Worship</h2>
               <p className="text-xl text-muted-foreground">
@@ -229,9 +242,9 @@ const Index = () => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <Card className="spiritual-card text-center">
+              <Card className="curved-container text-center">
                 <CardContent className="p-8">
-                  <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
+                  <div className="hexagon-container w-16 h-16 bg-primary mx-auto mb-6 flex items-center justify-center">
                     <Clock className="h-8 w-8 text-primary-foreground" />
                   </div>
                   <h3 className="text-2xl font-semibold mb-4 text-foreground">Sunday Worship</h3>
@@ -240,9 +253,9 @@ const Index = () => {
                 </CardContent>
               </Card>
 
-              <Card className="spiritual-card text-center">
+              <Card className="curved-container text-center">
                 <CardContent className="p-8">
-                  <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
+                  <div className="hexagon-container w-16 h-16 bg-primary mx-auto mb-6 flex items-center justify-center">
                     <span className="text-2xl text-primary-foreground">🙏</span>
                   </div>
                   <h3 className="text-2xl font-semibold mb-4 text-foreground">Wednesday Prayer</h3>
@@ -251,9 +264,9 @@ const Index = () => {
                 </CardContent>
               </Card>
 
-              <Card className="spiritual-card text-center">
+              <Card className="curved-container text-center">
                 <CardContent className="p-8">
-                  <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
+                  <div className="hexagon-container w-16 h-16 bg-primary mx-auto mb-6 flex items-center justify-center">
                     <Users className="h-8 w-8 text-primary-foreground" />
                   </div>
                   <h3 className="text-2xl font-semibold mb-4 text-foreground">Friday Youth</h3>

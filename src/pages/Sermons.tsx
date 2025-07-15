@@ -75,18 +75,20 @@ const Sermons = () => {
       
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="hero-gradient text-white py-20">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">Sermons</h1>
-            <p className="text-xl md:text-2xl opacity-90">
-              Be inspired by God's word through our weekly messages
-            </p>
+        <section className="hero-gradient text-white py-20 abstract-section">
+          <div className="content-wrapper text-center">
+            <div className="curved-container p-12 max-w-4xl mx-auto">
+              <h1 className="text-4xl md:text-6xl font-bold mb-6">Sermons</h1>
+              <p className="text-xl md:text-2xl opacity-90">
+                Be inspired by God's word through our weekly messages
+              </p>
+            </div>
           </div>
         </section>
 
         {/* Latest Sermon */}
-        <section className="py-20 bg-background">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="py-20 layered-section bg-background">
+          <div className="content-wrapper">
             <div className="text-center mb-16">
               <h2 className="text-4xl font-bold mb-6 text-foreground">Latest Message</h2>
               <p className="text-xl text-muted-foreground">
@@ -94,16 +96,16 @@ const Sermons = () => {
               </p>
             </div>
 
-            <Card className="spiritual-card max-w-4xl mx-auto">
+            <Card className="flowing-container max-w-4xl mx-auto">
               <CardContent className="p-0">
-                <div className="aspect-video w-full">
+                <div className="video-story-container">
                   <iframe
                     src={sermons[0].videoUrl}
                     title={sermons[0].title}
                     frameBorder="0"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
-                    className="w-full h-full rounded-t-xl"
+                    className="w-full h-full rounded-2xl"
                   ></iframe>
                 </div>
                 <div className="p-8">
