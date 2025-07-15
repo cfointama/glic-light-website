@@ -14,15 +14,21 @@ const Index = () => {
     const video = videoRef.current;
     if (!video) return;
 
+    const handleLoadedData = () => {
+      video.currentTime = 90; // Start at 1:30
+    };
+
     const handleTimeUpdate = () => {
-      if (video.currentTime >= 10) {
-        video.currentTime = 0;
+      if (video.currentTime >= 100) { // 1:40
+        video.currentTime = 90; // Loop back to 1:30
       }
     };
 
+    video.addEventListener('loadeddata', handleLoadedData);
     video.addEventListener('timeupdate', handleTimeUpdate);
 
     return () => {
+      video.removeEventListener('loadeddata', handleLoadedData);
       video.removeEventListener('timeupdate', handleTimeUpdate);
     };
   }, []);
