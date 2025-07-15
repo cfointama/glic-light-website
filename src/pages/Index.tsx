@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Calendar, Play, Heart, Users, MapPin, Clock } from "lucide-react";
+import BackgroundRemovedImage from "@/components/BackgroundRemovedImage";
 const Index = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
   useEffect(() => {
@@ -68,7 +69,11 @@ const Index = () => {
                 <Card className="flowing-container relative mx-1 rounded-full">
                   <CardContent className="p-8 text-center rounded-[50%] aspect-square flex flex-col justify-center">
                     <div className="video-story-container mb-6">
-                      <img src="/lovable-uploads/498cd6f8-1207-40af-9344-dc419fb54f30.png" alt="Global Light International Church" className="w-full h-full object-cover rounded-full" />
+                       <BackgroundRemovedImage 
+                         src="/lovable-uploads/498cd6f8-1207-40af-9344-dc419fb54f30.png" 
+                         alt="Global Light International Church" 
+                         className="w-full h-full object-cover rounded-full" 
+                       />
                     </div>
                     <h3 className="text-2xl font-bold mb-4 text-foreground">Join Us This Sunday</h3>
                     <div className="space-y-2 text-muted-foreground">
