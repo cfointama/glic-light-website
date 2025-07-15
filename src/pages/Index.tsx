@@ -22,7 +22,7 @@ const Index = () => {
             loop
             playsInline
           >
-            <source src="/glicvideo.mp4" type="video/mp4" />
+            <source src="https://mhysnkunsnzwbdlrisbb.supabase.co/storage/v1/object/public/glic-videos/glicvideo.mp4" type="video/mp4" />
           </video>
           
           {/* Overlay for better text readability */}
