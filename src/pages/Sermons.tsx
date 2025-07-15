@@ -9,61 +9,61 @@ const Sermons = () => {
   const sermons = [
     {
       id: 1,
-      title: "Starting Strong: God's Purpose for 2025",
+      title: "Latest Sunday Service",
       pastor: "Pastor David Williams",
       date: "January 12, 2025",
       series: "New Beginnings",
-      videoUrl: "https://www.youtube.com/embed/WKGvIdPzTNg",
+      videoUrl: "https://www.youtube.com/embed/JhgjB2rl99s",
       audioUrl: "#",
       thumbnail: "/lovable-uploads/cb04a7c5-2947-4332-a8f3-ed9f3321f84f.png"
     },
     {
       id: 2,
-      title: "The Light That Overcomes Darkness",
-      pastor: "Pastor Sarah Johnson",
+      title: "Sunday Worship Service",
+      pastor: "Pastor Sarah Johnson", 
       date: "January 5, 2025",
       series: "Light of the World",
-      videoUrl: "https://www.youtube.com/embed/4r00ocsqSP8",
+      videoUrl: "https://www.youtube.com/embed/JhgjB2rl99s",
       audioUrl: "#",
       thumbnail: "/lovable-uploads/cb04a7c5-2947-4332-a8f3-ed9f3321f84f.png"
     },
     {
       id: 3,
-      title: "Faith for the Journey Ahead",
+      title: "Year End Service",
       pastor: "Pastor David Williams",
-      date: "December 29, 2024",
+      date: "December 29, 2024", 
       series: "Year End Reflections",
-      videoUrl: "https://www.youtube.com/embed/2ymxiODczIw",
+      videoUrl: "https://www.youtube.com/embed/JhgjB2rl99s",
       audioUrl: "#",
       thumbnail: "/lovable-uploads/cb04a7c5-2947-4332-a8f3-ed9f3321f84f.png"
     },
     {
       id: 4,
-      title: "Christmas Message: The Prince of Peace",
+      title: "Christmas Service",
       pastor: "Pastor David Williams",
       date: "December 22, 2024",
-      series: "Christmas Hope",
-      videoUrl: "https://www.youtube.com/embed/1choBo3YtW0",
+      series: "Christmas Hope", 
+      videoUrl: "https://www.youtube.com/embed/JhgjB2rl99s",
       audioUrl: "#",
       thumbnail: "/lovable-uploads/cb04a7c5-2947-4332-a8f3-ed9f3321f84f.png"
     },
     {
       id: 5,
-      title: "Preparing Our Hearts for Christ",
+      title: "Sunday Morning Worship",
       pastor: "Pastor Sarah Johnson",
       date: "December 15, 2024",
       series: "Advent Season",
-      videoUrl: "https://www.youtube.com/embed/VonH-J-dy8c",
+      videoUrl: "https://www.youtube.com/embed/JhgjB2rl99s", 
       audioUrl: "#",
       thumbnail: "/lovable-uploads/cb04a7c5-2947-4332-a8f3-ed9f3321f84f.png"
     },
     {
       id: 6,
-      title: "Walking in Divine Purpose",
+      title: "Sunday Service",
       pastor: "Pastor Michael Thompson",
       date: "December 8, 2024",
       series: "Purpose Driven Life",
-      videoUrl: "https://www.youtube.com/embed/lV_-n2NvCjQ",
+      videoUrl: "https://www.youtube.com/embed/JhgjB2rl99s",
       audioUrl: "#",
       thumbnail: "/lovable-uploads/cb04a7c5-2947-4332-a8f3-ed9f3321f84f.png"
     }
