@@ -132,17 +132,15 @@ White, Gray, and Black theme with modern elegance
   }
   
   .hero-gradient {
-    background: linear-gradient(-45deg, hsl(259 94% 51%), hsl(259 100% 30%), hsl(45 100% 50%), hsl(259 94% 65%));
-    background-size: 400% 400%;
-    animation: gradientShift 8s ease infinite;
+    background: linear-gradient(135deg, hsl(0 0% 0%), hsl(0 0% 10%));
   }
   
   .divine-gradient {
-    background: var(--gradient-divine);
+    background: linear-gradient(135deg, hsl(0 0% 0%), hsl(0 0% 5%));
   }
   
   .spiritual-gradient {
-    background: var(--gradient-spiritual);
+    background: linear-gradient(135deg, hsl(0 0% 98%), hsl(0 0% 100%));
   }
   
   .glow-effect {
@@ -204,18 +202,19 @@ White, Gray, and Black theme with modern elegance
   .curved-container {
     @apply relative overflow-hidden;
     border-radius: 30px 120px 30px 120px;
-    background: linear-gradient(135deg, hsl(var(--primary) / 0.05), hsl(var(--accent) / 0.05));
+    background: linear-gradient(135deg, hsl(0 0% 98%), hsl(0 0% 100%));
     backdrop-filter: blur(10px);
   }
 
   .angular-section {
     @apply relative;
+    background: hsl(0 0% 0%);
     clip-path: polygon(0 20%, 100% 0, 100% 80%, 0 100%);
   }
 
   .layered-section {
     @apply relative;
-    background: linear-gradient(135deg, hsl(var(--primary) / 0.1), hsl(var(--accent) / 0.1));
+    background: linear-gradient(135deg, hsl(0 0% 0%), hsl(0 0% 5%));
   }
 
   .layered-section::before {
@@ -225,13 +224,14 @@ White, Gray, and Black theme with modern elegance
     left: 20px;
     right: 40px;
     bottom: 40px;
-    background: hsl(var(--background) / 0.8);
+    background: hsl(0 0% 98%);
     border-radius: 50px;
     z-index: -1;
   }
 
   .diagonal-section {
     @apply relative;
+    background: hsl(0 0% 100%);
     transform: skewY(-2deg);
   }
 
@@ -242,13 +242,13 @@ White, Gray, and Black theme with modern elegance
   .flowing-container {
     @apply relative;
     border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
-    background: linear-gradient(145deg, hsl(var(--primary) / 0.05), hsl(var(--accent) / 0.05));
+    background: linear-gradient(145deg, hsl(0 0% 98%), hsl(0 0% 100%));
     backdrop-filter: blur(10px);
   }
 
   .wave-section {
     @apply relative;
-    background: linear-gradient(135deg, hsl(var(--primary) / 0.1), transparent);
+    background: linear-gradient(135deg, hsl(0 0% 0%), hsl(0 0% 5%));
   }
 
   .wave-section::before {
@@ -258,7 +258,7 @@ White, Gray, and Black theme with modern elegance
     left: 0;
     right: 0;
     height: 100px;
-    background: hsl(var(--primary) / 0.1);
+    background: hsl(0 0% 95%);
     clip-path: ellipse(100% 100% at 50% 0%);
   }
 
@@ -269,7 +269,7 @@ White, Gray, and Black theme with modern elegance
     left: 0;
     right: 0;
     height: 100px;
-    background: hsl(var(--accent) / 0.1);
+    background: hsl(0 0% 95%);
     clip-path: ellipse(100% 100% at 50% 100%);
   }
 
