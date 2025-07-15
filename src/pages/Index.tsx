@@ -1,4 +1,5 @@
 import { NavLink } from "react-router-dom";
+import { useEffect, useRef } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Card, CardContent } from "@/components/ui/card";
@@ -7,6 +8,25 @@ import { Badge } from "@/components/ui/badge";
 import { Calendar, Play, Heart, Users, MapPin, Clock } from "lucide-react";
 
 const Index = () => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const handleTimeUpdate = () => {
+      if (video.currentTime >= 10) {
+        video.currentTime = 0;
+      }
+    };
+
+    video.addEventListener('timeupdate', handleTimeUpdate);
+
+    return () => {
+      video.removeEventListener('timeupdate', handleTimeUpdate);
+    };
+  }, []);
+
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
@@ -16,10 +36,10 @@ const Index = () => {
         <section className="relative text-white py-32 overflow-hidden">
           {/* Video Background */}
           <video 
+            ref={videoRef}
             className="absolute inset-0 w-full h-full object-cover z-0"
             autoPlay
             muted
-            loop
             playsInline
           >
             <source src="https://mhysnkunsnzwbdlrisbb.supabase.co/storage/v1/object/public/glic-videos/glicvideo.mp4" type="video/mp4" />
