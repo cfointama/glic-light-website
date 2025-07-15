@@ -16,7 +16,7 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className="bg-background/95 backdrop-blur-md border-b border-border sticky top-0 z-50">
+    <nav className="bg-black border-b border-white/10 sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
@@ -29,7 +29,7 @@ const Navbar = () => {
               />
               <div className="hidden sm:block">
                 <h1 className="text-xl font-bold text-primary">GLIC</h1>
-                <p className="text-xs text-muted-foreground">Global Light International Church</p>
+                <p className="text-xs text-white/70">Global Light International Church</p>
               </div>
             </NavLink>
           </div>
@@ -44,7 +44,7 @@ const Navbar = () => {
                   `px-3 py-2 text-sm font-medium divine-transition ${
                     isActive
                       ? "text-primary border-b-2 border-primary"
-                      : "text-foreground hover:text-primary"
+                      : "text-white hover:text-primary"
                   }`
                 }
               >
@@ -58,13 +58,13 @@ const Navbar = () => {
 
           {/* Social Icons */}
           <div className="hidden lg:flex items-center space-x-4">
-            <a href="https://www.facebook.com/glicdallas" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary divine-transition">
+            <a href="https://www.facebook.com/glicdallas" target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-primary divine-transition">
               <Facebook className="h-5 w-5" />
             </a>
-            <a href="https://www.youtube.com/@glicdallas" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary divine-transition">
+            <a href="https://www.youtube.com/@glicdallas" target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-primary divine-transition">
               <Youtube className="h-5 w-5" />
             </a>
-            <a href="https://www.instagram.com/glicfamily" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary divine-transition">
+            <a href="https://www.instagram.com/glicfamily" target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-primary divine-transition">
               <Instagram className="h-5 w-5" />
             </a>
           </div>
@@ -73,7 +73,7 @@ const Navbar = () => {
           <div className="md:hidden">
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="text-foreground hover:text-primary"
+              className="text-white hover:text-primary"
             >
               {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
@@ -92,8 +92,8 @@ const Navbar = () => {
                   className={({ isActive }) =>
                     `block px-3 py-2 text-base font-medium divine-transition ${
                       isActive
-                        ? "text-primary bg-accent"
-                        : "text-foreground hover:text-primary hover:bg-accent"
+                        ? "text-primary bg-white/10"
+                        : "text-white hover:text-primary hover:bg-white/10"
                     }`
                   }
                 >
@@ -108,13 +108,13 @@ const Navbar = () => {
                 </Button>
               </div>
               <div className="flex items-center justify-center space-x-6 pt-4">
-                <a href="https://www.facebook.com/glicdallas" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary divine-transition">
+                <a href="https://www.facebook.com/glicdallas" target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-primary divine-transition">
                   <Facebook className="h-5 w-5" />
                 </a>
-                <a href="https://www.youtube.com/@glicdallas" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary divine-transition">
+                <a href="https://www.youtube.com/@glicdallas" target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-primary divine-transition">
                   <Youtube className="h-5 w-5" />
                 </a>
-                <a href="https://www.instagram.com/glicfamily" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary divine-transition">
+                <a href="https://www.instagram.com/glicfamily" target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-primary divine-transition">
                   <Instagram className="h-5 w-5" />
                 </a>
               </div>
