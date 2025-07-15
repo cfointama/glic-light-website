@@ -65,7 +65,7 @@ const Index = () => {
                 <div className="absolute inset-0 bg-primary/20 rounded-3xl blur-3xl glow-pulse"></div>
                 <div className="absolute -top-4 -left-4 w-8 h-8 bg-primary/30 rounded-full blur-sm glow-pulse"></div>
                 <div className="absolute -bottom-2 -right-2 w-6 h-6 bg-accent/40 rounded-full blur-sm glow-pulse animation-delay-1000"></div>
-                <Card className="spiritual-card relative">
+                <Card className="spiritual-card relative rounded-full mx-4">
                   <CardContent className="p-8 text-center">
                     <img src="/lovable-uploads/cb04a7c5-2947-4332-a8f3-ed9f3321f84f.png" alt="Global Light International Church" className="w-32 h-32 mx-auto mb-6 rounded-full object-cover" />
                     <h3 className="text-2xl font-bold mb-4 text-foreground">Join Us This Sunday</h3>
