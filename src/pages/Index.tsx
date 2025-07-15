@@ -6,48 +6,35 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Calendar, Play, Heart, Users, MapPin, Clock } from "lucide-react";
-
 const Index = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
-
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-
     const handleLoadedData = () => {
       video.currentTime = 90; // Start at 1:30
     };
-
     const handleTimeUpdate = () => {
-      if (video.currentTime >= 100) { // 1:40
+      if (video.currentTime >= 100) {
+        // 1:40
         video.currentTime = 90; // Loop back to 1:30
       }
     };
-
     video.addEventListener('loadeddata', handleLoadedData);
     video.addEventListener('timeupdate', handleTimeUpdate);
-
     return () => {
       video.removeEventListener('loadeddata', handleLoadedData);
       video.removeEventListener('timeupdate', handleTimeUpdate);
     };
   }, []);
-
-  return (
-    <div className="min-h-screen flex flex-col">
+  return <div className="min-h-screen flex flex-col">
       <Navbar />
       
       <main className="flex-1">
         {/* Hero Section */}
         <section className="relative text-white py-32 overflow-hidden">
           {/* Video Background */}
-          <video 
-            ref={videoRef}
-            className="absolute inset-0 w-full h-full object-cover z-0 blur-sm"
-            autoPlay
-            muted
-            playsInline
-          >
+          <video ref={videoRef} className="absolute inset-0 w-full h-full object-cover z-0 blur-sm" autoPlay muted playsInline>
             <source src="https://mhysnkunsnzwbdlrisbb.supabase.co/storage/v1/object/public/glic-videos/glicvideo.mp4" type="video/mp4" />
           </video>
           
@@ -80,11 +67,7 @@ const Index = () => {
                 <div className="absolute -bottom-2 -right-2 w-6 h-6 bg-accent/40 rounded-full blur-sm glow-pulse animation-delay-1000"></div>
                 <Card className="spiritual-card relative">
                   <CardContent className="p-8 text-center">
-                    <img 
-                      src="/lovable-uploads/cb04a7c5-2947-4332-a8f3-ed9f3321f84f.png" 
-                      alt="Global Light International Church" 
-                      className="w-32 h-32 mx-auto mb-6 rounded-full object-cover"
-                    />
+                    <img src="/lovable-uploads/cb04a7c5-2947-4332-a8f3-ed9f3321f84f.png" alt="Global Light International Church" className="w-32 h-32 mx-auto mb-6 rounded-full object-cover" />
                     <h3 className="text-2xl font-bold mb-4 text-foreground">Join Us This Sunday</h3>
                     <div className="space-y-2 text-muted-foreground">
                       <div className="flex items-center justify-center gap-2">
@@ -93,7 +76,7 @@ const Index = () => {
                       </div>
                       <div className="flex items-center justify-center gap-2">
                         <MapPin className="h-4 w-4 text-primary" />
-                        <span>123 Faith Avenue</span>
+                        <span>7221 American Way Dallas TX 75237</span>
                       </div>
                     </div>
                   </CardContent>
@@ -290,8 +273,6 @@ const Index = () => {
       </main>
 
       <Footer />
-    </div>
-  );
+    </div>;
 };
-
 export default Index;
