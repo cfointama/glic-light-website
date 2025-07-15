@@ -68,11 +68,11 @@ const Index = () => {
                 <div className="absolute -bottom-2 -right-2 w-6 h-6 bg-accent/40 rounded-full blur-sm glow-pulse animation-delay-1000"></div>
                 <Card className="flowing-container relative mx-1 rounded-full">
                   <CardContent className="p-8 text-center rounded-[50%] aspect-square flex flex-col justify-center">
-                    <div className="video-story-container mb-6 w-24 h-24 rounded-full overflow-hidden mx-auto">
-                       <BackgroundRemovedImage 
+                    <div className="video-story-container mb-6 w-16 h-16 rounded-full overflow-hidden mx-auto bg-white/10">
+                       <img 
                          src="/lovable-uploads/75d92639-d893-4ad2-aa53-440c4b83a630.png" 
                          alt="Global Light International Church" 
-                         className="w-full h-full object-cover" 
+                         className="w-full h-full object-contain rounded-full" 
                        />
                      </div>
                     <h3 className="text-2xl font-bold mb-4 text-foreground">Join Us This Sunday</h3>
