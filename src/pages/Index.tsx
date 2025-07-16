@@ -1,24 +1,54 @@
 import { NavLink } from "react-router-dom";
+import { useEffect, useRef } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Clock, MapPin, Users, Play, Calendar, Heart, ChevronRight } from "lucide-react";
-import heroImage from "@/assets/hero-church-building.jpg";
 import congregationImage from "@/assets/congregation-welcome.jpg";
 const Index = () => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    
+    const handleLoadedData = () => {
+      video.currentTime = 90; // Start at 1:30
+    };
+    
+    const handleTimeUpdate = () => {
+      if (video.currentTime >= 100) {
+        // 1:40
+        video.currentTime = 90; // Loop back to 1:30
+      }
+    };
+    
+    video.addEventListener('loadeddata', handleLoadedData);
+    video.addEventListener('timeupdate', handleTimeUpdate);
+    
+    return () => {
+      video.removeEventListener('loadeddata', handleLoadedData);
+      video.removeEventListener('timeupdate', handleTimeUpdate);
+    };
+  }, []);
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
       
       <main className="flex-1">
-        {/* Hero Section - matching Cedarcrest design */}
+        {/* Hero Section - matching Cedarcrest design with video */}
         <section className="relative text-white min-h-[80vh] flex items-center overflow-hidden">
-          {/* Background Image */}
-          <div 
-            className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: `url(${heroImage})` }}
-          />
+          {/* Video Background */}
+          <video 
+            ref={videoRef} 
+            className="absolute inset-0 w-full h-full object-cover"
+            autoPlay 
+            muted 
+            playsInline
+          >
+            <source src="https://mhysnkunsnzwbdlrisbb.supabase.co/storage/v1/object/public/glic-videos/glicvideo.mp4" type="video/mp4" />
+          </video>
           
           {/* Overlay */}
           <div className="absolute inset-0 bg-black/50"></div>
