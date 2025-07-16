@@ -1,278 +1,278 @@
 import { NavLink } from "react-router-dom";
-import { useEffect, useRef } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Calendar, Play, Heart, Users, MapPin, Clock } from "lucide-react";
+import { Clock, MapPin, Users, Play, Calendar, Heart, ChevronRight } from "lucide-react";
+import heroImage from "@/assets/hero-church-building.jpg";
+import congregationImage from "@/assets/congregation-welcome.jpg";
 const Index = () => {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    const handleLoadedData = () => {
-      video.currentTime = 90; // Start at 1:30
-    };
-    const handleTimeUpdate = () => {
-      if (video.currentTime >= 100) {
-        // 1:40
-        video.currentTime = 90; // Loop back to 1:30
-      }
-    };
-    video.addEventListener('loadeddata', handleLoadedData);
-    video.addEventListener('timeupdate', handleTimeUpdate);
-    return () => {
-      video.removeEventListener('loadeddata', handleLoadedData);
-      video.removeEventListener('timeupdate', handleTimeUpdate);
-    };
-  }, []);
-  return <div className="min-h-screen flex flex-col">
+  return (
+    <div className="min-h-screen flex flex-col">
       <Navbar />
       
       <main className="flex-1">
-        {/* Hero Section */}
-        <section className="relative text-white py-32 overflow-hidden">
-          {/* Video Background */}
-          <video ref={videoRef} className="absolute inset-0 w-full h-full object-cover z-0 blur-sm" autoPlay muted playsInline>
-            <source src="https://mhysnkunsnzwbdlrisbb.supabase.co/storage/v1/object/public/glic-videos/glicvideo.mp4" type="video/mp4" />
-          </video>
+        {/* Hero Section - matching Cedarcrest design */}
+        <section className="relative text-white min-h-[80vh] flex items-center overflow-hidden">
+          {/* Background Image */}
+          <div 
+            className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+            style={{ backgroundImage: `url(${heroImage})` }}
+          />
           
-          {/* Overlay for better text readability */}
-          <div className="absolute inset-0 bg-black/40 z-10"></div>
+          {/* Overlay */}
+          <div className="absolute inset-0 bg-black/50"></div>
           
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
+          <div className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center">
+              <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-8 leading-tight">
+                God is for you,<br />
+                and so are we.
+              </h1>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Button asChild size="lg" className="text-lg px-8 py-4 bg-transparent border-2 border-white text-white hover:bg-white hover:text-black transition-all">
+                  <NavLink to="/plan-visit">PLAN YOUR VISIT</NavLink>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Service Times Banner */}
+        <section className="py-16 bg-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               <div>
-                <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
-                  Welcome to <span className="text-primary-glow">GLIC</span>
-                </h1>
-                <p className="text-xl md:text-2xl mb-8 opacity-90 leading-relaxed">
-                  Global Light International Church - Where faith comes alive, community thrives, 
-                  and every person finds their purpose in God's amazing plan.
+                <h2 className="text-4xl md:text-5xl font-bold text-black mb-6">
+                  join us for<br />
+                  church this<br />
+                  sunday!
+                </h2>
+              </div>
+              <div className="text-right">
+                <h3 className="text-lg font-semibold text-black mb-2">service times</h3>
+                <p className="text-gray-600 mb-4">Our weekend services last one hour.</p>
+                <p className="text-2xl font-bold text-black mb-6">sundays at 10:00 am</p>
+                <hr className="border-black mb-6" />
+                <Button asChild size="lg" className="bg-black text-white hover:bg-gray-800 px-8 py-3">
+                  <NavLink to="/plan-visit">Plan your visit</NavLink>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Welcome Section with Image */}
+        <section className="py-20 bg-gray-50">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+              <div className="order-2 lg:order-1">
+                <img 
+                  src={congregationImage} 
+                  alt="Welcome to GLIC" 
+                  className="w-full h-96 object-cover rounded-lg shadow-lg"
+                />
+              </div>
+              <div className="order-1 lg:order-2">
+                <h2 className="text-4xl md:text-5xl font-bold text-black mb-6">Welcome</h2>
+                <h3 className="text-xl font-semibold text-black mb-6">we are a Jesus church.</h3>
+                <p className="text-gray-600 mb-6 leading-relaxed">
+                  We live this out in our 4 key vision words, Encounter, Disciple, Serve, and Impact. 
+                  We want our church to encounter the living God, be a place of discipleship, serve the 
+                  local community and the world creating impact through the name of Jesus Christ.
+                </p>
+                <p className="text-gray-600 mb-8 leading-relaxed">
+                  Global Light International Church, located in Dallas, TX, is made up of a diverse group 
+                  of individuals and families from all walks of life. Together, we make up a church family 
+                  that longs to become more like Jesus. We walk through life together through Small Groups 
+                  and large gatherings on Sundays and special events.
+                </p>
+                <Button asChild variant="outline" className="border-black text-black hover:bg-black hover:text-white">
+                  <NavLink to="/about">about us</NavLink>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Ministry Cards */}
+        <section className="py-20 bg-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <Card className="group cursor-pointer border-2 hover:shadow-lg transition-all">
+                <CardContent className="p-8 text-center">
+                  <div className="aspect-square bg-gray-100 rounded-lg mb-4 flex items-center justify-center">
+                    <Users className="h-12 w-12 text-gray-400" />
+                  </div>
+                  <h3 className="text-xl font-bold text-black mb-2">small groups</h3>
+                  <ChevronRight className="h-5 w-5 mx-auto text-gray-400" />
+                </CardContent>
+              </Card>
+
+              <Card className="group cursor-pointer border-2 hover:shadow-lg transition-all">
+                <CardContent className="p-8 text-center">
+                  <div className="aspect-square bg-gray-100 rounded-lg mb-4 flex items-center justify-center">
+                    <Heart className="h-12 w-12 text-gray-400" />
+                  </div>
+                  <h3 className="text-xl font-bold text-black mb-2">kids</h3>
+                  <ChevronRight className="h-5 w-5 mx-auto text-gray-400" />
+                </CardContent>
+              </Card>
+
+              <Card className="group cursor-pointer border-2 hover:shadow-lg transition-all">
+                <CardContent className="p-8 text-center">
+                  <div className="aspect-square bg-gray-100 rounded-lg mb-4 flex items-center justify-center">
+                    <Play className="h-12 w-12 text-gray-400" />
+                  </div>
+                  <h3 className="text-xl font-bold text-black mb-2">students</h3>
+                  <ChevronRight className="h-5 w-5 mx-auto text-gray-400" />
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
+
+        {/* Watch Section */}
+        <section className="py-20 bg-black text-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+              <div>
+                <h2 className="text-4xl md:text-5xl font-bold mb-6">Watch</h2>
+                <h3 className="text-xl font-semibold mb-6">now you can watch anytime, anywhere.</h3>
+                <p className="text-gray-300 mb-8 leading-relaxed">
+                  Relevant, engaging messages that will encourage you wherever you are. Catch up on our 
+                  previous sermons, or watch us live online at 10:00 AM every Sunday morning!
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4">
-                  <Button asChild size="lg" className="divine-button text-lg px-8 py-4">
-                    <NavLink to="/plan-visit">Plan Your Visit</NavLink>
+                  <Button asChild variant="outline" className="border-white text-white hover:bg-white hover:text-black">
+                    <NavLink to="/sermons">previous messages</NavLink>
                   </Button>
-                  <Button asChild variant="outline" size="lg" className="text-lg px-8 py-4 border-white text-white hover:bg-white hover:text-primary">
-                    <NavLink to="/sermons">Watch Latest Sermon</NavLink>
+                  <Button asChild variant="outline" className="border-white text-white hover:bg-white hover:text-black">
+                    <a href="https://www.youtube.com/@glicdallas" target="_blank" rel="noopener noreferrer">
+                      watch on-demand
+                    </a>
                   </Button>
                 </div>
               </div>
-              
-              <div className="relative">
-                <div className="absolute inset-0 bg-primary/20 rounded-3xl blur-3xl glow-pulse"></div>
-                <div className="absolute -top-4 -left-4 w-8 h-8 bg-primary/30 rounded-full blur-sm glow-pulse"></div>
-                <div className="absolute -bottom-2 -right-2 w-6 h-6 bg-accent/40 rounded-full blur-sm glow-pulse animation-delay-1000"></div>
-                <Card className="spiritual-card relative rounded-full mx-4">
-                  <CardContent className="p-8 text-center">
-                    <img src="/lovable-uploads/cb04a7c5-2947-4332-a8f3-ed9f3321f84f.png" alt="Global Light International Church" className="w-32 h-32 mx-auto mb-6 rounded-full object-cover" />
-                    <h3 className="text-2xl font-bold mb-4 text-foreground">Join Us This Sunday</h3>
-                    <div className="space-y-2 text-muted-foreground">
-                      <div className="flex items-center justify-center gap-2">
-                        <Clock className="h-2 w-2 text-primary" />
-                        <span>10:00 AM Worship Service</span>
-                      </div>
-                      <div className="flex items-center justify-center gap-2">
-                        <MapPin className="h-4 w-4 text-primary" />
-                        <span>7221 American Way Dallas TX 75237</span>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
+              <div className="bg-gray-800 rounded-lg p-8 text-center">
+                <div className="w-24 h-24 bg-white rounded-full flex items-center justify-center mx-auto mb-6">
+                  <Play className="h-12 w-12 text-black" />
+                </div>
+                <h3 className="text-xl font-bold mb-4">Coming up at GLIC:</h3>
+                <p className="text-gray-300">Join us for our next sermon series</p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Welcome Message */}
-        <section className="py-20 spiritual-gradient">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <Badge className="mb-6 bg-primary text-primary-foreground text-lg px-4 py-2">Welcome Home</Badge>
-            <h2 className="text-4xl md:text-5xl font-bold mb-8 text-foreground">
-              You Belong Here
-            </h2>
-            <p className="text-xl text-muted-foreground leading-relaxed">
-              At Global Light International Church, we believe that every person is created with a divine purpose. 
-              Whether you're taking your first steps of faith or have been walking with God for years, 
-              our church family is here to welcome you, support you, and help you grow in your journey with Christ.
-            </p>
-          </div>
-        </section>
-
-        {/* Quick Actions */}
-        <section className="py-20 bg-background">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Next Steps Section */}
+        <section className="py-20 bg-gray-50">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
-              <h2 className="text-4xl font-bold mb-6 text-foreground">Get Connected</h2>
-              <p className="text-xl text-muted-foreground">
-                Discover the many ways to engage with our church community
+              <h2 className="text-4xl md:text-5xl font-bold text-black mb-6">Next Steps</h2>
+              <h3 className="text-xl text-gray-600">life-change begins with a next step.</h3>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+              <Card className="border-2 hover:shadow-lg transition-all">
+                <CardContent className="p-6">
+                  <h4 className="text-lg font-bold text-black mb-2">growth track</h4>
+                  <p className="text-sm text-gray-600 mb-4">
+                    Growth Track at GLIC is an opportunity to help you discover your purpose and live 
+                    the life you were created for.
+                  </p>
+                </CardContent>
+              </Card>
+
+              <Card className="border-2 hover:shadow-lg transition-all">
+                <CardContent className="p-6">
+                  <h4 className="text-lg font-bold text-black mb-2">Find a small group</h4>
+                  <p className="text-sm text-gray-600 mb-4">
+                    At GLIC, we believe that Church is lived out in Small Group. A place where you can 
+                    meet new people, pray for one another, and grow together.
+                  </p>
+                </CardContent>
+              </Card>
+
+              <Card className="border-2 hover:shadow-lg transition-all">
+                <CardContent className="p-6">
+                  <h4 className="text-lg font-bold text-black mb-2">Serve team</h4>
+                  <p className="text-sm text-gray-600 mb-4">
+                    People find significance in serving others. Our Team Members have the opportunity 
+                    to use their God given gifts to build our local church.
+                  </p>
+                </CardContent>
+              </Card>
+
+              <Card className="border-2 hover:shadow-lg transition-all">
+                <CardContent className="p-6">
+                  <h4 className="text-lg font-bold text-black mb-2">impact opportunities</h4>
+                  <p className="text-sm text-gray-600 mb-4">
+                    We believe that we have been called to GO and be the hands and feet of Jesus 
+                    in our community and in the nations.
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
+
+            <div className="text-center">
+              <p className="text-gray-600 mb-8 max-w-3xl mx-auto">
+                No matter where you find yourself in your faith journey, there is a NEXT step for you. 
+                We want to help you grow in your relationship with Jesus and connect with others while you do it! 
+                There are so many ways for you to get involved at GLIC. So, what is your next best step?
               </p>
             </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <Card className="spiritual-card group hover:scale-105 divine-transition">
-                <CardContent className="p-8 text-center">
-                  <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6 group-hover:glow-effect divine-transition">
-                    <Play className="h-8 w-8 text-primary-foreground" />
-                  </div>
-                  <h3 className="text-2xl font-semibold mb-4 text-foreground">Latest Sermons</h3>
-                  <p className="text-muted-foreground mb-6">
-                    Be inspired by God's word through our weekly messages and sermon series.
-                  </p>
-                  <Button asChild variant="outline" className="w-full">
-                    <NavLink to="/sermons">Watch Now</NavLink>
-                  </Button>
-                </CardContent>
-              </Card>
-
-              <Card className="spiritual-card group hover:scale-105 divine-transition">
-                <CardContent className="p-8 text-center">
-                  <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6 group-hover:glow-effect divine-transition">
-                    <Calendar className="h-8 w-8 text-primary-foreground" />
-                  </div>
-                  <h3 className="text-2xl font-semibold mb-4 text-foreground">Upcoming Events</h3>
-                  <p className="text-muted-foreground mb-6">
-                    Join us for special events, community gatherings, and fellowship opportunities.
-                  </p>
-                  <Button asChild variant="outline" className="w-full">
-                    <NavLink to="/events">View Events</NavLink>
-                  </Button>
-                </CardContent>
-              </Card>
-
-              <Card className="spiritual-card group hover:scale-105 divine-transition">
-                <CardContent className="p-8 text-center">
-                  <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6 group-hover:glow-effect divine-transition">
-                    <Heart className="h-8 w-8 text-primary-foreground" />
-                  </div>
-                  <h3 className="text-2xl font-semibold mb-4 text-foreground">Give & Support</h3>
-                  <p className="text-muted-foreground mb-6">
-                    Partner with us in advancing God's kingdom through your generous giving.
-                  </p>
-                  <Button asChild variant="outline" className="w-full">
-                    <NavLink to="/donate">Give Now</NavLink>
-                  </Button>
-                </CardContent>
-              </Card>
-            </div>
           </div>
         </section>
 
-        {/* Mission Statement */}
-        <section className="py-20 spiritual-gradient">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-              <div>
-                <Badge className="mb-4 bg-primary text-primary-foreground">Our Mission</Badge>
-                <h2 className="text-4xl font-bold mb-6 text-foreground">Spreading God's Light</h2>
-                <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-                  Our mission is to spread the light of God's love to all nations, bringing hope, healing, 
-                  and transformation to every heart we encounter. We are committed to making disciples 
-                  who will impact their communities and the world through the power of the Gospel.
-                </p>
-                <Button asChild className="divine-button">
-                  <NavLink to="/about">Learn More About Us</NavLink>
-                </Button>
-              </div>
-
-              <Card className="spiritual-card">
-                <CardContent className="p-8">
-                  <div className="text-center mb-6">
-                    <div className="w-20 h-20 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
-                      <Users className="h-10 w-10 text-primary-foreground" />
-                    </div>
-                    <h3 className="text-2xl font-bold text-foreground">Join Our Family</h3>
-                  </div>
-                  
-                  <div className="space-y-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
-                        <span className="text-sm text-primary-foreground">✓</span>
-                      </div>
-                      <span className="text-muted-foreground">Weekly worship services</span>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
-                        <span className="text-sm text-primary-foreground">✓</span>
-                      </div>
-                      <span className="text-muted-foreground">Small group Bible studies</span>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
-                        <span className="text-sm text-primary-foreground">✓</span>
-                      </div>
-                      <span className="text-muted-foreground">Community outreach programs</span>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
-                        <span className="text-sm text-primary-foreground">✓</span>
-                      </div>
-                      <span className="text-muted-foreground">Youth and children's ministries</span>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-        </section>
-
-        {/* Service Times */}
-        <section className="py-20 bg-background">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Events Section */}
+        <section className="py-20 bg-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
-              <h2 className="text-4xl font-bold mb-6 text-foreground">Join Us for Worship</h2>
-              <p className="text-xl text-muted-foreground">
-                You're always welcome at Global Light International Church
-              </p>
+              <h2 className="text-4xl md:text-5xl font-bold text-black mb-6">Events</h2>
+              <h3 className="text-xl text-gray-600">here's what's happening next at GLIC.</h3>
             </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <Card className="spiritual-card text-center">
-                <CardContent className="p-8">
-                  <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
-                    <Clock className="h-8 w-8 text-primary-foreground" />
-                  </div>
-                  <h3 className="text-2xl font-semibold mb-4 text-foreground">Sunday Worship</h3>
-                  <p className="text-3xl font-bold text-primary mb-2">10:00 AM</p>
-                  <p className="text-muted-foreground">Main Sanctuary</p>
-                </CardContent>
-              </Card>
-
-              <Card className="spiritual-card text-center">
-                <CardContent className="p-8">
-                  <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
-                    <span className="text-2xl text-primary-foreground">🙏</span>
-                  </div>
-                  <h3 className="text-2xl font-semibold mb-4 text-foreground">Wednesday Prayer</h3>
-                  <p className="text-3xl font-bold text-primary mb-2">7:00 PM</p>
-                  <p className="text-muted-foreground">Prayer Room</p>
-                </CardContent>
-              </Card>
-
-              <Card className="spiritual-card text-center">
-                <CardContent className="p-8">
-                  <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
-                    <Users className="h-8 w-8 text-primary-foreground" />
-                  </div>
-                  <h3 className="text-2xl font-semibold mb-4 text-foreground">Friday Youth</h3>
-                  <p className="text-3xl font-bold text-primary mb-2">6:30 PM</p>
-                  <p className="text-muted-foreground">Youth Center</p>
-                </CardContent>
-              </Card>
-            </div>
-
-            <div className="text-center mt-12">
-              <Button asChild className="divine-button text-lg px-8 py-4">
-                <NavLink to="/plan-visit">Plan Your Visit</NavLink>
+            <div className="text-center">
+              <Button asChild className="bg-black text-white hover:bg-gray-800 px-8 py-3">
+                <NavLink to="/events">upcoming events</NavLink>
               </Button>
+            </div>
+          </div>
+        </section>
+
+        {/* Contact Info Section */}
+        <section className="py-20 bg-black text-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+              <div>
+                <h3 className="text-xl font-bold mb-4">Service Times</h3>
+                <hr className="border-white mb-4" />
+                <p className="text-gray-300">Sunday Services Every Week</p>
+                <p className="text-gray-300">In-Person & Online</p>
+                <p className="text-lg font-bold">10:00 AM</p>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-bold mb-4">Join Us</h3>
+                <hr className="border-white mb-4" />
+                <p className="text-gray-300">Global Light International Church</p>
+                <p className="text-gray-300">7221 American Way</p>
+                <p className="text-gray-300">Dallas, TX 75237</p>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-bold mb-4">Contact Us</h3>
+                <hr className="border-white mb-4" />
+                <p className="text-gray-300">(469) 441-4542</p>
+                <p className="text-gray-300">info@glicdallas.org</p>
+              </div>
             </div>
           </div>
         </section>
       </main>
 
       <Footer />
-    </div>;
+    </div>
+  );
 };
 export default Index;
