@@ -8,45 +8,33 @@ import { Clock, MapPin, Users, Play, Calendar, Heart, ChevronRight } from "lucid
 import congregationImage from "@/assets/congregation-welcome.jpg";
 const Index = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
-  
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    
     const handleLoadedData = () => {
       video.currentTime = 90; // Start at 1:30
     };
-    
     const handleTimeUpdate = () => {
       if (video.currentTime >= 100) {
         // 1:40
         video.currentTime = 90; // Loop back to 1:30
       }
     };
-    
     video.addEventListener('loadeddata', handleLoadedData);
     video.addEventListener('timeupdate', handleTimeUpdate);
-    
     return () => {
       video.removeEventListener('loadeddata', handleLoadedData);
       video.removeEventListener('timeupdate', handleTimeUpdate);
     };
   }, []);
-  return (
-    <div className="min-h-screen flex flex-col">
+  return <div className="min-h-screen flex flex-col">
       <Navbar />
       
       <main className="flex-1">
         {/* Hero Section - matching Cedarcrest design with video */}
         <section className="relative text-white min-h-[80vh] flex items-center overflow-hidden">
           {/* Video Background */}
-          <video 
-            ref={videoRef} 
-            className="absolute inset-0 w-full h-full object-cover"
-            autoPlay 
-            muted 
-            playsInline
-          >
+          <video ref={videoRef} className="absolute inset-0 w-full h-full object-cover" autoPlay muted playsInline>
             <source src="https://mhysnkunsnzwbdlrisbb.supabase.co/storage/v1/object/public/glic-videos/glicvideo.mp4" type="video/mp4" />
           </video>
           
@@ -81,7 +69,7 @@ const Index = () => {
               </div>
               <div className="text-right">
                 <h3 className="text-lg font-semibold text-black mb-2">service times</h3>
-                <p className="text-gray-600 mb-4">Our weekend services last one hour.</p>
+                <p className="text-gray-600 mb-4">Our Sunday services last two hour.</p>
                 <p className="text-2xl font-bold text-black mb-6">sundays at 10:00 am</p>
                 <hr className="border-black mb-6" />
                 <Button asChild size="lg" className="bg-black text-white hover:bg-gray-800 px-8 py-3">
@@ -97,11 +85,7 @@ const Index = () => {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               <div className="order-2 lg:order-1">
-                <img 
-                  src={congregationImage} 
-                  alt="Welcome to GLIC" 
-                  className="w-full h-96 object-cover rounded-lg shadow-lg"
-                />
+                <img src={congregationImage} alt="Welcome to GLIC" className="w-full h-96 object-cover rounded-lg shadow-lg" />
               </div>
               <div className="order-1 lg:order-2">
                 <h2 className="text-4xl md:text-5xl font-bold text-black mb-6">Welcome</h2>
@@ -293,8 +277,8 @@ const Index = () => {
               <div>
                 <h3 className="text-xl font-bold mb-4">Contact Us</h3>
                 <hr className="border-white mb-4" />
-                <p className="text-gray-300">(469) 441-4542</p>
-                <p className="text-gray-300">info@glicdallas.org</p>
+                <p className="text-gray-300">(972) 607-5234</p>
+                <p className="text-gray-300">info@globallightchurch.org</p>
               </div>
             </div>
           </div>
@@ -302,7 +286,6 @@ const Index = () => {
       </main>
 
       <Footer />
-    </div>
-  );
+    </div>;
 };
 export default Index;

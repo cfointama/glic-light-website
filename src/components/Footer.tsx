@@ -1,18 +1,12 @@
 import { MapPin, Phone, Clock, Facebook, Youtube, Instagram } from "lucide-react";
-
 const Footer = () => {
-  return (
-    <footer className="bg-black border-t border-white/10">
+  return <footer className="bg-black border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Church Info */}
           <div className="space-y-4">
             <div className="flex items-center space-x-3">
-              <img 
-                src="/lovable-uploads/cb04a7c5-2947-4332-a8f3-ed9f3321f84f.png" 
-                alt="Global Light International Church" 
-                className="h-10 w-10 rounded-full object-cover"
-              />
+              <img src="/lovable-uploads/cb04a7c5-2947-4332-a8f3-ed9f3321f84f.png" alt="Global Light International Church" className="h-10 w-10 rounded-full object-cover" />
               <div>
                 <h3 className="text-lg font-bold text-primary">GLIC</h3>
                 <p className="text-sm text-white/70">Global Light International Church</p>
@@ -33,7 +27,7 @@ const Footer = () => {
               </div>
               <div className="flex items-center space-x-2">
                 <Clock className="h-4 w-4 text-primary" />
-                <span>Wednesday Prayer: 7:00 PM</span>
+                <span>Wednesday Bible Study: 7:00 PM</span>
               </div>
               <div className="flex items-center space-x-2">
                 <Clock className="h-4 w-4 text-primary" />
@@ -72,11 +66,9 @@ const Footer = () => {
         </div>
 
         <div className="border-t border-white/10 mt-8 pt-8 text-center text-white/70">
-          <p>&copy; 2024 Global Light International Church. All rights reserved.</p>
+          <p>© 2025 Global Light International Church. All rights reserved.</p>
         </div>
       </div>
-    </footer>
-  );
+    </footer>;
 };
-
 export default Footer;
