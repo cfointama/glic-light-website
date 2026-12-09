@@ -1,0 +1,1938 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Global Light International Church</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* Layout concept: a night sky stage. Deep indigo ground, gold flame light from the logo,
+   one magenta stage wash from the sanctuary lights. Calendar lives on bright paper sheets
+   pinned with gold magnets, the way it will hang on a fridge. Single committed dark look. */
+:root{
+  color-scheme:dark;
+  --night:#070b1d; --night-2:#0d1430; --night-3:#151e44; --line:rgba(233,196,120,.18);
+  --gold:#e2ad4a; --gold-hi:#f7dfa0; --gold-deep:#a8741c; --wash:#c2357a;
+  --fg:#f3efe4; --fg-dim:#b9bdd2; --fg-mute:#8087a8;
+  --paper:#fbf8f0; --paper-2:#f1ebdb; --ink:#141a35; --ink-dim:#55597a; --paper-line:#ddd4bd;
+  --c-prayer:#6a3fa3; --c-communion:#a5182f; --c-baptism:#0b7ea6; --c-quarterly:#b97a06;
+  --c-celebration:#1c8249; --c-conf:#27365f; --c-outreach:#cf5417;
+  --f-display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--night)}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-display);text-transform:uppercase;line-height:.95;margin:0;text-wrap:balance;letter-spacing:.01em}
+p{margin:0}
+.wrap{max-width:1180px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.serif{font-family:var(--f-serif);font-style:italic;text-transform:none;letter-spacing:0}
+:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px;border-radius:4px}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(7,11,29,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:68px;max-width:1420px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none;transition:transform .45s var(--ease),filter .4s}
+.brand:hover{transform:translateY(-1px) scale(1.03);filter:brightness(1.15)}
+.brand img{height:50px;width:auto;display:block;filter:drop-shadow(0 0 14px rgba(226,173,74,.35))}
+.brand span{display:flex;flex-direction:column;line-height:1}
+.brand b{font-family:var(--f-display);font-weight:800;font-size:1.5rem;letter-spacing:.08em;text-transform:uppercase;background:linear-gradient(180deg,var(--gold-hi),var(--gold) 60%,var(--gold-deep));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-top:3px}
+.tabs{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none;min-width:0}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{position:relative;flex:none;padding:10px 8px;text-decoration:none;font-weight:600;font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;color:var(--fg-dim);transition:color .3s}
+.tabs a::after{content:"";position:absolute;left:8px;right:8px;bottom:4px;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-hi));transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.tabs a:hover{color:var(--fg)}
+.tabs a[aria-current="page"]{color:var(--gold-hi)}
+.tabs a[aria-current="page"]::after{transform:scaleX(1)}
+
+/* ---------- pages + transition ---------- */
+.page{display:none}
+.page.on{display:block}
+.curtain{position:fixed;inset:0;z-index:80;pointer-events:none;display:grid;grid-template-columns:repeat(5,1fr)}
+.curtain i{background:linear-gradient(180deg,var(--night-3),var(--night-2));transform:scaleY(0);transform-origin:bottom;border-right:1px solid var(--line)}
+.curtain.go i{animation:slat .9s var(--ease) both}
+.curtain.go i:nth-child(2){animation-delay:.05s}.curtain.go i:nth-child(3){animation-delay:.1s}.curtain.go i:nth-child(4){animation-delay:.15s}.curtain.go i:nth-child(5){animation-delay:.2s}
+@keyframes slat{0%{transform:scaleY(0);transform-origin:bottom}45%,55%{transform:scaleY(1);transform-origin:bottom}56%{transform-origin:top}100%{transform:scaleY(0);transform-origin:top}}
+.curtain b{position:absolute;inset:0;display:grid;place-items:center;opacity:0}
+.curtain b img{width:150px}
+.curtain.go b{animation:mark .9s ease both}
+@keyframes mark{0%,25%{opacity:0;transform:scale(.9)}45%,60%{opacity:1;transform:scale(1)}80%,100%{opacity:0;transform:scale(1.05)}}
+.rv{opacity:0;transform:translateY(34px)}
+.rv.in{opacity:1;transform:none;transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:700;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:1px solid var(--gold);color:var(--gold-hi);background:transparent;cursor:pointer;font-family:inherit;position:relative;overflow:hidden;transition:color .35s,transform .35s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,var(--gold),var(--gold-hi));transform:translateY(101%);transition:transform .45s var(--ease);z-index:0}
+.btn>*{position:relative;z-index:1}
+.btn:hover{color:var(--night);transform:translateY(-2px)}
+.btn:hover::before{transform:none}
+.btn.solid{color:var(--night);background:linear-gradient(100deg,var(--gold),var(--gold-hi))}
+.btn.solid::before{background:var(--fg)}
+.btn svg{width:16px;height:16px;transition:transform .35s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:
+  radial-gradient(900px 500px at 85% 10%,rgba(194,53,122,.22),transparent 60%),
+  radial-gradient(800px 600px at 10% 100%,rgba(226,173,74,.14),transparent 60%),var(--night)}
+#sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero{min-height:680px;display:flex;align-items:flex-end}
+.slides{position:absolute;inset:0;background:var(--night)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.5s ease}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.04)}
+.slide.on img{animation:kb2 9s ease-out both,drift 30s ease-in-out 9s infinite alternate}
+@keyframes drift{from{transform:scale(1.03)}to{transform:scale(1.1) translate(-1.2%,-1%)}}
+@keyframes kb2{from{transform:scale(1.18) translateX(1.5%)}to{transform:scale(1.03)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--night) 0%,rgba(7,11,29,.86) 16%,rgba(7,11,29,0) 46%)}
+#sky{z-index:2}
+.hero .wrap{position:relative;z-index:3;width:100%;padding-block:110px 26px}
+.hfoot{display:flex;justify-content:flex-end}
+.hnote{max-width:340px}
+.hnote{animation:fadeup 1s var(--ease) .5s both;border-left:2px solid var(--gold);padding-left:18px}
+.hnote .eyebrow{font-size:.62rem;letter-spacing:.2em;animation:none}
+.hero .hnote h1{font:700 1.02rem/1.3 var(--f-body);text-transform:none;letter-spacing:0;margin-top:8px;max-width:none}
+.hnote p:last-child{font-size:.86rem;line-height:1.5;color:var(--fg-dim);margin-top:6px}
+@media (max-width:860px){.hfoot{justify-content:flex-start}}
+.hbar{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;animation:fadeup 1s var(--ease) .7s both}
+.hbar button{background:none;border:0;padding:0 0 6px;text-align:left;cursor:pointer;color:var(--fg-mute);font:600 .72rem var(--f-body);letter-spacing:.14em;text-transform:uppercase;transition:color .4s}
+.hbar button i{display:block;height:2px;background:rgba(243,239,228,.22);margin-bottom:10px;position:relative;overflow:hidden}
+.hbar button i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--gold),var(--gold-hi));transform:scaleX(0);transform-origin:left}
+.hbar button.on{color:var(--gold-hi)}
+.hbar button.on i::after{animation:fill var(--dur,6s) linear forwards}
+.hbar button.done i::after{transform:scaleX(1)}
+@keyframes fill{to{transform:scaleX(1)}}
+@media (max-width:860px){.hero::after{background:linear-gradient(0deg,var(--night) 0%,rgba(7,11,29,.9) 38%,rgba(7,11,29,0) 70%)}}
+@media (max-width:700px){.hbar{grid-template-columns:repeat(3,1fr)}.hero{min-height:600px}}
+.hero h1{font-size:clamp(2.5rem,5.6vw,4.8rem);font-weight:800;margin-top:16px;max-width:15em}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
+.hero h1 .w>span{display:inline-block;animation:rise 1.1s var(--ease) both;animation-delay:calc(.15s + var(--i)*.09s)}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--gold) 20%,var(--gold-hi) 50%,var(--gold) 80%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1.1s var(--ease) both,sheen 5s linear 1.4s infinite;animation-delay:calc(.15s + var(--i)*.09s),1.4s}
+@keyframes rise{from{transform:translateY(110%) rotate(4deg)}to{transform:none}}
+@keyframes sheen{to{background-position:-200% 0}}
+.hero .lede{max-width:34rem;font-size:1.12rem;color:var(--fg);margin-top:22px;animation:fadeup 1s var(--ease) .8s both}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;animation:fadeup 1s var(--ease) 1s both}
+.hero .eyebrow{animation:fadeup 1s var(--ease) both}
+@keyframes fadeup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.postcard{position:relative;background:var(--paper);color:var(--ink);padding:12px 12px 16px;border-radius:6px;transform:rotate(-1.6deg);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.2);transition:transform .6s var(--ease);will-change:transform}
+.postcard:hover{transform:rotate(0) scale(1.02)}
+@keyframes drop{from{opacity:0;transform:translateY(-60px) rotate(-8deg) scale(.92)}to{opacity:1;transform:rotate(2.2deg)}}
+.postcard img{display:block;width:100%;border-radius:3px;background:#fff}
+.postcard figcaption{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:.8rem;font-weight:600;letter-spacing:.04em}
+.postcard figcaption span:last-child{color:var(--ink-dim);font-weight:500}
+.magnet{position:absolute;top:-13px;left:50%;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--gold-hi),var(--gold) 45%,var(--gold-deep));box-shadow:0 4px 8px rgba(0,0,0,.35)}
+figure{margin:0}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-block:40px 56px}}
+
+/* ---------- ticker ---------- */
+.ticker{overflow:hidden;border-bottom:1px solid var(--line);background:var(--night-2);padding-block:14px}
+.ticker div{display:flex;gap:48px;width:max-content;animation:scroll 38s linear infinite;font-family:var(--f-display);text-transform:uppercase;font-weight:700;font-size:1.25rem;letter-spacing:.08em;color:var(--fg-dim);white-space:nowrap}
+.ticker span::after{content:"✦";margin-left:48px;color:var(--gold)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+.sec{padding-block:84px}
+.sec.alt{background:var(--night-2);border-block:1px solid var(--line)}
+.sec h2{font-size:clamp(2.3rem,5.4vw,4.2rem);font-weight:800;margin-top:10px}
+.sec h2 .serif{font-weight:400;color:var(--gold-hi);font-size:1.02em}
+.sec .intro{max-width:40rem;color:var(--fg-dim);margin-top:16px;font-size:1.05rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media (max-width:860px){.split{grid-template-columns:1fr;gap:32px}.sec{padding-block:60px}}
+.photo{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.photo:hover img{transform:scale(1.05)}
+.photo figcaption{position:absolute;inset:auto 0 0 0;padding:40px 18px 14px;background:linear-gradient(transparent,rgba(7,11,29,.9));font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--gold-hi)}
+
+/* theme band */
+.theme{position:relative;text-align:center;padding-block:90px;overflow:hidden;background:linear-gradient(180deg,var(--night),var(--night-2))}
+.theme .yr{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-display);font-weight:900;font-size:clamp(11rem,38vw,30rem);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(226,173,74,.16);pointer-events:none;user-select:none}
+.theme .wrap{position:relative}
+.theme h2{font-size:clamp(2.6rem,7vw,5.6rem);font-weight:900}
+.theme blockquote{margin:26px auto 0;max-width:44rem;font-family:var(--f-serif);font-style:italic;font-size:clamp(1.3rem,2.6vw,1.9rem);line-height:1.3;color:var(--gold-hi)}
+.theme cite{display:block;margin-top:14px;font-family:var(--f-body);font-style:normal;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--fg-mute)}
+.theme .decl{max-width:38rem;margin:22px auto 0;color:var(--fg-dim)}
+
+/* next up */
+.next{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:stretch}
+@media (max-width:860px){.next{grid-template-columns:1fr}}
+.count{border:1px solid var(--line);border-radius:14px;padding:30px;background:linear-gradient(140deg,rgba(226,173,74,.1),transparent 55%),var(--night-3);position:relative;overflow:hidden}
+.count h3{font-size:clamp(1.9rem,3.8vw,2.9rem);font-weight:800;margin-top:10px}
+.count .when{color:var(--gold-hi);font-weight:600;margin-top:8px}
+.clock{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:26px}
+.clock div{background:rgba(7,11,29,.6);border:1px solid var(--line);border-radius:10px;padding:14px 6px;text-align:center}
+.clock b{display:block;font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,5vw,3.2rem);line-height:1;font-variant-numeric:tabular-nums;color:var(--fg)}
+.clock small{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--fg-mute)}
+.upnext{display:flex;flex-direction:column;gap:0;list-style:none;margin:0;padding:0}
+.upnext li{display:grid;grid-template-columns:74px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
+.upnext .d{font-family:var(--f-display);text-transform:uppercase;font-weight:800;line-height:1;text-align:center;color:var(--gold-hi)}
+.upnext .d b{display:block;font-size:2rem}
+.upnext .d small{font-size:.8rem;letter-spacing:.14em;color:var(--fg-mute)}
+.upnext strong{display:block;font-weight:600}
+.upnext em{font-style:normal;font-size:.85rem;color:var(--fg-mute)}
+
+/* chips + cards */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chips a{padding:10px 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:600;font-size:.9rem;color:var(--fg-dim);transition:all .35s var(--ease)}
+.chips a:hover{border-color:var(--gold);color:var(--gold-hi);transform:translateY(-3px)}
+.grid{display:grid;gap:18px;margin-top:40px}
+.g3{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.card{position:relative;display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:0 0 26px;background:var(--night-2);overflow:hidden;transform-style:preserve-3d;transition:transform .5s var(--ease),border-color .4s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),rgba(226,173,74,.16),transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none}
+.card:hover{border-color:rgba(226,173,74,.55)}
+.card:hover::before{opacity:1}
+.card svg.ic{width:38px;height:38px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.card .hd{position:relative;height:170px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 130%,rgba(226,173,74,.3),transparent 62%),repeating-linear-gradient(135deg,rgba(226,173,74,.06) 0 1px,transparent 1px 14px),var(--night-3)}
+.card .hd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;transition:transform 1.3s var(--ease)}
+.card:hover .hd img{transform:scale(1.08)}
+.card .hd.im::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,var(--night-2))}
+.card .hd svg.ic{width:64px;height:64px}
+.card .hd.im svg.ic{position:absolute;left:22px;bottom:-4px;z-index:1;width:40px;height:40px;stroke:var(--gold-hi)}
+.card h3,.card .aka,.card>p{padding-inline:24px}
+.card h3{font-size:1.7rem;font-weight:800;margin-top:18px}
+.card .aka{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-top:6px;font-weight:600}
+.card p{color:var(--fg-dim);font-size:.95rem;margin-top:12px}
+.card .n{position:absolute;top:10px;right:16px;z-index:1;font-family:var(--f-display);font-weight:900;font-size:3rem;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(247,223,160,.55)}
+
+/* about */
+.vision{list-style:none;margin:30px 0 0;padding:0;font-family:var(--f-display);text-transform:uppercase;font-weight:900;font-size:clamp(2.2rem,6.2vw,5rem);line-height:1}
+.vision li{padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:18px;align-items:baseline}
+.vision li small{font-family:var(--f-body);font-size:.7rem;letter-spacing:.2em;color:var(--gold);font-weight:600;flex:none;width:2.2rem}
+.vision li:nth-child(even){color:var(--gold-hi)}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:36px}
+.three div{border-top:2px solid var(--gold);padding-top:18px}
+.three b{font-family:var(--f-display);font-size:3rem;font-weight:900;line-height:1;text-transform:uppercase;display:block}
+.three span{color:var(--fg-dim)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:20px 0;display:flex;justify-content:space-between;gap:16px;align-items:center;font-family:var(--f-display);text-transform:uppercase;font-weight:700;font-size:1.5rem;letter-spacing:.02em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--f-body);font-weight:400;color:var(--gold);font-size:1.6rem;transition:transform .4s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 22px;color:var(--fg-dim);max-width:44rem}
+details p cite{color:var(--gold);font-style:normal;font-size:.85rem}
+.leaders{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:18px;margin-top:40px}
+.leader{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--night-2)}
+.leader .ph{aspect-ratio:4/5;max-width:100%;display:grid;place-items:center;background:radial-gradient(circle at 50% 120%,rgba(226,173,74,.28),transparent 60%),var(--night-3);font-family:var(--f-display);font-weight:900;font-size:4.2rem;color:var(--gold);letter-spacing:.04em;overflow:hidden}
+.leader .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;transition:transform 1.2s var(--ease)}
+.leader:hover .ph img{transform:scale(1.06)}
+@media (min-width:520px){.leader.wide{grid-column:span 2}.leader.wide .ph{aspect-ratio:448/269}}
+.leader p.sub{color:var(--fg-mute);font-size:.85rem;margin-top:6px}
+.leader .ph small{display:block;font-family:var(--f-body);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--fg-mute);font-weight:500;text-align:center;margin-top:6px}
+.leader div.tx{padding:18px 20px 22px}
+.leader .role{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.leader h3{font-size:1.35rem;font-weight:800;margin-top:8px;line-height:1.05}
+
+/* ---------- calendar (paper) ---------- */
+.calhead{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.legend button{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--fg-dim);font:600 .82rem var(--f-body);cursor:pointer;transition:all .3s}
+.legend button i{width:11px;height:11px;border-radius:50%;background:var(--c)}
+.legend button[aria-pressed="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.legend button:hover{border-color:var(--gold)}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:34px 22px;margin-top:44px}
+.month{position:relative;background:var(--paper);color:var(--ink);border-radius:6px;padding:26px 20px 20px;box-shadow:0 18px 50px rgba(0,0,0,.45);transition:transform .5s var(--ease),box-shadow .5s}
+.month:nth-child(odd){transform:rotate(-.6deg)}
+.month:nth-child(even){transform:rotate(.5deg)}
+.month:hover{transform:rotate(0) translateY(-6px);box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.month header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.month h3{font-size:2.3rem;font-weight:900;color:var(--ink)}
+.month header span{font-family:var(--f-display);font-weight:700;font-size:1.1rem;color:var(--c-quarterly)}
+.dow,.days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.dow{margin-top:10px;font-size:.64rem;letter-spacing:.14em;font-weight:700;color:var(--ink-dim)}
+.days{margin-top:4px;gap:2px 0;font-variant-numeric:tabular-nums;font-weight:600;font-size:.9rem}
+.days span{position:relative;height:34px;display:grid;place-items:center}
+.days span.sun{color:var(--c-communion)}
+.days span.has b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-weight:700;transition:transform .3s var(--ease)}
+.days span.has.run b{border-radius:0;width:100%}
+.days span.has.run.first b{border-radius:15px 0 0 15px}
+.days span.has.run.last b{border-radius:0 15px 15px 0}
+.days span.has.run.first.last b{border-radius:15px;width:30px}
+.days span.has:hover b{transform:scale(1.14)}
+.days span.has u{position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);display:flex;gap:2px;text-decoration:none}
+.days span.has u i{width:5px;height:5px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px var(--paper)}
+.days span.dim b{background:var(--paper-line);color:var(--ink-dim)}
+.days span.dim u{display:none}
+.evs{list-style:none;margin:14px 0 0;padding:12px 0 0;border-top:1px dashed var(--paper-line);display:flex;flex-direction:column;gap:9px;font-size:.84rem;line-height:1.3}
+.evs li{display:grid;grid-template-columns:10px 1fr;gap:9px;align-items:start;transition:opacity .3s}
+.evs li i{width:10px;height:10px;border-radius:50%;background:var(--c);margin-top:4px}
+.evs li b{display:block;font-weight:700}
+.evs li span{color:var(--ink-dim);font-size:.78rem}
+.evs li.dim{opacity:.28}
+.evs li.none{display:block;color:var(--ink-dim);font-style:italic}
+.month .mth{font-size:.72rem;letter-spacing:.06em;color:var(--ink-dim);margin-top:8px}
+.calnote{margin-top:44px;border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;background:var(--night-2)}
+.calnote h3{font-size:1.4rem;font-weight:800;color:var(--gold-hi)}
+.calnote p,.calnote li{color:var(--fg-dim);font-size:.92rem}
+.calnote ul{margin:10px 0 0;padding-left:18px}
+
+/* ---------- voices ---------- */
+.vhero{position:relative;min-height:440px;display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
+.vhero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14) translateY(-2%)}}
+.vhero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,29,.25),rgba(7,11,29,.55) 45%,var(--night) 96%)}
+.vhero .wrap{position:relative;z-index:1;width:100%;padding-block:120px 44px}
+.vhero h1{font-size:clamp(3.6rem,12vw,9.5rem);font-weight:900}
+.eq{display:flex;gap:5px;align-items:flex-end;height:44px;margin-bottom:18px}
+.eq i{width:6px;border-radius:3px;background:linear-gradient(var(--gold-hi),var(--gold));animation:eq 1.1s ease-in-out infinite alternate;transform-origin:bottom;height:100%}
+.eq i:nth-child(2n){animation-duration:.8s}.eq i:nth-child(3n){animation-duration:1.4s}.eq i:nth-child(5n){animation-duration:.65s}
+@keyframes eq{from{transform:scaleY(.18)}to{transform:scaleY(1)}}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-top:40px}
+.vid{position:relative;display:block;text-decoration:none;border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;max-width:100%;background:var(--night-3)}
+.vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62;transition:transform 1.2s var(--ease),opacity .5s}
+.vid:hover img{transform:scale(1.08);opacity:.85}
+.vid::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(7,11,29,.92))}
+.vid .play{position:absolute;top:16px;left:16px;z-index:1;width:52px;height:52px;border-radius:50%;background:var(--gold);display:grid;place-items:center;transition:transform .45s var(--ease)}
+.vid .play::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--gold);animation:ping 2.2s ease-out infinite}
+@keyframes ping{from{transform:scale(.9);opacity:.9}to{transform:scale(1.5);opacity:0}}
+.vid:hover .play{transform:scale(1.12)}
+.vid .play svg{width:18px;height:18px;fill:var(--night);margin-left:3px}
+.vid .tx{position:absolute;inset:auto 0 0 0;z-index:1;padding:18px}
+.vid .tx small{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-hi);font-weight:600}
+.vid .tx b{display:block;font-family:var(--f-display);text-transform:uppercase;font-size:1.7rem;font-weight:800;line-height:1;margin-top:6px}
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:40px}
+.gallery .photo{aspect-ratio:auto;height:300px}
+.gallery .a{grid-column:span 7}.gallery .b{grid-column:span 5}.gallery .c{grid-column:span 5}.gallery .d{grid-column:span 7}
+@media (max-width:700px){.gallery .photo{grid-column:span 12;height:230px}}
+
+/* ---------- connect / footer ---------- */
+.socials{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:36px}
+.soc{display:flex;align-items:center;gap:16px;padding:20px;border:1px solid var(--line);border-radius:14px;text-decoration:none;background:var(--night-2);transition:transform .45s var(--ease),border-color .4s,background .4s}
+.soc:hover{transform:translateY(-5px);border-color:var(--gold);background:var(--night-3)}
+.soc svg{width:34px;height:34px;fill:var(--gold);flex:none}
+.soc b{display:block;font-family:var(--f-display);text-transform:uppercase;font-size:1.4rem;font-weight:800;line-height:1}
+.soc span{font-size:.85rem;color:var(--fg-mute);word-break:break-all}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;margin-top:40px}
+.info h3{font-size:1.2rem;font-weight:700;color:var(--gold);letter-spacing:.12em}
+.info p,.info li{color:var(--fg-dim);margin-top:8px}
+.info ul{list-style:none;padding:0;margin:0}
+.info .bigold{font-family:var(--f-display);font-weight:800;font-size:1.9rem;color:var(--fg);line-height:1.1;text-transform:uppercase;user-select:all}
+.copy{margin-top:10px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--gold-hi);font:600 .78rem var(--f-body);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.copy:hover{border-color:var(--gold)}
+footer{border-top:1px solid var(--line);background:#04060f}
+
+
+
+footer .slogan{font-family:var(--f-display);text-transform:uppercase;font-weight:800;font-size:1.5rem;color:var(--gold-hi)}
+.pagehead{padding-block:70px 20px;position:relative}
+.pagehead h1{font-size:clamp(3.2rem,9vw,7rem);font-weight:900;margin-top:12px}
+.pagehead h1 .serif{font-weight:400;color:var(--gold-hi)}
+.pagehead p{max-width:42rem;color:var(--fg-dim);margin-top:18px;font-size:1.08rem}
+
+/* ---------- military ---------- */
+.mhero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.mhero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:kb 26s ease-in-out infinite alternate}
+.mhero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,11,29,.94),rgba(7,11,29,.62) 55%,rgba(7,11,29,.3)),linear-gradient(0deg,var(--night),transparent 40%)}
+.mhero .wrap{position:relative;z-index:1;padding-block:130px 56px}
+.mhero h1{font-size:clamp(3.4rem,11vw,8.6rem);font-weight:900;margin-top:12px}
+.mhero h1 .serif{color:var(--gold-hi);font-weight:400}
+.mhero p.l{max-width:38rem;font-size:1.1rem;margin-top:18px}
+.stripes{display:flex;gap:6px;margin-bottom:18px}
+.stripes i{width:44px;height:5px;background:var(--gold);transform-origin:left;animation:stripe 1s var(--ease) both}
+.stripes i:nth-child(2){animation-delay:.12s;opacity:.7}.stripes i:nth-child(3){animation-delay:.24s;opacity:.4}
+@keyframes stripe{from{transform:scaleX(0)}}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:40px}
+.four div{border:1px solid var(--line);border-radius:14px;padding:24px;background:var(--night-2)}
+.four b{display:block;font-family:var(--f-display);text-transform:uppercase;font-size:1.5rem;font-weight:800;color:var(--gold-hi);line-height:1.05}
+.four span{display:block;color:var(--fg-dim);font-size:.94rem;margin-top:10px}
+.strip{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:40px}
+.strip .photo{height:320px}
+.strip .s4{grid-column:span 4}.strip .s6{grid-column:span 6}.strip .s3{grid-column:span 3}.strip .s5{grid-column:span 5}.strip .s7{grid-column:span 7}
+@media (max-width:760px){.strip .photo{grid-column:span 12;height:260px}}
+/* ---------- gallery ---------- */
+.bucket{margin-top:64px}
+.bucket header{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.bucket header h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:800;margin:0}
+.bucket header span{font-family:var(--f-display);font-weight:700;color:var(--gold);font-size:1.2rem;letter-spacing:.06em}
+.gal{columns:4 230px;column-gap:14px;margin-top:20px}
+.gal figure{break-inside:avoid;margin:0 0 14px;border-radius:10px;overflow:hidden;position:relative;border:1px solid var(--line);background:var(--night-3)}
+.gal button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.gal img{display:block;width:100%;height:auto;transition:transform 1.1s var(--ease),filter .5s}
+.gal figure:hover img{transform:scale(1.06)}
+.bucket.pop .gal figure{animation:pop .7s var(--ease) both;animation-delay:calc(var(--i)*45ms)}
+@keyframes pop{from{opacity:0;transform:translateY(26px) scale(.94)}to{opacity:1;transform:none}}
+.gfilter{position:sticky;top:calc(env(safe-area-inset-top,0px) + 69px);z-index:20;background:rgba(7,11,29,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding-block:12px;border-bottom:1px solid var(--line)}
+.gfilter .legend{margin-top:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.gfilter .legend::-webkit-scrollbar{display:none}
+.gfilter button{flex:none}
+.gfilter button small{color:var(--gold);font-weight:700}
+.gfilter button[aria-pressed="true"] small{color:var(--c-quarterly)}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(4,6,15,.94);display:grid;place-items:center;padding:max(20px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));animation:fade .35s ease}
+@keyframes fade{from{opacity:0}}
+.lb img{max-width:100%;max-height:78vh;border-radius:8px;box-shadow:0 30px 90px rgba(0,0,0,.7);animation:zoom .5s var(--ease)}
+@keyframes zoom{from{opacity:0;transform:scale(.92)}}
+.lb figure{text-align:center}
+.lb figcaption{margin-top:14px;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-hi);font-weight:600}
+.lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(13,20,48,.85);color:var(--gold-hi);font-size:1.3rem;cursor:pointer;display:grid;place-items:center}
+.lb button:hover{border-color:var(--gold)}
+.lb .x{top:max(16px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px))}
+.lb .pv{left:max(12px,env(safe-area-inset-left,0px));top:50%;margin-top:-24px}
+.lb .nx{right:max(12px,env(safe-area-inset-right,0px));top:50%;margin-top:-24px}
+.qr{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-top:60px;border:1px solid var(--line);border-radius:14px;padding:24px;background:var(--night-2)}
+.qr img{width:170px;height:170px;border-radius:10px;background:var(--paper);padding:8px}
+.qr h3{font-size:2rem;font-weight:800}
+.qr p{color:var(--fg-dim);max-width:30rem;margin-top:8px}
+/* ---------- about (long read) ---------- */
+.ahero .wrap{padding-block:110px 50px}
+.abody{display:grid;grid-template-columns:210px minmax(0,1fr);gap:64px;padding-block:70px 90px;align-items:start}
+.aindex{position:sticky;top:calc(env(safe-area-inset-top,0px) + 100px);display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.aindex button{background:none;border:0;border-left:2px solid transparent;margin-left:-1px;padding:9px 0 9px 18px;text-align:left;color:var(--fg-mute);font:600 .82rem var(--f-body);letter-spacing:.05em;cursor:pointer;transition:color .3s,border-color .3s,padding .4s var(--ease)}
+.aindex button:hover{color:var(--fg)}
+.aindex button.on{color:var(--gold-hi);border-left-color:var(--gold);padding-left:26px}
+.acontent{display:flex;flex-direction:column;gap:84px;min-width:0}
+.ch h2{font-size:clamp(2.1rem,4.6vw,3.6rem);font-weight:800;margin-top:10px}
+.ch h2 .serif{font-weight:400;color:var(--gold-hi);font-size:1.02em}
+.ch cite{margin-left:2px}
+.ch>p,.ch .cols p{color:var(--fg-dim);font-size:1.06rem;line-height:1.72;max-width:42rem;margin-top:18px}
+.ch strong{color:var(--fg)}
+.ch a{color:var(--gold-hi)}
+.ch cite{font-style:normal;color:var(--gold);font-size:.84rem;white-space:nowrap}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:44px;align-items:start;margin-top:6px}
+.cols.even{grid-template-columns:1fr 1fr;margin-top:30px}
+.cols .photo{margin-top:22px;justify-self:end}
+.slog{margin:14px 0 6px;font-family:var(--f-serif);font-style:italic;font-size:clamp(2.2rem,5.4vw,4rem);line-height:1.05;color:var(--gold-hi);border-left:3px solid var(--gold);padding-left:24px}
+.verse{margin:22px 0 0;font-family:var(--f-serif);font-style:italic;font-size:clamp(1.4rem,2.8vw,2rem);line-height:1.3;color:var(--gold-hi);max-width:40rem}
+.verse cite{display:block;margin-top:12px;font-family:var(--f-body);letter-spacing:.2em;text-transform:uppercase;font-size:.74rem;color:var(--fg-mute)}
+.vis{margin:30px 0 0}
+.vis>div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:30px;padding:26px 0;border-top:1px solid var(--line);align-items:start}
+.vis>div:last-child{border-bottom:1px solid var(--line)}
+.vis dt{font-family:var(--f-display);text-transform:uppercase;font-weight:800;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1}
+.vis>div:nth-child(even) dt{color:var(--gold-hi)}
+.vis dd{margin:0;color:var(--fg-dim);line-height:1.7}
+.mis{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:30px}
+.mis>div{border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:4px 4px 14px 14px;padding:24px;background:var(--night-2)}
+.mis b{display:block;font-family:var(--f-display);text-transform:uppercase;font-weight:900;font-size:2rem;line-height:1}
+.mis em{display:block;font-family:var(--f-serif);font-size:1.25rem;color:var(--gold-hi);margin-top:2px}
+.mis p{color:var(--fg-dim);font-size:.96rem;line-height:1.65;margin-top:12px}
+.mis.three3 b{font-size:1.5rem;color:var(--gold-hi)}
+h3.sub{font-size:1.5rem;font-weight:800;margin-top:44px;color:var(--fg)}
+.cols.even h3.sub{margin-top:0}
+.acc{margin-top:26px;border-top:1px solid var(--line)}
+.steps{list-style:none;counter-reset:s;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.steps li{counter-increment:s;border:1px solid var(--line);border-radius:14px;padding:20px;color:var(--fg-dim);background:var(--night-2)}
+.steps li::before{content:counter(s);display:block;font-family:var(--f-display);font-weight:900;font-size:2.4rem;line-height:1;color:var(--gold);margin-bottom:8px}
+.steps b{color:var(--fg)}
+.ticks{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;color:var(--fg-dim)}
+.ticks li{padding-left:26px;position:relative}
+.ticks li::before{content:"";position:absolute;left:0;top:.62em;width:14px;height:2px;background:var(--gold)}
+.ticks b{color:var(--fg)}
+.rows{margin:28px 0 0}
+.rows>div{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:24px;padding:18px 0;border-top:1px solid var(--line);align-items:baseline}
+.rows>div:last-child{border-bottom:1px solid var(--line)}
+.rows dt{font-family:var(--f-display);text-transform:uppercase;font-weight:800;font-size:1.35rem;line-height:1.05}
+.rows dd{margin:0;color:var(--fg-dim)}
+.rows.tight{margin-top:0}
+.rows.tight dt{font-size:1.15rem}
+.ch .leaders{margin-top:34px}
+@media (max-width:940px){.abody{grid-template-columns:1fr;gap:0;padding-block:50px 70px}.aindex{display:none}.cols,.cols.even,.vis>div,.rows>div{grid-template-columns:1fr;gap:10px}.cols .photo{justify-self:start}.acontent{gap:64px}}
+/* ---------- connect ---------- */
+.cgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:stretch}
+.vcard{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--night-2);display:flex;flex-direction:column}
+.vph{aspect-ratio:16/8;max-width:100%;overflow:hidden}
+.vph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.6s var(--ease)}
+.vcard:hover .vph img{transform:scale(1.05)}
+.vtx{padding:28px}
+.big{font-family:var(--f-display);font-weight:800;font-size:clamp(1.8rem,3.6vw,2.6rem);color:var(--fg);line-height:1.05;text-transform:uppercase;user-select:all;margin-top:10px}
+.vbtn{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:22px}
+.vbtn .copy,.callbox .copy{margin-top:0}
+.cside{display:flex;flex-direction:column;gap:24px}
+.callbox{border-radius:18px;padding:28px;background:linear-gradient(135deg,var(--gold),var(--gold-hi));color:var(--night)}
+.callbox .eyebrow{color:var(--night)}
+.callbox .big{color:var(--night);font-size:clamp(2.2rem,4.4vw,3.2rem)}
+.callbox .copy{margin-top:16px;border-color:rgba(7,11,29,.45);color:var(--night)}
+.cside .rows{border:1px solid var(--line);border-radius:18px;padding:6px 24px;background:var(--night-2);flex:1}
+.cside .rows>div:first-child{border-top:0}.cside .rows>div:last-child{border-bottom:0}
+.soc2{margin-top:36px;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}
+.soc2 .socials{margin-top:0;grid-template-columns:1fr 1fr}
+.soc2 .qr{margin-top:0;flex-direction:column;align-items:flex-start;justify-content:center}
+@media (max-width:860px){.cgrid,.soc2{grid-template-columns:1fr}.soc2 .socials{grid-template-columns:1fr}}
+/* ---------- announcements deck ---------- */
+.deck{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--night-2)}
+.stage{position:relative;aspect-ratio:16/9;max-width:100%;background:#000;overflow:hidden}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(1.03);transition:opacity .7s ease,transform 1.2s var(--ease)}
+.stage img.on{opacity:1;transform:none}
+.stage button{position:absolute;top:50%;margin-top:-24px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(7,11,29,.8);color:var(--gold-hi);font-size:1.4rem;cursor:pointer;z-index:2;display:grid;place-items:center;transition:transform .3s var(--ease),border-color .3s}
+.stage button:hover{border-color:var(--gold);transform:scale(1.1)}
+.stage .pv{left:14px}.stage .nx{right:14px}
+.dmeta{display:flex;justify-content:space-between;gap:20px 30px;flex-wrap:wrap;align-items:center;padding:24px 26px}
+.dmeta h2{font-size:clamp(1.6rem,3.2vw,2.4rem);font-weight:800;margin-top:6px}
+.dmeta p:last-child{color:var(--fg-dim);margin-top:6px}
+.dbtn{display:flex;gap:12px;flex-wrap:wrap}
+.thumbs{display:flex;gap:10px;overflow-x:auto;padding:0 26px 24px;scrollbar-width:thin}
+.thumbs button{flex:none;width:150px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:#000;cursor:pointer;opacity:.55;transition:opacity .3s,border-color .3s,transform .4s var(--ease)}
+.thumbs button img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.thumbs button:hover{opacity:1;transform:translateY(-3px)}
+.thumbs button.on{opacity:1;border-color:var(--gold)}
+/* ---------- ministry pop-up ---------- */
+.card{cursor:pointer}
+.card .more{display:inline-block;margin:16px 24px 0;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--gold-hi)}
+.modal{position:fixed;inset:0;z-index:90;background:rgba(4,6,15,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:max(18px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(18px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));animation:fade .3s ease}
+.mbox{position:relative;width:min(760px,100%);max-height:100%;overflow:auto;background:var(--night-2);border:1px solid rgba(226,173,74,.45);border-radius:18px;box-shadow:0 40px 120px rgba(0,0,0,.7);animation:mrise .55s var(--ease)}
+@keyframes mrise{from{opacity:0;transform:translateY(40px) scale(.96)}}
+.mbox .mh{position:relative;height:310px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 130%,rgba(226,173,74,.3),transparent 62%),repeating-linear-gradient(135deg,rgba(226,173,74,.06) 0 1px,transparent 1px 14px),var(--night-3)}
+.mbox .mh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.mbox .mh.im::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 72%,var(--night-2))}
+.mbox .mh svg{width:84px;height:84px;stroke:var(--gold);fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.mbox .mb{padding:6px 32px 34px}
+.mbox h2{font-size:clamp(2rem,5vw,3rem);font-weight:900;margin-top:8px}
+.mbox .mb p{color:var(--fg-dim);line-height:1.7;margin-top:14px}
+.mbox .mb ul{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;color:var(--fg-dim)}
+.mbox .mb li{padding-left:24px;position:relative}
+.mbox .mb li::before{content:"";position:absolute;left:0;top:.62em;width:13px;height:2px;background:var(--gold)}
+.mbox .mb li b{color:var(--fg)}
+.mbox .x{position:absolute;top:14px;right:14px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(7,11,29,.8);color:var(--gold-hi);font-size:1.1rem;cursor:pointer}
+.mbox .x:hover{border-color:var(--gold)}
+.mbox .mf{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+/* ---------- donations ---------- */
+.ghero>img{object-position:50% 35%}
+.give{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px;margin-top:40px}
+.gcard{position:relative;border:1px solid var(--line);border-radius:18px;padding:30px 28px 28px;background:linear-gradient(160deg,rgba(226,173,74,.09),transparent 55%),var(--night-2);overflow:hidden;transition:transform .5s var(--ease),border-color .4s,box-shadow .5s}
+.gcard::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(247,223,160,.14) 50%,transparent 65%);transform:translateX(-110%);transition:transform 1s var(--ease);pointer-events:none}
+.gcard:hover{transform:translateY(-8px);border-color:var(--gold);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.gcard:hover::after{transform:translateX(110%)}
+.gtag{display:inline-block;font-family:var(--f-display);text-transform:uppercase;font-weight:900;font-size:2.6rem;line-height:1;letter-spacing:.02em;color:var(--gold-hi)}
+.gl{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--fg-mute);font-weight:600;margin-top:26px}
+.gv{font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,4vw,2.7rem);line-height:1.05;color:var(--fg);margin-top:6px;user-select:all;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.gv.sm{font-size:1.7rem;text-transform:uppercase}
+.gor{font-family:var(--f-serif);font-style:italic;color:var(--gold-hi);font-size:1.2rem;margin-top:4px}
+.gn{color:var(--fg-dim);font-size:.93rem;line-height:1.6;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.gcard .copy{margin-top:14px}
+.gcard.gold{background:linear-gradient(150deg,var(--gold),var(--gold-hi));border-color:transparent;color:var(--night)}
+.gcard.gold .gtag,.gcard.gold .gv{color:var(--night)}
+.gcard.gold .gl{color:rgba(7,11,29,.7)}
+.gcard.gold .gn{color:rgba(7,11,29,.82);border-top-color:rgba(7,11,29,.25)}
+.gcard.gold .copy{border-color:rgba(7,11,29,.5);color:var(--night)}
+.gphone{font-family:var(--f-display);font-weight:800;font-size:2rem;line-height:1;user-select:all}
+.gother{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:36px;background:var(--night-2)}
+.gother h2{font-size:clamp(1.9rem,4vw,3rem)}
+.gother p:last-child{color:var(--fg-dim);max-width:38rem;margin-top:12px}
+.gverse{text-align:center;margin:64px auto 0}
+@media (max-width:760px){.gother{grid-template-columns:1fr;padding:26px}}
+/* ---------- ministry detail ---------- */
+.mdh .wrap{padding-block:96px 54px}
+.mdh.noimg{background:radial-gradient(900px 480px at 85% 0%,rgba(194,53,122,.2),transparent 62%),radial-gradient(700px 500px at 0% 100%,rgba(226,173,74,.16),transparent 60%),repeating-linear-gradient(135deg,rgba(226,173,74,.05) 0 1px,transparent 1px 16px),var(--night-2)}
+.mdh.noimg::after{display:none}
+.mdh h1{font-size:clamp(2.9rem,9vw,7rem)}
+.mdh p.l{max-width:44rem;color:var(--fg)}
+.back{display:inline-block;margin-bottom:34px;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--gold-hi);text-decoration:none;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(7,11,29,.55);transition:border-color .3s,transform .4s var(--ease)}
+.back:hover{border-color:var(--gold);transform:translateX(-4px)}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:56px;align-items:start}
+.mmain p{font-size:1.12rem;line-height:1.75;color:var(--fg-dim);max-width:42rem}
+.mmain p+p{margin-top:18px}
+.mmain p:first-child{font-size:1.3rem;color:var(--fg);line-height:1.6}
+.mside{border:1px solid rgba(226,173,74,.4);border-radius:18px;padding:28px;background:linear-gradient(160deg,rgba(226,173,74,.1),transparent 60%),var(--night-2)}
+.mside svg.ic{width:46px;height:46px;stroke:var(--gold);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.mside dl{margin:18px 0 22px}
+.mside dl div{padding:13px 0;border-top:1px solid var(--line)}
+.mside dt{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.mside dd{margin:4px 0 0;color:var(--fg);font-weight:600}
+.mside .btn{width:100%;justify-content:center}
+.ticks.lg{font-size:1.05rem;line-height:1.6;gap:16px;margin-top:30px;max-width:48rem}
+.sec .rows{max-width:60rem}
+.mnav{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}
+.mnav a{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:20px 22px;border:1px solid var(--line);border-radius:14px;text-decoration:none;background:var(--night-2);transition:border-color .3s,transform .45s var(--ease)}
+.mnav a:hover{border-color:var(--gold);transform:translateY(-4px)}
+.mnav a.r{text-align:right}
+.mnav a.mid{align-items:center;background:transparent}
+.mnav small{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--fg-mute);font-weight:700}
+.mnav b{font-family:var(--f-display);text-transform:uppercase;font-size:1.35rem;line-height:1.05;color:var(--gold-hi)}
+@media (max-width:900px){.mgrid{grid-template-columns:1fr;gap:30px}.mnav{grid-template-columns:1fr 1fr}.mnav a.mid{grid-column:1/-1;order:3}}
+@media (max-width:700px){.mdh .wrap{padding-block:60px 36px}.mdh h1{font-size:clamp(2.5rem,13vw,3.6rem)}.back{margin-bottom:24px}.mmain p:first-child{font-size:1.14rem}.mmain p{font-size:1.02rem}.mnav b{font-size:1.1rem}.mnav a{padding:16px}}
+/* ---------- about extras ---------- */
+.lessons{list-style:none;counter-reset:l;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 34px;max-width:54rem}
+.lessons li{counter-increment:l;display:grid;grid-template-columns:2.4rem 1fr;gap:6px;align-items:baseline;padding:13px 0;border-top:1px solid var(--line);color:var(--fg)}
+.lessons li::before{content:counter(l,decimal-leading-zero);font-family:var(--f-display);font-weight:800;color:var(--gold);font-size:1.15rem}
+.tag3{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.tag3 span{font-family:var(--f-display);text-transform:uppercase;font-weight:800;font-size:1.25rem;letter-spacing:.04em;padding:10px 18px;border:1px solid rgba(226,173,74,.45);border-radius:999px;color:var(--gold-hi)}
+.mis.six{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.mis.six b{font-size:1.4rem;color:var(--gold-hi)}
+/* ---------- footer ---------- */
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr .9fr 1.2fr;gap:44px;padding-block:64px 48px}
+footer .fgrid img{height:auto;width:170px}
+.fb p{color:var(--fg-dim);max-width:22rem;margin-top:18px;font-size:.95rem}
+footer h4{font:700 .72rem var(--f-body);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+footer .fgrid p{color:var(--fg-dim);font-size:.95rem;margin-top:4px}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+footer a{color:var(--fg-dim);text-decoration:none;transition:color .3s}
+footer a:hover{color:var(--gold-hi)}
+.fsoc a{display:flex;align-items:center;gap:12px}
+.fsoc svg{width:26px;height:26px;fill:var(--gold);flex:none;transition:transform .4s var(--ease)}
+.fsoc a:hover svg{transform:translateY(-3px) scale(1.1)}
+.fsoc span{display:flex;flex-direction:column;font-size:.8rem;line-height:1.3;color:var(--fg-mute)}
+.fsoc b{color:var(--fg);font-size:.92rem}
+.fbar{border-top:1px solid var(--line)}
+.fbar .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding-block:18px;font-size:.8rem;color:var(--fg-mute)}
+@media (max-width:860px){.fgrid{grid-template-columns:1fr 1fr;gap:36px}.fb{grid-column:1/-1}}
+@media (max-width:480px){.fgrid{grid-template-columns:1fr}}
+/* ---------- header, desktop ---------- */
+.util{display:none}
+@media (min-width:1101px){
+  .util{display:block;background:#04060f;border-bottom:1px solid var(--line);font-size:.74rem;letter-spacing:.07em;color:var(--fg-mute)}
+  .util .wrap{display:flex;align-items:center;gap:14px;min-height:38px;max-width:1420px}
+  .util .sp{flex:1}
+  .util .dot{width:4px;height:4px;border-radius:50%;background:var(--gold)}
+  .util .ut{text-transform:uppercase;letter-spacing:.2em;font-size:.64rem;color:var(--gold);font-weight:600}
+  .usoc{display:flex;gap:6px}
+  .usoc a{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;transition:background .3s,transform .4s var(--ease)}
+  .usoc a:hover{background:rgba(226,173,74,.16);transform:translateY(-2px)}
+  .usoc svg{width:15px;height:15px;fill:var(--gold-hi)}
+  .top{background:rgba(7,11,29,.88);border-bottom:0;transition:box-shadow .4s}
+  .top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold) 18%,var(--gold-hi) 50%,var(--gold) 82%,transparent);opacity:.6}
+  .top.scrolled{box-shadow:0 16px 44px rgba(0,0,0,.5)}
+  .top .wrap{min-height:88px;gap:30px;flex-wrap:nowrap;transition:min-height .45s var(--ease)}
+  .top.scrolled .wrap{min-height:64px}
+  .brand{gap:14px}
+  .brand img{height:60px;transition:height .45s var(--ease)}
+  .top.scrolled .brand img{height:44px}
+  .brand b{font-size:1.8rem;letter-spacing:.09em;transition:font-size .45s var(--ease)}
+  .top.scrolled .brand b{font-size:1.45rem}
+  .brand small{font-size:.62rem;letter-spacing:.36em;margin-top:5px}
+  .tabs{margin-left:auto;width:auto;gap:2px;align-items:center;justify-content:flex-end;overflow:visible}
+  .tabs a{padding:11px 13px;border-radius:999px;font-size:.78rem;letter-spacing:.08em;transition:color .3s,background .35s,transform .4s var(--ease)}
+  .tabs a::after{left:13px;right:13px;bottom:6px}
+  .tabs a:hover{color:var(--fg);background:rgba(243,239,228,.07)}
+  .tabs a[aria-current="page"]{color:var(--gold-hi);background:rgba(226,173,74,.1)}
+  .tabs a.navgive{margin-left:14px;padding:12px 22px;background:linear-gradient(100deg,var(--gold),var(--gold-hi));color:var(--night);font-weight:700;box-shadow:0 8px 22px rgba(226,173,74,.3)}
+  .tabs a.navgive::after{display:none}
+  .tabs a.navgive:hover{color:var(--night);background:linear-gradient(100deg,var(--gold-hi),#fff3cf);transform:translateY(-2px)}
+  .tabs a.navgive[aria-current="page"]{color:var(--night);background:linear-gradient(100deg,var(--gold),var(--gold-hi));box-shadow:0 0 0 2px var(--night),0 0 0 4px var(--gold-hi)}
+  .gfilter{top:calc(env(safe-area-inset-top,0px) + 64px)}
+}
+@media (min-width:1101px) and (max-width:1320px){
+  .top .wrap{gap:14px}
+  .brand img{height:48px}.brand b{font-size:1.4rem}.brand small{font-size:.54rem;letter-spacing:.28em}
+  .tabs a{padding:9px 8px;font-size:.7rem;letter-spacing:.04em}
+  .tabs a::after{left:8px;right:8px}
+  .tabs a.navgive{padding:10px 14px;margin-left:6px}
+  .util .ut{display:none}
+}
+/* ---------- mobile ---------- */
+.mbtn{display:none;margin-left:auto;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:rgba(13,20,48,.7);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex:none}
+.mbtn i{display:block;width:20px;height:2px;border-radius:2px;background:var(--gold-hi);transition:transform .4s var(--ease),opacity .3s}
+.top.open .mbtn i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.top.open .mbtn i:nth-child(2){opacity:0}
+.top.open .mbtn i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:1100px){
+  .top{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--night)}
+  .top .wrap{flex-wrap:nowrap;gap:12px;padding-top:0;min-height:62px}
+  .mbtn{display:flex}
+  .tabs{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 63px);bottom:0;margin:0;width:auto;display:flex;flex-direction:column;gap:0;overflow-y:auto;background:rgba(7,11,29,.98);padding:10px max(20px,env(safe-area-inset-right,0px)) calc(30px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .35s ease,transform .45s var(--ease),visibility 0s .45s}
+  .top.open .tabs{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease,transform .45s var(--ease)}
+  .tabs a{padding:13px 2px;font-family:var(--f-display);font-size:1.5rem;font-weight:800;letter-spacing:.03em;border-bottom:1px solid var(--line);color:var(--fg)}
+  .tabs a::after{display:none}
+  .tabs a[aria-current="page"]{color:var(--gold-hi)}
+  .gfilter{top:calc(env(safe-area-inset-top,0px) + 63px)}
+}
+@media (max-width:700px){
+  body{font-size:15.5px}
+  .sec{padding-block:48px}
+  .pagehead{padding-block:44px 10px}
+  .pagehead h1{font-size:clamp(2.5rem,12.5vw,3.6rem)}
+  .sec h2{font-size:clamp(2rem,9vw,2.6rem)}
+  .hero{min-height:74vh;min-height:74svh}
+  .hero .wrap{padding-block:60px 24px}
+  .slide img{object-position:42% 50%}
+  .ticker div{font-size:1rem;gap:32px}.ticker span::after{margin-left:32px}
+  .theme{padding-block:60px}
+  .count{padding:22px}.clock{gap:6px}.clock div{padding:12px 2px}
+  .upnext li{grid-template-columns:60px 1fr;gap:12px}
+  .btn{padding:13px 18px;font-size:.84rem}
+  .mhero .wrap,.ahero .wrap{padding-block:84px 36px}
+  .mhero h1{font-size:clamp(2.7rem,14vw,4rem)}
+  .vhero{min-height:340px}.vhero .wrap{padding-block:90px 30px}
+  .vhero h1{font-size:clamp(3rem,16vw,4.6rem)}
+  .abody{padding-block:36px 56px}
+  .ch h2{font-size:clamp(1.9rem,8.6vw,2.5rem)}
+  .slog{font-size:2.1rem;padding-left:16px}
+  .cols .photo{max-width:100%!important;width:100%}
+  .grid.g3,.give,.mis,.four,.vids{grid-template-columns:1fr}
+  .leaders{grid-template-columns:1fr 1fr;gap:12px}
+  .leader.wide{grid-column:1/-1}
+  .leader div.tx{padding:14px 14px 18px}.leader h3{font-size:1.1rem}
+  .card .hd{height:190px}
+  .months{grid-template-columns:1fr;gap:30px}
+  .month{transform:none!important;padding:26px 16px 18px}
+  .days span{height:40px}.days{font-size:1rem}
+  .days span.has b{width:34px;height:34px}.days span.has.run b{width:100%}.days span.has.run.first.last b{width:34px}
+  .legend{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}
+  .legend::-webkit-scrollbar{display:none}.legend button{flex:none}
+  .gfilter .legend{margin-inline:0;padding-inline:0}
+  .gal{columns:2;column-gap:10px}.gal figure{margin-bottom:10px}
+  .bucket{margin-top:44px}
+  .stage button{width:40px;height:40px;margin-top:-20px}.stage .pv{left:8px}.stage .nx{right:8px}
+  .dmeta{padding:18px 16px}.dbtn{width:100%;flex-direction:column}.dbtn .btn{justify-content:center}
+  .thumbs{padding:0 16px 18px}.thumbs button{width:112px}
+  .vtx,.callbox{padding:22px}.cside .rows{padding:4px 18px}
+  .vbtn .btn{width:100%;justify-content:center}
+  .qr{padding:20px}.soc{padding:16px}
+  .gcard{padding:24px 20px}.gtag{font-size:2.2rem}
+  .mbox .mh{height:210px}.mbox .mb{padding:4px 20px 26px}
+  .mbox .mf .btn{width:100%;justify-content:center}
+  .lb .pv,.lb .nx{top:auto;bottom:max(18px,env(safe-area-inset-bottom,0px));margin-top:0}
+  .fgrid{padding-block:44px 32px}
+  .fbar .wrap{flex-direction:column}
+  .strip .photo{height:230px}
+  .postcard{transform:none}
+}
+@media (max-width:420px){.leaders{grid-template-columns:1fr}.brand b{font-size:1.1rem}.brand small{font-size:.5rem;letter-spacing:.24em}.brand img{height:36px}}
+/* ================= PHONE AND TABLET EXPERIENCE ================= */
+.mhome,.bbar,.mjump,.prog{display:none}
+@media (max-width:1100px){
+  .prog{display:block;position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:2px;z-index:70;background:linear-gradient(90deg,var(--gold),var(--gold-hi));transform:scaleX(0);transform-origin:left}
+  .mbtn{display:none!important}
+  .top .wrap{justify-content:center;min-height:58px}
+  .brand img{height:38px}
+  /* bottom bar */
+  .bbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:55;background:rgba(7,11,29,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
+  .bbar a,.bbar button{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px 6px;background:none;border:0;color:var(--fg-mute);text-decoration:none;font:600 .66rem var(--f-body);letter-spacing:.06em;cursor:pointer;transition:color .3s,transform .2s;-webkit-tap-highlight-color:transparent}
+  .bbar svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s var(--ease)}
+  .bbar a:active,.bbar button:active{transform:scale(.9)}
+  .bbar .bhome{justify-content:center;padding:2px}
+  .bbar .bhome img{height:40px;width:auto;display:block;filter:drop-shadow(0 0 10px rgba(226,173,74,.45));transition:transform .45s var(--ease)}
+  .bbar .bhome.on img{transform:translateY(-2px) scale(1.08)}
+  .bbar .on{color:var(--gold-hi)}
+  .bbar .on svg{transform:translateY(-3px) scale(1.12)}
+  .bbar .on::before{content:"";position:absolute;top:-7px;left:50%;width:26px;height:3px;margin-left:-13px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--gold),var(--gold-hi));animation:barIn .45s var(--ease)}
+  @keyframes barIn{from{transform:scaleX(0)}}
+  footer{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+  .lb,.modal{z-index:95}
+  /* full menu sheet */
+  .tabs{top:calc(env(safe-area-inset-top,0px) + var(--hh,59px));bottom:calc(63px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:minmax(74px,auto);align-content:start;gap:10px;padding:18px max(18px,env(safe-area-inset-right,0px)) 24px max(18px,env(safe-area-inset-left,0px));background:radial-gradient(520px 300px at 100% 0%,rgba(194,53,122,.2),transparent 65%),radial-gradient(480px 320px at 0% 100%,rgba(226,173,74,.14),transparent 65%),rgba(7,11,29,.985);transform:none}
+  .tabs a{display:flex;align-items:flex-end;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(21,30,68,.55);font-size:1.04rem;line-height:1.05;opacity:0;transform:translateY(18px) scale(.97);transition:opacity .4s ease,transform .5s var(--ease),border-color .3s}
+  .top.open .tabs a{opacity:1;transform:none}
+  .top.open .tabs a:nth-child(1){transition-delay:.03s}.top.open .tabs a:nth-child(2){transition-delay:.06s}.top.open .tabs a:nth-child(3){transition-delay:.09s}.top.open .tabs a:nth-child(4){transition-delay:.12s}.top.open .tabs a:nth-child(5){transition-delay:.15s}.top.open .tabs a:nth-child(6){transition-delay:.18s}.top.open .tabs a:nth-child(7){transition-delay:.21s}.top.open .tabs a:nth-child(8){transition-delay:.24s}.top.open .tabs a:nth-child(9){transition-delay:.27s}.top.open .tabs a:nth-child(10){transition-delay:.3s}
+  .tabs a[aria-current="page"]{border-color:var(--gold);background:linear-gradient(150deg,rgba(226,173,74,.22),rgba(21,30,68,.55))}
+  .tabs a.navgive{grid-column:1/-1;align-items:center;justify-content:center;background:linear-gradient(100deg,var(--gold),var(--gold-hi));color:var(--night);border-color:transparent}
+  .hero .wrap{padding-bottom:104px}
+  .gfilter{top:calc(env(safe-area-inset-top,0px) + var(--hh,59px))}
+}
+@media (max-width:700px){
+  h1,h2,h3{letter-spacing:0}
+  .eyebrow{font-size:.68rem;letter-spacing:.22em}
+  .sec{padding-block:54px}
+  .sec h2{font-size:clamp(2.15rem,9.6vw,2.8rem);line-height:.98}
+  .sec .intro{font-size:1.02rem}
+  /* ----- home hero ----- */
+  .hero{display:block;min-height:0;border-bottom:0;background:var(--night)}
+  .slides{position:relative;inset:auto;height:44vh;height:44svh;min-height:300px;overflow:hidden}
+  .slide img{object-position:44% 62%}
+  .hero::after{inset:0 0 auto 0;height:44vh;height:44svh;min-height:300px;background:linear-gradient(180deg,rgba(7,11,29,.3) 0%,rgba(7,11,29,0) 26%,rgba(7,11,29,.3) 58%,rgba(7,11,29,.86) 84%,var(--night) 97%)}
+  .hero .wrap{padding-block:0 30px;margin-top:-84px}
+  .hfoot{display:block}
+  .hnote{display:none}
+  .mhome{display:block;text-align:center}
+  .mhome img{width:92px;height:auto;filter:drop-shadow(0 0 28px rgba(226,173,74,.6));animation:mpop 1.1s var(--ease) .15s both,floaty 5s ease-in-out 1.3s infinite alternate}
+  @keyframes mpop{from{opacity:0;transform:translateY(26px) scale(.8)}}
+  @keyframes floaty{to{transform:translateY(-7px)}}
+  .mhome .eyebrow{margin-top:12px;animation:fadeup .9s var(--ease) .35s both}
+  .mh1{font-family:var(--f-display);text-transform:uppercase;font-weight:900;font-size:clamp(2.9rem,14.5vw,4rem);line-height:.88;margin-top:6px;background:linear-gradient(180deg,var(--gold-hi) 10%,var(--gold) 55%,var(--gold-deep));-webkit-background-clip:text;background-clip:text;color:transparent;animation:fadeup 1s var(--ease) .45s both}
+  .mh1 span{display:block;font-family:var(--f-body);font-weight:700;font-size:.82rem;letter-spacing:.42em;color:var(--fg);margin-top:14px;padding-left:.42em}
+  .mh2{color:var(--fg-dim);max-width:19.5rem;margin:14px auto 0;font-size:1rem;line-height:1.55;animation:fadeup 1s var(--ease) .6s both}
+  .mh-btn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;animation:fadeup 1s var(--ease) .75s both}
+  .mh-btn .btn{justify-content:center;padding:15px 8px;font-size:.8rem}
+  .mh-scroll{display:none;width:1px;height:38px;margin:26px auto 0;background:linear-gradient(var(--gold),transparent);animation:drip 2s ease-in-out infinite}
+  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+  .ticker{padding-block:11px}
+  .theme{padding-block:64px}
+  .theme h2{font-size:clamp(2.6rem,12.5vw,3.6rem)}
+  .theme .yr{font-size:44vw}
+  .count{border-radius:20px}
+  .clock b{font-size:2.3rem}
+  .upnext li{padding:14px 0}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding:4px 20px}
+  .chips::-webkit-scrollbar{display:none}.chips a{flex:none;background:var(--night-3)}
+  .photo{border-radius:16px}
+  .split{gap:26px}
+  /* ----- swipe rows ----- */
+  .give,.mis,.four,.vids,.leaders,.steps,.three{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-20px;padding:6px 20px 14px;scroll-padding-inline:20px;-webkit-overflow-scrolling:touch}
+  .give::-webkit-scrollbar,.mis::-webkit-scrollbar,.four::-webkit-scrollbar,.vids::-webkit-scrollbar,.leaders::-webkit-scrollbar,.steps::-webkit-scrollbar,.three::-webkit-scrollbar{display:none}
+  .give>*,.mis>*,.four>*,.vids>*,.steps>*,.three>*{flex:0 0 80%;scroll-snap-align:start;min-width:0}
+  .leaders>*{flex:0 0 64%;scroll-snap-align:start}
+  .leaders>.leader.wide{flex-basis:84%}
+  .leader .ph{aspect-ratio:4/5}.leader.wide .ph{aspect-ratio:5/4}
+  .steps>*{flex-basis:62%}
+  .mis.six>*{flex-basis:66%}
+  .gcard:hover,.card:hover{transform:none}
+  .mis>div,.four div,.gcard,.steps li{border-radius:18px}
+  .vid{aspect-ratio:4/3}
+  /* ----- ministries as a list ----- */
+  .grid.g3{display:flex;flex-direction:column;gap:10px;margin-top:26px}
+  .card{display:grid;grid-template-columns:92px minmax(0,1fr) 22px;grid-template-rows:1fr 1fr;align-items:center;gap:0 14px;padding:0;border-radius:18px;transform:none!important;min-height:92px}
+  .card .hd{grid-row:1/3;height:100%;min-height:92px;border-radius:0}
+  .card .hd.im::after{display:none}
+  .card .hd svg.ic{width:34px;height:34px}
+  .card .hd.im svg.ic{display:none}
+  .card .n,.card>p:not(.aka){display:none}
+  .card h3{grid-column:2;grid-row:1/3;padding:0;margin:0;font-size:1.35rem;line-height:1.02;align-self:center}
+  .card h3:has(+ .aka){grid-row:1;align-self:end}
+  .card .aka{grid-column:2;grid-row:2;padding:0;margin:5px 0 0;font-size:.62rem;letter-spacing:.14em;align-self:start}
+  .card .more{grid-column:3;grid-row:1/3;margin:0;font-size:0;color:var(--gold)}
+  .card .more::after{content:"›";font-size:1.7rem;line-height:1}
+  /* ----- about ----- */
+  .abody{display:block;padding-block:0 56px}
+  .aindex{display:flex;flex-direction:row;gap:8px;position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hh,59px));z-index:20;overflow-x:auto;scrollbar-width:none;border:0;border-bottom:1px solid var(--line);background:rgba(7,11,29,.95);margin-inline:-20px;padding:10px 20px}
+  .aindex::-webkit-scrollbar{display:none}
+  .aindex button{flex:none;border:1px solid var(--line);border-radius:999px;margin:0;padding:8px 14px;font-size:.78rem;white-space:nowrap}
+  .aindex button.on{padding-left:14px;border-color:var(--gold);background:var(--gold);color:var(--night)}
+  .acontent{gap:58px;padding-top:44px}
+  .ch>p,.ch .cols p{font-size:1.03rem}
+  .vis>div{padding:20px 0}
+  .lessons{grid-template-columns:1fr}
+  .tag3 span{font-size:1.05rem;padding:8px 14px}
+  summary{font-size:1.25rem;padding:17px 0}
+  /* ----- calendar ----- */
+  .mjump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:4px 20px 6px;position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hh,59px));z-index:20;background:rgba(7,11,29,.95);border-bottom:1px solid var(--line)}
+  .mjump::-webkit-scrollbar{display:none}
+  .mjump button{flex:none;min-width:52px;padding:9px 0;border-radius:12px;border:1px solid var(--line);background:none;color:var(--fg-dim);font:800 1rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:all .3s}
+  .mjump button.on{background:linear-gradient(140deg,var(--gold),var(--gold-hi));color:var(--night);border-color:transparent;transform:translateY(-2px)}
+  .months{display:flex;grid-template-columns:none;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:14px -20px 0;padding:26px 20px 30px;align-items:flex-start}
+  .months::-webkit-scrollbar{display:none}
+  .month{flex:0 0 100%;scroll-snap-align:center;border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+  .month h3{font-size:2.6rem}
+  .evs{font-size:.92rem;gap:12px}.evs li span{font-size:.82rem}
+  .calnote{margin-top:10px;border-radius:18px}
+  /* ----- gallery, announcements, connect ----- */
+  .gfilter{padding-block:9px}
+  .gal figure{border-radius:12px}
+  .deck{border-radius:20px;margin-inline:-8px}
+  .dmeta h2{font-size:1.7rem}
+  .vcard,.callbox,.cside .rows,.qr,.gother,.mside{border-radius:20px}
+  .socials{gap:10px}
+  .soc{border-radius:16px}
+  .rows>div{gap:4px;padding:15px 0}
+  .mnav a{border-radius:16px}
+  /* ----- footer ----- */
+  .fgrid{text-align:left;gap:30px 20px}
+  .fb{text-align:center}.fb p{margin-inline:auto}
+  footer .fgrid img{width:150px}
+  .fbar .wrap{align-items:center;text-align:center;gap:4px}
+}
+@media (max-width:700px) and (prefers-reduced-motion:reduce){.mhome img,.mh-scroll{animation:none}}
+/* ================= PHONE INTERFACE, THIRD PASS ================= */
+.m-only{display:none!important}
+.tabs a .ti{display:none}
+@media (max-width:1100px){
+  :root{--hh:59px}
+  html.hdr-off{--hh:0px}
+  .top{transition:transform .45s var(--ease)}
+  html.hdr-off .top{transform:translateY(-102%)}
+  .gfilter,.aindex,.mjump{transition:top .45s var(--ease)}
+  /* floating bar with the logo in the centre */
+  .bbar{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:520px;margin-inline:auto;border:1px solid rgba(233,196,120,.3);border-radius:28px;padding:6px 8px;background:rgba(10,15,38,.92);box-shadow:0 18px 50px rgba(0,0,0,.65),inset 0 1px 0 rgba(247,223,160,.12)}
+  .bbar .on::before{top:auto;bottom:-1px;height:3px;border-radius:3px 3px 0 0}
+  .bbar .bhome{margin-top:-30px;padding:0;align-self:start}
+  .bbar .bhome img{width:64px;height:64px;padding:11px;object-fit:contain;border-radius:50%;background:radial-gradient(circle at 50% 35%,#1c2757,var(--night) 75%);border:1px solid rgba(233,196,120,.55);box-shadow:0 10px 26px rgba(0,0,0,.6),0 0 0 5px rgba(10,15,38,.92),0 0 26px rgba(226,173,74,.35);filter:none}
+  .bbar .bhome.on::before{display:none}
+  .bbar .bhome.on img{border-color:var(--gold-hi);transform:translateY(-2px)}
+  footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  .hero .wrap{padding-bottom:60px}
+  /* menu as a sheet rising from the bar */
+  .top.open::before{content:"";position:fixed;inset:0;background:rgba(4,6,15,.66);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);animation:fade .3s ease}
+  .tabs{top:auto;left:10px;right:10px;bottom:calc(98px + env(safe-area-inset-bottom,0px));max-width:520px;margin-inline:auto;max-height:calc(100vh - 190px);max-height:calc(100svh - 190px);grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:auto;gap:10px;padding:12px 14px 16px;border-radius:28px;border:1px solid rgba(233,196,120,.35);background:radial-gradient(420px 240px at 100% 0%,rgba(194,53,122,.22),transparent 65%),radial-gradient(420px 260px at 0% 100%,rgba(226,173,74,.16),transparent 65%),rgba(11,17,42,.985);box-shadow:0 30px 80px rgba(0,0,0,.7);transform:translateY(30px) scale(.96);transform-origin:50% 100%}
+  .top.open .tabs{transform:none}
+  .tabs::before{content:"";grid-column:1/-1;justify-self:center;width:44px;height:4px;border-radius:4px;background:rgba(243,239,228,.28);margin-bottom:2px}
+  .tabs a{flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:16px 4px 13px;border-radius:18px;font-family:var(--f-body);font-size:.62rem;font-weight:600;letter-spacing:0;text-transform:none;text-align:center;color:var(--fg-dim)}
+  .tabs a .ti{display:block;width:25px;height:25px;fill:none;stroke:var(--gold-hi);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .tabs a[aria-current="page"]{color:var(--gold-hi)}
+  .tabs a.navgive{flex-direction:row;gap:10px;padding:15px;font-size:.84rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+  .tabs a.navgive .ti{stroke:var(--night);width:20px;height:20px}
+}
+@media (max-width:700px){
+  .m-only{display:block!important}
+  .d-only{display:none!important}
+  .hero .wrap{padding-bottom:22px}
+  /* quick tiles */
+  .qgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;padding:4px 0 34px}
+  .qgrid a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:15px 2px 12px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(165deg,rgba(226,173,74,.13),rgba(226,173,74,0) 62%),var(--night-2);text-decoration:none;font:600 .66rem var(--f-body);letter-spacing:.03em;color:var(--fg-dim);text-align:center;animation:fadeup .8s var(--ease) both;animation-delay:calc(.85s + var(--i)*.05s);transition:transform .2s,border-color .3s;-webkit-tap-highlight-color:transparent}
+  .qgrid a:active{transform:scale(.93);border-color:var(--gold)}
+  .qgrid svg{width:25px;height:25px;fill:none;stroke:var(--gold-hi);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  /* home sections */
+  .theme{margin:0 12px;border-radius:26px;border:1px solid rgba(233,196,120,.3);padding-block:52px;background:radial-gradient(360px 220px at 50% 0%,rgba(226,173,74,.16),transparent 70%),var(--night-2)}
+  .theme .wrap{padding-inline:18px}
+  .sec.alt{border-block:0;background:transparent}
+  .page[data-page="home"] .sec{padding-block:44px}
+  .next{gap:18px}
+  .count{border-radius:24px;border-color:rgba(233,196,120,.3)}
+  .upnext{flex-direction:row;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-20px;padding:2px 20px 10px;scroll-padding-inline:20px}
+  .upnext::-webkit-scrollbar{display:none}
+  .upnext li{flex:0 0 66%;display:block;scroll-snap-align:start;border:1px solid var(--line);border-radius:20px;padding:18px;background:var(--night-2)}
+  .upnext .d{text-align:left;display:flex;align-items:baseline;gap:8px;margin-bottom:12px}
+  .upnext .d b{font-size:2.6rem;order:-1}
+  .upnext .d small{font-size:1rem;color:var(--gold)}
+  .upnext strong{font-size:1.02rem;line-height:1.25}
+  .upnext em{display:block;margin-top:6px}
+  .page[data-page="home"] .split .photo{border-radius:24px}
+  .mswipe{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:24px -20px 0;padding:2px 20px 8px;scroll-padding-inline:20px}
+  .mswipe::-webkit-scrollbar{display:none}
+  .mswipe a{position:relative;flex:0 0 44%;aspect-ratio:3/4;border-radius:20px;overflow:hidden;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:radial-gradient(circle at 50% 120%,rgba(226,173,74,.32),transparent 62%),repeating-linear-gradient(135deg,rgba(226,173,74,.06) 0 1px,transparent 1px 14px),var(--night-3);display:grid;place-items:center}
+  .mswipe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+  .mswipe svg.ic{width:54px;height:54px;stroke:var(--gold);fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;margin-bottom:34px}
+  .mswipe a::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 38%,rgba(7,11,29,.94))}
+  .mswipe a.noimg::after{background:linear-gradient(transparent 55%,rgba(7,11,29,.7))}
+  .mswipe span{position:absolute;left:14px;right:12px;bottom:13px;z-index:1}
+  .mswipe b{display:block;font-family:var(--f-display);text-transform:uppercase;font-weight:800;font-size:1.3rem;line-height:1;color:var(--fg)}
+  .mswipe small{display:block;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-top:5px}
+  .xcards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:24px -20px 0;padding:2px 20px 8px;scroll-padding-inline:20px}
+  .xcards::-webkit-scrollbar{display:none}
+  .xcards a{position:relative;flex:0 0 82%;height:400px;border-radius:26px;overflow:hidden;scroll-snap-align:start;text-decoration:none;border:1px solid var(--line);background:var(--night-3)}
+  .xcards img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .xcards a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,29,.15) 30%,rgba(7,11,29,.95))}
+  .xcards span{position:absolute;left:20px;right:70px;bottom:20px;z-index:1}
+  .xcards small{font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  .xcards b{display:block;font-family:var(--f-display);text-transform:uppercase;font-weight:900;font-size:2.5rem;line-height:.95;color:var(--fg);margin-top:6px}
+  .xcards em{display:block;font-family:var(--f-serif);font-size:1.15rem;color:var(--gold-hi);margin-top:6px}
+  .xcards i{position:absolute;right:18px;bottom:20px;z-index:1;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,var(--gold),var(--gold-hi));color:var(--night);font-style:normal;font-size:1.6rem;line-height:1;padding-bottom:3px}
+  /* inner pages */
+  .pagehead{padding-block:38px 6px}
+  .pagehead p{font-size:1rem}
+  .mhero,.vhero{border-bottom:0;border-radius:0 0 28px 28px}
+  .month{border-radius:20px}
+  .deck{margin-inline:0}
+  /* footer */
+  .fgrid{grid-template-columns:1fr;text-align:center;gap:26px;padding-block:44px 26px}
+  .fgrid>div:nth-child(3),.fgrid>div:nth-child(4){display:none}
+  .fsoc2{display:flex!important;justify-content:center;gap:12px;margin-top:20px}
+  .fsoc2 a{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--night-2)}
+  .fsoc2 svg{width:20px;height:20px;fill:var(--gold-hi)}
+  footer h4{margin-bottom:8px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+
+<div class="curtain" id="curtain" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b><img src="img/mark.png" alt=""></b></div>
+
+<div class="util"><div class="wrap"><span>7221 American Way, Dallas, Texas 75237</span><i class="dot"></i><span>+1 972-607-5234</span><i class="dot"></i><span><a href="mailto:info@globallightchurch.org" style="color:inherit">info@globallightchurch.org</a></span><span class="sp"></span><span class="ut">Follow the GLIC family</span><div class="usoc" id="usoc"></div></div></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="Global Light International Church, home"><img src="img/mark.png" alt=""><span><b>Global Light</b><small>International Church</small></span></a>
+    <button type="button" class="mbtn" id="mbtn" aria-label="Open menu" aria-expanded="false" aria-controls="tabs"><i></i><i></i><i></i></button>
+    <nav class="tabs" id="tabs" aria-label="Site">
+      <a href="#about">About</a><a href="#ministries">Ministries</a><a href="#military">Military</a><a href="#calendar">Calendar</a><a href="#voices">GLIC Voices</a><a href="#gallery">Gallery</a><a href="#announcements">Announcements</a><a href="#connect">Connect</a><a href="#donations" class="navgive">Donations</a>
+    </nav>
+  </div>
+</header>
+
+<div class="prog" id="prog" aria-hidden="true"></div>
+<nav class="bbar" id="bbar" aria-label="Quick navigation">
+  <a href="#calendar" data-p="calendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Calendar</span></a>
+  <a href="#ministries" data-p="ministries"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.300 2.700-6 6-6s6 2.700 6 6M16 5.200a3.200 3.200 0 010 5.600M17.500 14.300c2.100.8 3.500 3 3.500 5.700"/></svg><span>Ministries</span></a>
+  <a href="#home" data-p="home" class="bhome" aria-label="Global Light International Church, home page"><img src="img/mark.png" alt=""></a>
+  <a href="#donations" data-p="donations"><svg viewBox="0 0 24 24"><path d="M12 20.500s-7.500-4.600-7.500-10.200A4.300 4.300 0 0112 7.600a4.300 4.300 0 017.500 2.700c0 5.600-7.500 10.200-7.500 10.200z"/></svg><span>Give</span></a>
+  <button type="button" id="bmore" aria-expanded="false" aria-controls="tabs"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>More</span></button>
+</nav>
+<main>
+<!-- ================= HOME ================= -->
+<section class="page" data-page="home">
+  <div class="hero">
+    <div class="slides"><div class="slide on"><img src="img/building.jpg" alt="The Global Light International Church building in Dallas, Texas"></div></div>
+    <div class="wrap hfoot">
+      <div class="mhome">
+        <img src="img/mark.png" alt="">
+        <p class="eyebrow">Dallas, Texas</p>
+        <p class="mh1">Global Light<span>International Church</span></p>
+        <p class="mh2">Raising an end-time army, deeply rooted in Christ, to reach all nations.</p>
+        <div class="mh-btn"><a class="btn solid" href="#connect"><span>Plan a visit</span></a><a class="btn" href="#calendar"><span>2027 calendar</span></a></div>
+        <span class="mh-scroll" aria-hidden="true"></span>
+      </div>
+      <div class="hnote">
+        <p class="eyebrow">Global Light International Church · Dallas, Texas</p>
+        <h1>Welcome to Global Light International Church</h1>
+        <p>We are end-time soldiers called to raise an end-time army, deeply rooted in Christ, to reach all nations.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap m-only"><div class="qgrid" id="qgrid"></div></div>
+
+  <div class="ticker d-only" aria-hidden="true"><div id="tick"></div></div>
+
+  <div class="theme">
+    <div class="yr">2027</div>
+    <div class="wrap">
+      <p class="eyebrow" data-r>Our theme for the year</p>
+      <h2 data-r>The Year of Rising <span class="serif">and</span> Building</h2>
+      <blockquote data-r>“And they said, Let us rise up and build. So they strengthened their hands for this good work.”<cite>Nehemiah 2:18 · KJV</cite></blockquote>
+      <p class="decl" data-r>Our foundations are established, our hands are strengthened, and we are rising together to build for God's glory.</p>
+    </div>
+  </div>
+
+  <div class="sec d-only">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow" data-r>Our church home</p>
+        <h2 data-r>A house of light <span class="serif">in Dallas</span></h2>
+        <p class="intro" data-r>You will find us under the oaks at 7221 American Way. Come as you are. There is a seat, a welcome, and a family waiting for you.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px" data-r><a class="btn solid" href="#connect"><span>Get directions</span></a><a class="btn" href="#gallery"><span>See the gallery</span></a></div>
+      </div>
+      <div data-r><figure class="postcard" id="postcard">
+        <i class="magnet"></i>
+        <img src="img/building.jpg" alt="The Global Light International Church building, a single storey brick building with green lawn under a blue sky">
+        <figcaption><span>Our church home</span><span>7221 American Way, Dallas, TX 75237</span></figcaption>
+      </figure></div>
+    </div>
+  </div>
+
+  <div class="sec alt">
+    <div class="wrap">
+      <p class="eyebrow" data-r>Next on the calendar</p>
+      <div class="next" style="margin-top:22px">
+        <div class="count" data-r>
+          <p class="eyebrow" id="nxCat">Coming up</p>
+          <h3 id="nxTitle">GLIC Annual 7 Days of Prayer and Fasting</h3>
+          <p class="when" id="nxWhen">Monday, January 4 to Sunday, January 10, 2027</p>
+          <div class="clock" aria-live="off">
+            <div><b id="cd">00</b><small>Days</small></div><div><b id="ch">00</b><small>Hours</small></div><div><b id="cm">00</b><small>Minutes</small></div><div><b id="cs">00</b><small>Seconds</small></div>
+          </div>
+        </div>
+        <ul class="upnext" id="upnext" data-r></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="wrap split">
+      <figure class="photo" data-r style="aspect-ratio:4/5;max-width:440px;width:100%;justify-self:center"><img src="img/g/c20.jpg" alt="Apostle Mark Fundoh and Pastor Blanche Fundoh" style="object-position:50% 10%"><figcaption>Apostle Mark and Pastor Blanche Fundoh · Lead Pastors</figcaption></figure>
+      <div>
+        <p class="eyebrow" data-r>A word from our lead pastors</p>
+        <h2 data-r>You are not here <span class="serif">by chance</span></h2>
+        <p class="intro" data-r>Welcome to the family of Global Light International Church. God has divinely positioned you to be a part of this vibrant community. Together, we are called to transform lives, release destinies, and reveal Jesus to the world.</p>
+        <p class="intro" data-r>We believe God has a unique plan for your life, and we are here to walk with you as you step into the fullness of your purpose.</p>
+        <div class="cta" style="display:flex;gap:12px;margin-top:28px" data-r><a class="btn" href="#about"><span>Who we are</span></a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec alt">
+    <div class="wrap">
+      <p class="eyebrow" data-r>Find your place</p>
+      <h2 data-r>Every gift. <span class="serif">One army.</span></h2>
+      <p class="intro" data-r>Every soldier has a post. Whether you sing, serve, pray, teach, or welcome, there is a ministry at GLIC where your gift builds the house.</p>
+      <div class="chips d-only" id="homeChips" data-r></div>
+      <div class="mswipe m-only" id="mswipe"></div>
+      <div class="m-only" style="margin-top:18px"><a class="btn" href="#ministries" style="width:100%;justify-content:center"><span>See all ministries</span></a></div>
+    </div>
+  </div>
+
+  <div class="sec m-only">
+    <div class="wrap">
+      <p class="eyebrow" data-r>Explore</p>
+      <h2 data-r>Life at <span class="serif">Global Light</span></h2>
+      <div class="xcards" id="xcards"></div>
+    </div>
+  </div>
+
+  <div class="sec d-only">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow" data-r>Worship at GLIC</p>
+        <h2 data-r>GLIC Voices raise <span class="serif">a sound</span> that touches heaven</h2>
+        <p class="intro" data-r>Our worship is heartfelt, vibrant, and Spirit led: contemporary praise, powerful prayer, prophetic ministry, and healing encounters.</p>
+        <div style="margin-top:28px" data-r><a class="btn solid" href="#voices"><span>Watch and listen</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+      </div>
+      <figure class="photo" data-r style="aspect-ratio:4/3;max-width:100%"><img src="img/g/a01.jpg" alt="GLIC Voices choir standing together on the sanctuary stage"><figcaption>GLIC Voices</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="sec alt d-only">
+    <div class="wrap split">
+      <figure class="photo" data-r style="aspect-ratio:4/3;max-width:100%"><img src="img/g/b03.jpg" alt="Service members in uniform seated together during a GLIC service"><figcaption>Military Ministry</figcaption></figure>
+      <div>
+        <p class="eyebrow" data-r>For God and country</p>
+        <h2 data-r>We honor <span class="serif">those who serve</span></h2>
+        <p class="intro" data-r>Our lead pastor, Apostle Mark Fundoh, is a Captain in the United States Army, and many service members and their families call GLIC home.</p>
+        <div style="margin-top:28px" data-r><a class="btn" href="#military"><span>Military Ministry</span></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="page" data-page="about">
+  <div class="mhero ahero">
+    <img src="img/g/c16.jpg" alt="The GLIC congregation gathered in the sanctuary">
+    <div class="wrap">
+      <p class="eyebrow">About Global Light International Church</p>
+      <h1>Who <span class="serif">we are</span></h1>
+      <p class="l">GLIC is a Pentecostal church in Dallas, Texas. We hold to the Word of God, we depend on the power of the Holy Spirit, and we preach salvation through Jesus Christ. This page explains what we say, what we believe, and why.</p>
+    </div>
+  </div>
+  <div class="wrap abody">
+    <nav class="aindex" id="aindex" aria-label="On this page"></nav>
+    <div class="acontent">
+
+      <article class="ch" data-ch="Our story">
+        <p class="eyebrow">Our story</p>
+        <h2>Started in 2014 <span class="serif">with a mandate</span></h2>
+        <div class="cols">
+          <div>
+            <p>Global Light International Church was founded in 2014 by Apostle Mark and Pastor Blanche Fundoh, who still lead the church today. The assignment they received was specific: raise an end-time army with a global mindset to reach all nations.</p>
+            <p>The church began small. Over the years God has moved among us with breakthroughs, healings, and deliverance, and GLIC has become a spiritual home for many families.</p>
+            <p>What holds us together has not changed since the first service. We teach the Bible, we worship with our whole hearts, and we take the Great Commission seriously.</p>
+          </div>
+          <figure class="photo" style="aspect-ratio:714/894;max-width:340px;width:100%"><img src="img/g/c20.jpg" alt="Apostle Mark Fundoh and Pastor Blanche Fundoh"><figcaption>Apostle Mark and Pastor Blanche Fundoh</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="ch" data-ch="Our slogan">
+        <p class="eyebrow">Our slogan</p>
+        <blockquote class="slog">“I am an end-time soldier.”</blockquote>
+        <p>You will hear this said out loud at GLIC. It is in the first person on purpose. Nobody can say it for you, and each of us answers for ourselves.</p>
+        <p>A soldier is trained, disciplined, and ready. A soldier takes orders from a commander, and ours is Christ. The words “end-time” carry the urgency. We believe Jesus is coming back for His church (Titus 2:13), so the work of reaching people cannot wait for a more convenient season.</p>
+        <p>The full statement is this: we are end-time soldiers called to raise an end-time army, deeply rooted in Christ, to reach all nations.</p>
+      </article>
+
+      <article class="ch" data-ch="Our vision">
+        <p class="eyebrow">Our vision</p>
+        <h2>Four lines <span class="serif">we build on</span></h2>
+        <p>The vision of GLIC is one sentence with four parts. Each part tells you something about how this church operates.</p>
+        <dl class="vis">
+          <div><dt>To raise an end-time army</dt><dd>We train people. New believers start with the Beginning Your New Life series, eight lessons prepared by Apostle Mark. From there, members keep growing in Sunday School and Bible study, and then take a post in one of the ministries. The goal is that everyone here is equipped and serving.</dd></div>
+          <div><dt>With a global mindset</dt><dd>We think beyond Dallas. We pray for the global church, we support Kingdom work in other nations through missions and partnerships, and every quarter we celebrate our cultures together at the Cultural Praise Festival.</dd></div>
+          <div><dt>Deeply rooted in Christ</dt><dd>Activity without roots does not last. The Bible is our authority for faith and practice, and we call every believer to walk in the Spirit daily, to bear His fruit, and to live in purity and holiness (Galatians 5:22-23).</dd></div>
+          <div><dt>To reach all nations</dt><dd>In clear words: from Jerusalem to Judea, Samaria, and the rest of the world. That means we start at home, in our own neighborhoods in Dallas, and we keep going outward until the Gospel reaches the ends of the earth.</dd></div>
+        </dl>
+      </article>
+
+      <article class="ch" data-ch="Our mission">
+        <p class="eyebrow">Our mission and motto</p>
+        <h2>Enlighten. Enrich. <span class="serif">Empower.</span></h2>
+        <p>If the vision is where we are going, the mission is what we do every week to get there. Our motto puts it in one line: <strong>Enlightenment for Enrichment and Empowerment.</strong></p>
+        <p>Our lead pastors put the same thing in everyday words: love God, love each other, and share the good news of Jesus Christ with a global mindset, deeply rooted in Christ. You will also see it on our screens every Sunday in three short lines.</p>
+        <div class="tag3"><span>Know God</span><span>Grow together</span><span>Impact our world</span></div>
+        <div class="mis">
+          <div><b>Enlighten</b><em>through the Word</em><p>We teach the Bible plainly. It happens in the Sunday sermon, in Adult Sunday School, where we study the foundations of the faith such as salvation, the Trinity, and the Holy Spirit, and in the midweek Bible study.</p></div>
+          <div><b>Enrich</b><em>through fellowship</em><p>Nobody grows alone. The ministries, the quarterly breakout sessions held during service, and the Cultural Praise Festival all exist so that people know each other, carry each other, and do life together.</p></div>
+          <div><b>Empower</b><em>through prayers</em><p>Prayer is the heartbeat of this church. We open every year with seven days of prayer and fasting, our intercessors cover the church and its leaders, and we meet regularly to pray for the needs of the church, the community, and the world.</p></div>
+        </div>
+      </article>
+
+      <article class="ch" data-ch="What we believe">
+        <p class="eyebrow">What we believe</p>
+        <h2>Our core <span class="serif">beliefs</span></h2>
+        <p>We are a Pentecostal church. Our beliefs are grounded in the Bible, which we hold to be the inspired and infallible Word of God.</p>
+        <div class="acc">
+          <details open><summary>The Bible is the inspired Word of God</summary><p>The Bible is God’s inspired Word, without error, and the authoritative guide for Christian faith and practice. <cite>2 Timothy 3:16-17</cite></p></details>
+          <details><summary>The Trinity</summary><p>There is one God who exists in three persons: God the Father, God the Son (Jesus Christ), and God the Holy Spirit. <cite>Matthew 28:19</cite></p></details>
+          <details><summary>Salvation through Jesus Christ</summary><p>Salvation is a gift from God, received by faith in the death, burial, and resurrection of Jesus Christ. It is only through repentance and acceptance of Jesus as Lord and Savior that we are saved. <cite>Ephesians 2:8-9, Romans 10:9</cite></p></details>
+          <details><summary>The baptism of the Holy Spirit</summary><p>We believe in the baptism of the Holy Spirit, with speaking in tongues as the initial physical evidence. This experience empowers believers to live victorious lives and to serve in ministry. <cite>Acts 2:4</cite></p></details>
+          <details><summary>Spiritual gifts</summary><p>The gifts of the Holy Spirit are active in the church today, including prophecy, healing, miracles, tongues, and interpretation of tongues. They are given to build up the church. <cite>1 Corinthians 12:4-11</cite></p></details>
+          <details><summary>The second coming of Christ</summary><p>Jesus Christ will return for His church. This is the Blessed Hope, and it will usher in the final judgment and the eternal reign of Christ. <cite>Titus 2:13</cite></p></details>
+        </div>
+        <h3 class="sub">Our statement of faith</h3>
+        <p>The constitution of our church carries a statement of faith. It is a short summary of the major doctrines of the Bible, and it is taught to every new member.</p>
+        <div class="acc">
+          <details><summary>The Bible</summary><p>The Bible is the inspired Word of God, every word of it. All portions of Scripture are equally inspired and contain no contradictions. The 66 books complete the Bible, never to be added to or taken from. <cite>2 Timothy 3:16, 2 Peter 1:20-21</cite></p></details>
+          <details><summary>God</summary><p>The Godhead exists in three persons: God the Father, God the Son, and God the Holy Spirit. They are eternal and equal in all respects. These three are one God, the Trinity. <cite>Genesis 1:1, John 1:1, John 14:16-17</cite></p></details>
+          <details><summary>Jesus Christ</summary><p>Jesus is God the Son, born of a virgin, fully God and fully man, and without any sin. He is the only way of salvation. He died, was buried, and rose again on the third day, and He is coming back for His church. <cite>Isaiah 7:14, John 14:6, 1 Thessalonians 4:13-18</cite></p></details>
+          <details><summary>The Holy Spirit</summary><p>The Holy Spirit is God, equal with the Father and the Son. He is a person and not just an influence. He convicts, regenerates, indwells, seals, empowers, and guides the believer. <cite>John 16:7-13, Acts 1:8, Ephesians 1:13</cite></p></details>
+          <details><summary>Man</summary><p>God created man in His own image, and man sinned against God. Every person is born with a sinful nature and must be born again. <cite>Genesis 1:26-27, Romans 3:23</cite></p></details>
+          <details><summary>Salvation</summary><p>A person is saved when he repents of his sin and turns in faith to accept Jesus Christ as his personal Savior. The believer is kept by the power of God and is secure in Christ. <cite>John 1:12, John 10:28-29, Ephesians 2:8-9</cite></p></details>
+          <details><summary>The Church</summary><p>The local church is a body of believers baptized by immersion, who are organized under pastoral leadership, meet regularly for fellowship, worship, and Bible study, observe Baptism and the Lord’s Supper, and carry out the Great Commission. <cite>Acts 2:41-47, Matthew 28:18-20</cite></p></details>
+          <details><summary>Satan and fallen angels</summary><p>Satan is a personal being and the believer’s chief adversary. He seeks to keep people from Christ and believers from living for the Lord. He has only the power God allows him, and his end is certain. <cite>Ezekiel 28:12-19, Revelation 20:10</cite></p></details>
+          <details><summary>Future events</summary><p>The next event we look for is the coming of Christ for His church. The saved will be with Christ, will return with Him to reign, and will spend eternity with Him in a new heaven and a new earth. <cite>1 Thessalonians 4:13-18, John 14:1-3, Revelation 21:1-2</cite></p></details>
+        </div>
+        <h3 class="sub">The Holy Spirit in the life of a believer</h3>
+        <div class="mis three3">
+          <div><b>Indwelling</b><p>The Holy Spirit lives within every believer, guiding, teaching, and giving strength to live a godly life. <cite>Romans 8:9-11</cite></p></div>
+          <div><b>Gifts</b><p>The Spirit equips believers with spiritual gifts so they can serve others and build up the body of Christ. <cite>1 Corinthians 12:4-11</cite></p></div>
+          <div><b>Fruit</b><p>The Spirit produces fruit in a believer’s life: love, joy, peace, patience, kindness, and self-control. <cite>Galatians 5:22-23</cite></p></div>
+        </div>
+      </article>
+
+      <article class="ch" data-ch="Salvation and baptism">
+        <p class="eyebrow">Salvation and baptism</p>
+        <h2>The most important <span class="serif">decision</span></h2>
+        <p>Salvation is received by grace through faith in Jesus Christ (Ephesians 2:8-9). If you have never given your life to Christ, you can do it today. The Bible lays out the steps.</p>
+        <ol class="steps">
+          <li><b>Acknowledge</b> that you are a sinner. <cite>Romans 3:23</cite></li>
+          <li><b>Repent</b> of your sins. <cite>1 John 1:9</cite></li>
+          <li><b>Believe</b> in Jesus Christ as your Savior. <cite>Romans 10:9</cite></li>
+          <li><b>Accept</b> God’s gift of salvation. <cite>John 3:16</cite></li>
+        </ol>
+        <div class="cols even">
+          <div><h3 class="sub">Water baptism</h3><p>We baptize by immersion. It is a public step that identifies you with the death, burial, and resurrection of Jesus (Romans 6:4), and we encourage every believer to take it after accepting Christ. In 2027 GLIC Baptism is set for Saturday, April 24 and Saturday, September 25.</p></div>
+          <div><h3 class="sub">Baptism in the Holy Spirit</h3><p>This is a separate experience from salvation. The believer is empowered by the Holy Spirit to live a victorious Christian life and to serve in ministry (Acts 1:8). It is often evidenced by speaking in tongues, though not every experience is identical.</p></div>
+        </div>
+      </article>
+
+      <article class="ch" data-ch="Growing in faith">
+        <p class="eyebrow">Growing in faith</p>
+        <h2>From new believer <span class="serif">to soldier</span></h2>
+        <p>Nobody is left to work it out alone. There is a clear path at GLIC from the day you give your life to Christ to the day you are serving and leading others.</p>
+        <h3 class="sub">Beginning Your New Life</h3>
+        <p>Every new member goes through this series of eight lessons, prepared by Apostle Mark Fundoh. It answers the first questions a new believer asks.</p>
+        <ol class="lessons">
+          <li>Your salvation experience</li><li>Your responsibilities as a Kingdom citizen</li><li>You and your Kingdom constitution, the Bible</li><li>Prayer: a privilege and a power</li><li>What sin does to a Kingdom citizen</li><li>Soul winning</li><li>The purpose of the church in your life</li><li>Doctrine: what we believe</li>
+        </ol>
+        <h3 class="sub">Your first steps as a believer</h3>
+        <dl class="rows">
+          <div><dt>Profess your faith</dt><dd>Let people know you have been saved. We should not be ashamed of Christ.</dd></div>
+          <div><dt>Be baptized</dt><dd>Baptism comes after salvation. It does not save you. It is an act of obedience that pictures what has already taken place in your heart. <cite>Romans 6:3-5</cite></dd></div>
+          <div><dt>Join the church</dt><dd>The church is God’s place for believers to be taught the Bible, to have fellowship, and to pray and worship. Nothing can replace it. <cite>Hebrews 10:25</cite></dd></div>
+          <div><dt>Take the Lord’s Supper</dt><dd>We share communion in remembrance of Christ, on the last Sunday of every second month.</dd></div>
+          <div><dt>Give to the Lord</dt><dd>Giving is part of worship and part of the life of every Kingdom citizen.</dd></div>
+        </dl>
+        <h3 class="sub">Adult Sunday School</h3>
+        <p>Sunday School takes the whole church through the faith in order, week by week.</p>
+        <div class="mis">
+          <div><b>Foundations of faith</b><em>the first quarter</em><p>The doctrine of God: Father, Son, and Holy Spirit. The doctrine of salvation: grace through faith, repentance, justification, and sanctification. The role of the church: the body of Christ, baptism and the Lord’s Supper, spiritual gifts, evangelism and discipleship.</p></div>
+          <div><b>Growing in the Spirit</b><em>the second quarter</em><p>The baptism in the Holy Spirit, the nine gifts of the Spirit, walking in the Spirit, and the fruit of the Spirit. Prayer, fasting, worship as a lifestyle, and Bible study. Then living as disciples: fellowship, the Great Commission, overcoming trials, and living in victory.</p></div>
+        </div>
+      </article>
+
+      <article class="ch" data-ch="How we worship">
+        <p class="eyebrow">How we worship</p>
+        <h2>Heartfelt, vibrant, <span class="serif">and Spirit led</span></h2>
+        <div class="cols">
+          <div>
+            <p>Worship at GLIC is free. There are moments of deep reverence for God’s holiness and moments of loud, joyful celebration, sometimes in the same service. We believe worship is a lifestyle and a doorway into the presence of God.</p>
+            <ul class="ticks">
+              <li><b>Contemporary praise and worship</b> led by GLIC Voices</li>
+              <li><b>Powerful prayer</b> and intercession</li>
+              <li><b>Prophetic ministry</b>, receiving and sharing what God is saying to His people</li>
+              <li><b>Healing encounters</b> for body, mind, and spirit</li>
+            </ul>
+            <p>We also believe prayer changes things. It heals, it delivers, and it turns situations around (Philippians 4:6, James 5:16).</p>
+          </div>
+          <figure class="photo" style="aspect-ratio:4/3;max-width:100%"><img src="img/g/b17.jpg" alt="A worshipper with arms open wide during a GLIC service"><figcaption>Sunday worship</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="ch" data-ch="How we gather">
+        <p class="eyebrow">How we gather</p>
+        <h2>Through the week <span class="serif">and the year</span></h2>
+        <p>The church is not a building or a denomination. It is the body of Christ, and every born again believer is part of it. We teach six reasons why believers meet together.</p>
+        <div class="mis six">
+          <div><b>Obedience</b><p>Scripture tells us not to neglect meeting together. <cite>Hebrews 10:24-25</cite></p></div>
+          <div><b>Worship</b><p>Gathering is a visible expression of our love for God. <cite>Psalm 22:22</cite></p></div>
+          <div><b>Fellowship</b><p>We encourage and build each other up in the faith. <cite>1 Thessalonians 5:11</cite></p></div>
+          <div><b>Prayer</b><p>There is strength when believers agree in prayer. <cite>Matthew 18:19</cite></p></div>
+          <div><b>Instruction</b><p>We hear the Word, learn what it means, and are called to obey. <cite>1 Timothy 4:13</cite></p></div>
+          <div><b>Evangelism</b><p>The church is where people meet God and come to repentance. <cite>1 Corinthians 14:24-25</cite></p></div>
+        </div>
+        <dl class="rows">
+          <div><dt>Sunday Services</dt><dd>Our main gathering. We worship together, hear the Word of God, and fellowship as one body.</dd></div>
+          <div><dt>Sunday School</dt><dd>Adults study the foundations of the faith. Children’s Ministry meets Sundays at 10:00 AM.</dd></div>
+          <div><dt>Midweek Bible Study</dt><dd>A closer study of Scripture in a smaller group setting.</dd></div>
+          <div><dt>Prayer Meetings</dt><dd>Regular times of corporate prayer for the church, the community, and the world.</dd></div>
+          <div><dt>Communion</dt><dd>GLIC Communion Service on the last Sunday of every second month.</dd></div>
+          <div><dt>Through the year</dt><dd>Seven days of prayer and fasting in January, quarterly breakout sessions and Cultural Praise Festivals, Easter, the August outreach, retreats, and conferences. <a href="#calendar">See the 2027 calendar.</a></dd></div>
+        </dl>
+      </article>
+
+      <article class="ch" data-ch="2027">
+        <p class="eyebrow">Our word for 2027</p>
+        <h2>The Year of Rising <span class="serif">and Building</span></h2>
+        <blockquote class="verse">“And they said, Let us rise up and build. So they strengthened their hands for this good work.”<cite>Nehemiah 2:18 · KJV</cite></blockquote>
+        <p>Our declaration for the year: our foundations are established, our hands are strengthened, and we are rising together to build for God’s glory. We open the year with seven days of prayer and fasting on the theme 7 Access Keys for 2027.</p>
+      </article>
+
+      <article class="ch" data-ch="Leadership">
+        <p class="eyebrow">Leadership</p>
+        <h2>Who leads <span class="serif">this house</span></h2>
+        <p>GLIC is led by its pastors and served by a church Board that provides governance, oversight, and accountability. The Board works alongside the pastoral team and meets at least once a quarter.</p>
+        <div class="leaders">
+        <div class="leader" data-r><div class="ph"><img src="img/g/c20.jpg" alt="Apostle Mark Fundoh and Pastor Blanche Fundoh"></div><div class="tx"><p class="role">Lead Pastors</p><h3>Apostle Mark &amp; Pastor Blanche Fundoh</h3><p class="sub">Founders of GLIC. Apostle Mark also serves as a Captain in the United States Army.</p></div></div>
+        <div class="leader" data-r><div class="ph"><img src="img/g/a18.jpg" alt="Pastor Stephen Teba"></div><div class="tx"><p class="role">Resident Pastors</p><h3>Pastor Stephen &amp; Pastor Mercy Teba</h3></div></div>
+        <div class="leader" data-r><div class="ph"><img src="img/g/b12.jpg" alt="Pastor Julius and Dr. Shalom Tsi"></div><div class="tx"><p class="role">Church Administrator</p><h3>Pastor Julius &amp; Dr. Shalom Tsi</h3></div></div>
+        <div class="leader wide" data-r><div class="ph"><img src="img/g/a05.jpg" alt="Pastor Andrew and Lovlin Tanyi" style="object-position:50% 30%"></div><div class="tx"><p class="role">Pastors</p><h3>Pastor Andrew &amp; Lovlin Tanyi</h3></div></div>
+        <div class="leader" data-r><div class="ph"><img src="img/g/c19.jpg" alt="Minister Ngem N." style="object-position:50% 20%"></div><div class="tx"><p class="role">Marriage Committee</p><h3>Minister Ngem N.</h3></div></div>
+      </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MINISTRIES ================= -->
+<section class="page" data-page="ministries">
+  <div class="wrap pagehead">
+    <p class="eyebrow">Ministries</p>
+    <h1>Every soldier <span class="serif">has a post</span></h1>
+    <p>These ministries carry the life of this house. Tap any ministry to open its page and read what it is about, what it does, and how to get involved.</p>
+  </div>
+  <div class="sec" style="padding-top:20px">
+    <div class="wrap">
+      <div class="grid g3" id="minGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MINISTRY DETAIL ================= -->
+<section class="page" data-page="ministry"><div id="mpage"></div></section>
+
+<!-- ================= MILITARY ================= -->
+<section class="page" data-page="military">
+  <div class="mhero">
+    <img src="img/g/b03.jpg" alt="Service members in dress and combat uniform seated in the front rows of a GLIC service">
+    <div class="wrap">
+      <div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="eyebrow">Military Ministry at GLIC</p>
+      <h1>For God <span class="serif">and</span> country</h1>
+      <p class="l">Serving those who serve. A home for active duty members, veterans, and military families to find fellowship, strength, and a faith that travels wherever duty calls.</p>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="wrap split">
+      <figure class="photo" data-r style="aspect-ratio:1/1;max-width:460px;width:100%;justify-self:center"><img src="img/g/a17.jpg" alt="Apostle Mark Fundoh in United States Army dress uniform"><figcaption>Apostle Mark Fundoh · Captain, United States Army</figcaption></figure>
+      <div>
+        <p class="eyebrow" data-r>Led from the front</p>
+        <h2 data-r>A pastor <span class="serif">in uniform</span></h2>
+        <p class="intro" data-r>Our lead pastor, Apostle Mark Fundoh, is a Captain in the United States Army. He knows the weight of the uniform and the cost of the call, and he leads a church family that stands with everyone who wears it.</p>
+        <p class="intro" data-r>Many servicemen and servicewomen worship at GLIC. We encourage service to God and service to country, side by side.</p>
+      </div>
+    </div>
+  </div>
+  <div class="sec alt">
+    <div class="wrap">
+      <p class="eyebrow" data-r>What this ministry does</p>
+      <h2 data-r>Four ways <span class="serif">we stand with you</span></h2>
+      <div class="four">
+        <div data-r><b>Spiritual growth</b><span>Encouraging service members to deepen their faith and walk with Christ, no matter where they are stationed.</span></div>
+        <div data-r><b>Support and care</b><span>Prayer, counseling, and practical resources for the unique challenges military families face.</span></div>
+        <div data-r><b>Community</b><span>Connection and fellowship among those who share the military experience.</span></div>
+        <div data-r><b>Honoring service</b><span>Recognizing and celebrating the dedication and sacrifices of military members and their families.</span></div>
+      </div>
+      <div class="strip">
+        <figure class="photo s7" data-r><img src="img/g/b08.jpg" alt="Apostle Mark in uniform seated beside Pastor Blanche, with the United States flag behind them"></figure>
+        <figure class="photo s5" data-r><img src="img/g/b04.jpg" alt="Two soldiers in Army green service uniform seated in church" style="object-position:50% 20%"></figure>
+        <figure class="photo s4" data-r><img src="img/g/a16.jpg" alt="Apostle Mark speaking on stage in dress uniform"></figure>
+        <figure class="photo s4" data-r><img src="img/g/b06.jpg" alt="Apostle Mark standing with a fellow soldier in uniform"></figure>
+        <figure class="photo s4" data-r><img src="img/g/b07.jpg" alt="Apostle Mark in uniform with Pastor Blanche and guests after a service"></figure>
+      </div>
+      <p class="intro" data-r style="margin-top:36px">Whether you are active duty, retired, or part of a military family, this ministry is here to walk alongside you in every season.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="page" data-page="gallery">
+  <div class="wrap pagehead">
+    <p class="eyebrow">Gallery</p>
+    <h1>Life <span class="serif">in the house</span></h1>
+    <p>Moments from across the GLIC family, sorted by where they belong. Pick a bucket, then tap any photo to open it.</p>
+  </div>
+  <div class="gfilter"><div class="wrap"><div class="legend" id="gfilter" role="group" aria-label="Choose a photo bucket"></div></div></div>
+  <div class="sec" style="padding-top:0">
+    <div class="wrap" id="buckets"></div>
+  </div>
+</section>
+
+<!-- ================= CALENDAR ================= -->
+<section class="page" data-page="calendar">
+  <div class="wrap pagehead">
+    <div class="calhead">
+      <div>
+        <p class="eyebrow">Church calendar</p>
+        <h1>2027 <span class="serif">Rising and Building</span></h1>
+        <p>“Let us rise up and build. So they strengthened their hands for this good work.” Nehemiah 2:18. Tap a category to spotlight it across the year.</p>
+      </div>
+    </div>
+    <div class="legend" id="legend" role="group" aria-label="Filter by category"></div>
+  </div>
+  <div class="sec" style="padding-top:10px">
+    <div class="wrap">
+      <div class="mjump" id="mjump" role="group" aria-label="Jump to a month"></div>
+      <div class="months" id="months"></div>
+      <div class="calnote">
+        <div><h3>Communion Sundays</h3><p>GLIC Communion Service is held on the last Sunday of every second month.</p><ul id="commList"></ul></div>
+        <div><h3>Baptism Saturdays</h3><p>Two GLIC Baptism services, each chosen for warm Dallas weather.</p><ul id="bapList"></ul></div>
+        <div><h3>Dates still to confirm</h3><ul><li>Youth Ablaze Conference, February</li><li>GLIC Outreach Event, August</li></ul><p style="margin-top:10px">The March national fasting and Easter celebrations share one weekend. Ministry leaders will coordinate schedules.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VOICES ================= -->
+<section class="page" data-page="voices">
+  <div class="vhero">
+    <img src="img/g/c12.jpg" alt="GLIC Voices leading worship beneath red and violet stage lights while the congregation stands">
+    <div class="wrap">
+      <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="eyebrow">The choir and music ministry of GLIC</p>
+      <h1>GLIC Voices</h1>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow" data-r>Who we are</p>
+        <h2 data-r>More than <span class="serif">musicians</span></h2>
+        <p class="intro" data-r>GLIC Voices is a ministry of anointed individuals committed to glorifying God and leading others into heartfelt encounters with Him. Through contemporary and Spirit filled worship, we create an atmosphere where lives are transformed, hearts are lifted, and God's power is made manifest.</p>
+        <p class="intro" data-r>If you sing, play an instrument, or carry a passion for worship, you may be called to serve on this team.</p>
+      </div>
+      <figure class="photo" data-r style="aspect-ratio:804/450;max-width:100%"><img src="img/g/a07.jpg" alt="Members of GLIC Voices smiling together in a group photo"><figcaption>GLIC Voices</figcaption></figure>
+    </div>
+  </div>
+  <div class="sec alt">
+    <div class="wrap">
+      <p class="eyebrow" data-r>Watch</p>
+      <h2 data-r>Worship, <span class="serif">on demand</span></h2>
+      <p class="intro" data-r>Every link opens the official GLIC channel in a new tab.</p>
+      <div class="vids" id="vids"></div>
+      <div class="gallery">
+        <figure class="photo a" data-r><img src="img/g/a06.jpg" alt="GLIC Voices singing on stage in blue"></figure>
+        <figure class="photo b" data-r><img src="img/g/b01.jpg" alt="GLIC Voices in white on the sanctuary stage"></figure>
+        <figure class="photo c" data-r><img src="img/g/b16.jpg" alt="A worship leader singing with one hand raised"></figure>
+        <figure class="photo d" data-r><img src="img/g/a08.jpg" alt="The choir lined up on stage in shades of blue"></figure>
+      </div>
+      <div style="margin-top:34px" data-r><a class="btn" href="#gallery"><span>More in the gallery</span></a></div>
+    </div>
+  </div>
+</section>
+
+</main><!-- ================= ANNOUNCEMENTS ================= -->
+<section class="page" data-page="announcements">
+  <div class="wrap pagehead">
+    <p class="eyebrow">Announcements</p>
+    <h1>What is <span class="serif">happening</span> at GLIC</h1>
+    <p>The current announcement slides, exactly as they run on the screens on Sunday. Use the arrows, tap a thumbnail, or open any slide full size.</p>
+  </div>
+  <div class="sec" style="padding-top:26px">
+    <div class="wrap">
+      <div class="deck" data-r>
+        <div class="stage" id="stage"><button type="button" class="pv" id="anPrev" aria-label="Previous slide">‹</button><button type="button" class="nx" id="anNext" aria-label="Next slide">›</button></div>
+        <div class="dmeta"><div><p class="eyebrow" id="anCount">Slide 1 of 9</p><h2 id="anTitle">Announcements</h2><p id="anNote"></p></div>
+          <div class="dbtn"><button type="button" class="btn" id="anFull"><span>View full size</span></button><a class="btn solid" href="https://docs.google.com/presentation/d/1eJRtF2Wfm-N6WqjqzSbfPp6HLQOZAEHM/edit?usp=sharing" target="_blank" rel="noopener"><span>Open in Google Slides</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div></div>
+        <div class="thumbs" id="thumbs" role="group" aria-label="All slides"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DONATIONS ================= -->
+<section class="page" data-page="donations">
+  <div class="mhero ghero">
+    <img src="img/g/b11.jpg" alt="The GLIC congregation worshipping with hands raised">
+    <div class="wrap">
+      <p class="eyebrow">Donations</p>
+      <h1>Partner with us <span class="serif">in giving</span></h1>
+      <p class="l">Every gift helps this church teach the Word, care for families, and reach people in Dallas and beyond. You can give money, and you can give things. Both build the house.</p>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="wrap">
+      <p class="eyebrow" data-r>Ways to give</p>
+      <h2 data-r>Choose what <span class="serif">works for you</span></h2>
+      <div class="give">
+        <div class="gcard" data-r>
+          <span class="gtag">Zelle</span>
+          <p class="gl">Send to this number</p>
+          <p class="gv" id="zelle">469-982-3181</p>
+          <button class="copy" id="cpZelle" type="button" data-copy="469-982-3181">Copy number</button>
+          <p class="gn">Open Zelle in your banking app, choose Send, and enter the number. Confirm the name shows Global Light International Church before you send.</p>
+        </div>
+        <div class="gcard gold" data-r>
+          <span class="gtag">Cash App</span>
+          <p class="gl">Send to this $Cashtag</p>
+          <p class="gv" id="cashtag">$GlicDallas</p>
+          <button class="copy" id="cpCash" type="button" data-copy="$GlicDallas">Copy $Cashtag</button>
+          <p class="gn">Open Cash App, tap Pay, and enter the $Cashtag. You can add a note such as tithe, offering, or thanksgiving.</p>
+        </div>
+        <div class="gcard" data-r>
+          <span class="gtag">Check</span>
+          <p class="gl">Make it payable to</p>
+          <p class="gv sm" id="payee">GLIC</p>
+          <p class="gor">or</p>
+          <p class="gv sm">Global Light International Church</p>
+          <p class="gn">Bring your check to any service, or mail it to 7221 American Way, Dallas, Texas 75237.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sec alt">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow" data-r>Give in kind</p>
+        <h2 data-r>Clothes, merchandise, <span class="serif">and more</span></h2>
+        <p class="intro" data-r>Giving is not only money. If you have items in good condition that could bless a family or serve the work of the church, we would be glad to receive them.</p>
+        <ul class="ticks" data-r style="margin-top:24px;font-size:1.05rem">
+          <li><b>Clothes</b> for men, women, and children</li>
+          <li><b>Merchandise</b> and new or gently used goods</li>
+          <li><b>Other items</b> you believe can meet a need</li>
+        </ul>
+        <p class="intro" data-r>Call the church before you bring items so someone is ready to receive them.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;align-items:center" data-r><span class="gphone" id="gphone">+1 972-607-5234</span><button class="copy" id="cpGphone" type="button" data-copy="+1 972-607-5234" style="margin-top:0">Copy number</button></div>
+      </div>
+      <figure class="photo" data-r style="aspect-ratio:4/3;max-width:100%"><img src="img/g/c15.jpg" alt="Members of the GLIC congregation seated together during a service"><figcaption>One family, building together</figcaption></figure>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="wrap">
+      <div class="gother" data-r>
+        <div><p class="eyebrow">Another way to give?</p><h2>Reach out <span class="serif">to us</span></h2><p>If you would like to give by a method not listed here, or you want to partner with GLIC in a specific project, contact the church at <a href="mailto:info@globallightchurch.org" style="color:inherit">info@globallightchurch.org</a> and we will help you.</p></div>
+        <div class="gbtn"><a class="btn solid" href="#connect"><span>Contact the church</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+      </div>
+      <blockquote class="verse gverse" data-r>“God loveth a cheerful giver.”<cite>2 Corinthians 9:7 · KJV</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONNECT ================= -->
+<section class="page" data-page="connect">
+  <div class="wrap pagehead">
+    <p class="eyebrow">Connect</p>
+    <h1>We saved <span class="serif">you a seat</span></h1>
+    <p>Join us in person in Dallas, call the church office, email us at <a href="mailto:info@globallightchurch.org" style="color:inherit">info@globallightchurch.org</a>, or follow the GLIC family online.</p>
+  </div>
+  <div class="sec" style="padding-top:26px">
+    <div class="wrap">
+      <div class="cgrid">
+        <div class="vcard" data-r>
+          <div class="vph"><img src="img/building.jpg" alt="The Global Light International Church building"></div>
+          <div class="vtx">
+            <p class="eyebrow">Visit us</p>
+            <p class="big" id="addr">7221 American Way<br>Dallas, Texas 75237</p>
+            <div class="vbtn"><a class="btn solid" href="https://www.google.com/maps/search/?api=1&query=7221+American+Way+Dallas+TX+75237" target="_blank" rel="noopener"><span>Open in Maps</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a><span class="cpw"><span hidden>7221 American Way, Dallas, Texas 75237</span><button class="copy" id="cpAddr" type="button" data-copy="7221 American Way, Dallas, Texas 75237">Copy address</button></span></div>
+          </div>
+        </div>
+        <div class="cside">
+          <div class="callbox" data-r>
+            <p class="eyebrow">Call the church</p>
+            <p class="big" id="tel">+1 972-607-5234</p>
+            <button class="copy" id="cpTel" type="button" data-copy="+1 972-607-5234">Copy number</button>
+          </div>
+          <div class="callbox" data-r>
+            <p class="eyebrow">Email the church</p>
+            <p class="big" id="mail" style="text-transform:none;font-size:clamp(1.25rem,2.4vw,1.7rem);overflow-wrap:anywhere"><a href="mailto:info@globallightchurch.org" style="color:inherit">info@globallightchurch.org</a></p>
+            <button class="copy" id="cpMail" type="button" data-copy="info@globallightchurch.org">Copy email</button>
+          </div>
+          <dl class="rows tight" data-r>
+            <div><dt>Sunday Services</dt><dd>Worship, the Word, and fellowship</dd></div>
+            <div><dt>Children’s Ministry</dt><dd>Sundays at 10:00 AM</dd></div>
+            <div><dt>Midweek Bible Study</dt><dd>Call for this week’s time</dd></div>
+            <div><dt>Prayer Meetings</dt><dd>Call for this week’s time</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sec alt">
+    <div class="wrap">
+      <p class="eyebrow" data-r>Your first Sunday</p>
+      <h2 data-r>What to <span class="serif">expect</span></h2>
+      <div class="mis" style="margin-top:34px">
+        <div data-r><b>A welcome</b><p>Our ushers and hospitality team will meet you at the door, help you find a seat, and answer any question you have.</p></div>
+        <div data-r><b>Real worship</b><p>GLIC Voices leads contemporary praise and worship. You are free to sing, lift your hands, or simply take it in.</p></div>
+        <div data-r><b>Room for the family</b><p>Children have their own ministry on Sundays at 10:00 AM, with teachers who make the Bible engaging and fun.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="wrap">
+      <p class="eyebrow" data-r>Online</p>
+      <h2 data-r>Follow the <span class="serif">GLIC family</span></h2>
+      <div class="cgrid soc2">
+        <div class="socials" id="socials"></div>
+        <div class="qr" data-r><img src="img/qr.png" alt="GLIC Connect QR code"><div><p class="eyebrow">GLIC Connect</p><h3>Scan to stay connected</h3><p>Point your phone camera at the code to reach us on WhatsApp, YouTube, Facebook, and Instagram.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap fgrid">
+    <div class="fb"><img src="img/logo.png" alt="Global Light International Church"><p>Raising an end-time army with a global mindset, deeply rooted in Christ, to reach all nations.</p><div class="usoc fsoc2 m-only" id="fsoc2"></div></div>
+    <div><h4>Visit</h4><p>7221 American Way<br>Dallas, Texas 75237</p><p><a href="https://www.google.com/maps/search/?api=1&query=7221+American+Way+Dallas+TX+75237" target="_blank" rel="noopener">Get directions</a></p><h4 style="margin-top:22px">Call</h4><p style="user-select:all">+1 972-607-5234</p><h4 style="margin-top:22px">Email</h4><p style="overflow-wrap:anywhere"><a href="mailto:info@globallightchurch.org" style="color:inherit">info@globallightchurch.org</a></p></div>
+    <div><h4>Explore</h4><ul><li><a href="#about">About</a></li><li><a href="#ministries">Ministries</a></li><li><a href="#military">Military Ministry</a></li><li><a href="#calendar">Calendar 2027</a></li><li><a href="#voices">GLIC Voices</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#announcements">Announcements</a></li><li><a href="#donations">Donations</a></li><li><a href="#connect">Connect</a></li></ul></div>
+    <div><h4>Follow</h4><ul id="fsoc" class="fsoc"></ul></div>
+  </div>
+  <div class="fbar"><div class="wrap"><span>© 2027 Global Light International Church</span><span>Enlightenment for Enrichment and Empowerment</span></div></div>
+</footer>
+
+<script>
+/*CAL-START*/
+const CATS={
+  prayer:{n:'Prayer and Fasting',c:'var(--c-prayer)'},
+  communion:{n:'Communion',c:'var(--c-communion)'},
+  baptism:{n:'Baptism',c:'var(--c-baptism)'},
+  quarterly:{n:'Quarterly Gatherings',c:'var(--c-quarterly)'},
+  celebration:{n:'Celebrations',c:'var(--c-celebration)'},
+  outreach:{n:'Outreach',c:'var(--c-outreach)'},
+  conf:{n:'Conferences and Retreats',c:'var(--c-conf)'}
+};
+const PRI=['communion','baptism','prayer','celebration','quarterly','outreach','conf'];
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const Y=2027;
+// last Sunday of every second month, computed
+function lastSunday(m){const d=new Date(Y,m,0);d.setDate(d.getDate()-d.getDay());return d.getDate();}
+const EV=[
+ {m:1,s:4,e:10,t:'GLIC Annual 7 Days of Prayer and Fasting',n:'Theme: 7 Access Keys for 2027',c:'prayer'},
+ {m:2,tbd:1,t:'Youth Ablaze Conference',c:'conf'},
+ {m:3,s:21,t:'Quarterly In-Service Breakout Sessions',c:'quarterly'},
+ {m:3,s:26,e:28,t:'TACNAM National Fasting',n:'Last weekend of March',c:'prayer'},
+ {m:3,s:26,e:28,t:'Easter Celebrations',n:'Good Friday to Easter Sunday',c:'celebration'},
+ {m:3,s:28,t:'Quarterly Cultural Praise Festival',c:'quarterly'},
+ {m:4,s:24,t:'GLIC Baptism',n:'Spring baptism',c:'baptism'},
+ {m:5,s:26,e:30,t:'TACNAM Retreat',c:'conf'},
+ {m:6,s:12,e:13,t:'PCG Chaplains Conference',c:'conf'},
+ {m:6,s:20,t:'Quarterly In-Service Breakout Sessions',c:'quarterly'},
+ {m:6,s:27,t:'Quarterly Cultural Praise Festival',c:'quarterly'},
+ {m:8,tbd:1,t:'GLIC Outreach Event',c:'outreach'},
+ {m:9,s:19,t:'Quarterly In-Service Breakout Sessions',c:'quarterly'},
+ {m:9,s:25,t:'GLIC Baptism',n:'Fall baptism',c:'baptism'},
+ {m:9,s:26,t:'Quarterly Cultural Praise Festival',c:'quarterly'},
+ {m:10,all:1,t:'TACNAM National Pulpit Exchange',n:'Entire month',c:'conf'},
+ {m:11,s:4,e:7,t:'TACC-Sister Retreat',c:'conf'},
+ {m:12,s:19,t:'Quarterly In-Service Breakout Sessions',c:'quarterly'},
+ {m:12,s:25,t:'Christmas Service (GLIC Children)',c:'celebration'},
+ {m:12,s:26,t:'Quarterly Cultural Praise Festival',c:'quarterly'}
+];
+[2,4,6,8,10,12].forEach(m=>EV.push({m,s:lastSunday(m),t:'GLIC Communion Service',n:'Last Sunday of the month',c:'communion'}));
+EV.sort((a,b)=>a.m-b.m||(a.all?0:a.tbd?99:a.s)-(b.all?0:b.tbd?99:b.s));
+const dow=(m,d)=>DOW[new Date(Y,m-1,d).getDay()];
+function when(ev){
+  const mo=MONTHS[ev.m-1].slice(0,3);
+  if(ev.tbd)return 'Date to be confirmed';
+  if(ev.all)return 'All month';
+  if(ev.e)return `${dow(ev.m,ev.s)} to ${dow(ev.m,ev.e)}, ${mo} ${ev.s} to ${ev.e}`;
+  return `${dow(ev.m,ev.s)}, ${mo} ${ev.s}`;
+}
+function monthHTML(m){
+  const first=new Date(Y,m-1,1).getDay(), n=new Date(Y,m,0).getDate();
+  const evs=EV.filter(e=>e.m===m), map={};
+  evs.forEach(e=>{if(e.s)for(let d=e.s;d<=(e.e||e.s);d++)(map[d]=map[d]||[]).push(e);});
+  let cells='';
+  for(let i=0;i<first;i++)cells+='<span></span>';
+  for(let d=1;d<=n;d++){
+    const sun=(first+d-1)%7===0, list=map[d];
+    if(!list){cells+=`<span class="${sun?'sun':''}">${d}</span>`;continue;}
+    const cats=[...new Set(list.map(e=>e.c))].sort((a,b)=>PRI.indexOf(a)-PRI.indexOf(b));
+    const main=list.find(e=>e.c===cats[0]);
+    const run=main.e&&main.e-main.s>1, col=(first+d-1)%7;
+    const cls=['has',run?'run':'',run&&(d===main.s||col===0)?'first':'',run&&(d===main.e||col===6)?'last':''].join(' ');
+    const dots=cats.slice(1).map(c=>`<i style="--c:${CATS[c].c}"></i>`).join('');
+    cells+=`<span class="${cls}" data-cats="${cats.join(' ')}" style="--c:${CATS[cats[0]].c}" title="${list.map(e=>e.t).join(' · ')}"><b>${d}</b>${dots?`<u>${dots}</u>`:''}</span>`;
+  }
+  const li=evs.length?evs.map(e=>`<li data-cat="${e.c}" style="--c:${CATS[e.c].c}"><i></i><div><b>${e.t}</b><span>${when(e)}${e.n?' · '+e.n:''}</span></div></li>`).join(''):'<li class="none">No major event scheduled at this time</li>';
+  return `<article class="month"><i class="magnet"></i><header><h3>${MONTHS[m-1]}</h3><span>${Y}</span></header><div class="dow">${DOW.map(d=>`<span>${d[0]}</span>`).join('')}</div><div class="days">${cells}</div><ul class="evs">${li}</ul></article>`;
+}
+/*CAL-END*/
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- content data ---------- */
+const IC={
+ shield:'<path d="M19 4l12 4v9c0 8-5 13-12 17C12 30 7 25 7 17V8z"/><path d="M19 12v12M14 17h10"/>',
+ crown:'<path d="M6 28h26M7 24l-2-13 8 6 6-10 6 10 8-6-2 13z"/>',
+ star:'<path d="M19 4l4.5 9.5L34 15l-7.5 7.2L28.5 33 19 27.8 9.5 33l2-10.8L4 15l10.5-1.5z"/>',
+ flame:'<path d="M19 34c-7 0-11-5-11-11 0-7 6-9 7-18 6 4 5 9 8 11 1-2 1-3 1-5 4 4 6 8 6 12 0 6-4 11-11 11z"/>',
+ cup:'<path d="M7 12h20v8a10 10 0 01-20 0zM27 14h3a4 4 0 010 8h-3M9 33h16"/>',
+ door:'<path d="M9 34V5h14v29M5 34h28M23 9l8 3v22"/><circle cx="19" cy="20" r="1"/>',
+ candle:'<path d="M14 34V18h10v16M10 34h18M19 18v-3"/><path d="M19 4c3 3 4 5 4 7a4 4 0 01-8 0c0-2 1-4 4-7z"/>',
+ globe:'<circle cx="19" cy="19" r="14"/><path d="M5 19h28M19 5c5 4 7 9 7 14s-2 10-7 14c-5-4-7-9-7-14s2-10 7-14z"/>',
+ rings:'<circle cx="14" cy="21" r="9"/><circle cx="24" cy="21" r="9"/><path d="M11 9l3-4 3 4"/>',
+ coins:'<ellipse cx="19" cy="11" rx="12" ry="5"/><path d="M7 11v8c0 3 5 5 12 5s12-2 12-5v-8M7 19v8c0 3 5 5 12 5s12-2 12-5v-8"/>',
+ camera:'<rect x="4" y="11" width="21" height="17" rx="3"/><path d="M25 17l9-5v15l-9-5z"/>',
+ note:'<path d="M14 28V8l17-4v20"/><circle cx="10" cy="28" r="4"/><circle cx="27" cy="24" r="4"/>'
+};
+const MIN=[
+ ['Men of Valor','Men’s Ministry',IC.shield,'Cultivating strong, Spirit filled men through discipleship, fellowship, and mentorship. Men who lead with integrity in their families, the church, and the community.',''],
+ ['Women of Excellence','Women’s Ministry',IC.crown,'A vibrant community where women of all ages grow spiritually, build meaningful relationships, and serve others with the love of Christ.','g/c01'],
+ ['Children’s Ministry','Sundays at 10:00 AM',IC.star,'Young hearts nurtured in God’s Word through interactive lessons, creative activities, and Spirit filled worship that is engaging and fun.','g/c08'],
+ ['Youth Ministry','Youth Aflame',IC.flame,'Young people empowered to live boldly for Christ, build real friendships, and rise as Kingdom leaders in their schools and communities.','g/a11'],
+ ['Hospitality','',IC.cup,'The warm welcome of the house. This team makes sure every guest and member is received, refreshed, and cared for at services and events.',''],
+ ['Ushers Ministry','Protocol · Ushers Without Borders',IC.door,'Greeting and seating guests, managing the flow of services, and keeping an atmosphere of order, reverence, and excellence.','g/c15'],
+ ['Intercessors','Prayer Ministry',IC.candle,'The spiritual heartbeat of the congregation. Standing in faith for the church, the community, and the nations, and covering our leaders in prayer.','g/b17'],
+ ['Evangelism Ministry','Outreach',IC.globe,'Sharing the love of Jesus through compassion, evangelism, and global missions. The hands and feet of Jesus, locally and to the ends of the earth.',''],
+ ['Marriage Committee','Led by Minister Ngem N.',IC.rings,'Strengthening Christ centered marriages and equipping families through biblical teaching, workshops, premarital counseling, and restoration.','g/c19'],
+ ['Finance Ministry','',IC.coins,'Faithful stewardship of every gift. Budgeting, reporting, and accountability handled with integrity so the mission is fully resourced.','g/c05'],
+ ['Media Department','',IC.camera,'Audio, video, lighting, livestream, and social media. Using modern technology to carry the gospel to the congregation and beyond the walls.','g/b11'],
+ ['GLIC Voices','Choir and Music Ministry',IC.note,'Anointed singers and musicians ushering the congregation into the presence of God through praise and worship.','g/a06','voices'],
+ ['Military Ministry','For God and country',IC.shield,'Spiritual, emotional, and practical support for active duty members, veterans, and their families.','g/b04','military']
+];
+const SLIDES=[['building','Our Church Home'],['g/c18','Welcome'],['congregation','The Congregation'],['g/a01','GLIC Voices'],['g/b03','God and Country'],['g/a11','Youth Aflame']];
+const GAL=[
+ ['voices','Worship and GLIC Voices','GLIC Voices and worship at Global Light International Church',['c18','a01','c12','a06','b01','a07','a08','b09','b16','c02','a03','a04','c13']],
+ ['congregation','The Congregation','The GLIC congregation gathered in the sanctuary',['b15','c16','c15','b17','b11','a20','b13','c17','a19','b14','c01']],
+ ['military','Military Ministry','Service members and the Military Ministry at GLIC',['b03','a17','b04','a16','b06','b08','b07']],
+ ['youth','Youth Aflame','GLIC youth in Youth Aflame shirts',['a11','a13','a10','a14']],
+ ['children','Children’s Ministry','Children of the GLIC Children’s Ministry',['c08','c06','c09','c07','c10']],
+ ['ministers','Pastors and Ministers','Pastors and ministers of GLIC',['c20','b12','a18','a05','c19','b05','b10','b18','b19','b20','c03','c05']]
+];
+const SOC=[
+ ['YouTube','@glicdallas','https://www.youtube.com/@glicdallas','<path d="M32 12c-.4-1.6-1.6-2.8-3.100-3.200C26.200 8 17 8 17 8s-9.200 0-11.900.8C3.600 9.200 2.400 10.400 2 12c-.7 2.800-.7 7-.7 7s0 4.200.7 7c.4 1.600 1.600 2.800 3.100 3.200 2.700.8 11.900.8 11.900.8s9.200 0 11.900-.8c1.500-.4 2.700-1.600 3.100-3.200.7-2.800.7-7 .7-7s0-4.200-.7-7zM14 23.500v-9l8 4.500z"/>'],
+ ['Facebook','Global Light International Church','https://www.facebook.com/glicdallas/','<path d="M32 17a15 15 0 10-17.300 14.800V21.300h-3.800V17h3.800v-3.300c0-3.800 2.200-5.800 5.700-5.800 1.600 0 3.300.3 3.300.3v3.700h-1.900c-1.800 0-2.400 1.100-2.400 2.300V17h4.100l-.7 4.300h-3.500v10.500A15 15 0 0032 17z"/>'],
+ ['Instagram','@glicfamily','https://www.instagram.com/glicfamily/','<path d="M17 3c-3.800 0-4.300 0-5.800.1-4 .2-6 2.200-6.100 6.100C5 10.700 5 11.200 5 15v4c0 3.800 0 4.300.1 5.800.2 4 2.200 6 6.100 6.100 1.500.1 2 .1 5.800.1s4.300 0 5.800-.1c4-.2 6-2.200 6.100-6.100.1-1.500.1-2 .1-5.800v-4c0-3.800 0-4.300-.1-5.800-.2-4-2.200-6-6.100-6.100C21.300 3 20.800 3 17 3zm0 6.800a7.200 7.200 0 110 14.400 7.200 7.200 0 010-14.400zm0 2.500a4.700 4.700 0 100 9.400 4.700 4.700 0 000-9.400zm7.500-4.500a1.700 1.700 0 110 3.400 1.700 1.700 0 010-3.400z"/>'],
+ ['TikTok','@glicfamily','https://www.tiktok.com/@glicfamily','<path d="M23 3h-5v19.500a4 4 0 11-4-4c.4 0 .8.1 1.200.2v-5.100a9 9 0 107.800 8.900V12.600a11.500 11.500 0 006.500 2v-5A6.500 6.500 0 0123 3z"/>']
+];
+const VID=[
+ ['YouTube','Latest worship videos','https://www.youtube.com/@glicdallas/videos','img/g/c18.jpg'],
+ ['YouTube Live','Join the service live','https://www.youtube.com/@glicdallas/streams','img/g/c13.jpg'],
+ ['YouTube Shorts','Worship moments','https://www.youtube.com/@glicdallas/shorts','img/g/c02.jpg'],
+ ['Facebook','Service replays','https://www.facebook.com/glicdallas/videos','img/g/b15.jpg'],
+ ['Instagram','Reels from @glicfamily','https://www.instagram.com/glicfamily/reels/','img/g/a07.jpg'],
+ ['TikTok','Clips from @glicfamily','https://www.tiktok.com/@glicfamily','img/g/b09.jpg']
+];
+
+/* ---------- render ---------- */
+$('#tick').innerHTML=Array(2).fill(['To Enlighten through the Word','To Enrich through Fellowship','To Empower through Prayers','Raising an end-time army','Deeply rooted in Christ','To reach all nations','2027 · The Year of Rising and Building']).flat().map(t=>`<span>${t}</span>`).join('');
+$('#homeChips').innerHTML=MIN.map(m=>`<a href="#ministries">${m[0]}</a>`).join('');
+const SLUG=['m-men','m-women','m-children','m-youth','m-hospitality','m-ushers','m-prayer','m-outreach','m-marriage','m-finance','m-media','voices','military'];
+$('#minGrid').innerHTML=MIN.map((m,i)=>`<a class="card" data-r id="min${i}" href="#${SLUG[i]}"><span class="n" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><div class="hd${m[4]?' im':''}">${m[4]?`<img src="img/${m[4]}.jpg" alt="" loading="lazy">`:''}<svg class="ic" viewBox="0 0 38 38">${m[2]}</svg></div><h3>${m[0]}</h3>${m[1]?`<p class="aka">${m[1]}</p>`:''}<p>${m[3]}</p><span class="more">Open ministry page ›</span></a>`).join('');
+const TI={about:'<path d="M4 19V5a2 2 0 012-2h13v16H6a2 2 0 00-2 2 2 2 0 002 2h13"/>',ministries:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.300 2.700-6 6-6s6 2.700 6 6M16 5.200a3.200 3.200 0 010 5.600M17.500 14.300c2.100.8 3.500 3 3.500 5.700"/>',military:'<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M12 8v6M9 11h6"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',voices:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',gallery:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.500" cy="9" r="1.200"/>',announcements:'<path d="M3 10v4h3l7 4V6l-7 4zM17 9a4 4 0 010 6"/>',connect:'<path d="M12 21s7-6.200 7-11.500a7 7 0 00-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>',donations:'<path d="M12 20.500s-7.500-4.600-7.500-10.200A4.300 4.300 0 0112 7.600a4.300 4.300 0 017.500 2.700c0 5.600-7.500 10.200-7.500 10.200z"/>'};
+$$('#tabs a').forEach(a=>{const k=a.getAttribute('href').slice(1);a.innerHTML=`<svg class="ti" viewBox="0 0 24 24" aria-hidden="true">${TI[k]}</svg><span>${a.textContent}</span>`;});
+$('#qgrid').innerHTML=[['calendar','Calendar'],['ministries','Ministries'],['donations','Give'],['voices','GLIC Voices'],['announcements','News'],['gallery','Gallery'],['military','Military'],['connect','Visit us']].map((q,i)=>`<a href="#${q[0]}" style="--i:${i}"><svg viewBox="0 0 24 24" aria-hidden="true">${TI[q[0]]}</svg><span>${q[1]}</span></a>`).join('');
+$('#mswipe').innerHTML=MIN.map((m,i)=>`<a href="#${SLUG[i]}"${m[4]?'':' class="noimg"'}>${m[4]?`<img src="img/${m[4]}.jpg" alt="" loading="lazy">`:`<svg class="ic" viewBox="0 0 38 38">${m[2]}</svg>`}<span><b>${m[0]}</b>${m[1]?`<small>${m[1]}</small>`:''}</span></a>`).join('');
+$('#xcards').innerHTML=[['voices','Worship at GLIC','GLIC Voices','g/c12','A sound that touches heaven'],['military','For God and country','Military Ministry','g/b03','We honor those who serve'],['gallery','Life in the house','Photo Gallery','g/c16','Moments from the GLIC family'],['announcements','This season','Announcements','g/c18','What is happening at GLIC']].map(x=>`<a href="#${x[0]}"><img src="img/${x[3]}.jpg" alt="" loading="lazy"><span><small>${x[1]}</small><b>${x[2]}</b><em>${x[4]}</em></span><i aria-hidden="true">›</i></a>`).join('');
+const MD={
+"m-men":{label:"Men’s Ministry · MOV",title:"Men of <span class=\"serif\">Valor</span>",
+ mission:"Men of Valor exists to cultivate strong, Spirit filled men who are passionate about growing in faith, building brotherhood in Christ, and serving their church, community, and the world with the power of the Holy Spirit.",
+ intro:["The men of this house are called Men of Valor. The ministry is dedicated to men who are serious about their faith and committed to living out their God given purpose.","Through discipleship, fellowship, and mentorship, men grow spiritually, build lasting brotherhood, and develop into leaders in their families, the church, and the community. The focus is on equipping men to stand firm in their faith, handle life’s challenges, and fulfill their roles as providers, protectors, and spiritual heads.","If you want to grow deeper in your walk with Christ and connect with other men who will sharpen you, this is your place."],
+ facts:[["Ministry name","Men of Valor (MOV)"],["Who it is for","Men of every age and season of life"],["What to expect","Prayer, the Word, brotherhood, and service"]],
+ blocks:[
+  {e:"Core values",h:"What Men of Valor <span class=\"serif\">stand for</span>",k:"c",i:[["Spiritual growth","A man’s first assignment is his own walk with God."],["Social growth","Brotherhood that is real, not just a handshake on Sunday."],["Intellectual growth","Men who keep learning in the Word, in leadership, and in life."],["Discipleship and accountability","Every man has someone who asks him the hard questions."],["Outreach and service","Strength is given to be used for others."]]},
+  {e:"Ministry activities",h:"What we do <span class=\"serif\">through the year</span>",k:"r",i:[["Weekly","Prayer and worship meetings for praise, prayer, and prophetic ministry. Bible study and fellowship groups on godly character, family life, leadership, and Christian manhood."],["Monthly","A men’s breakfast or fellowship lunch with a short word. Workshops on spiritual gifts, Holy Spirit empowerment, leadership, marriage, fatherhood, and finances."],["Quarterly","A men’s retreat or conference for spiritual renewal and deeper brotherhood. Service and outreach projects such as feeding the homeless and building projects."],["Annually","A men’s conference or rally with preaching, worship, and ministry. Fundraising to support missions, community outreach, and church projects."]]},
+  {e:"Discipleship",h:"How men <span class=\"serif\">grow here</span>",k:"l",i:["<b>Small groups and accountability partners.</b> Men meet weekly or every two weeks to study the Word, pray, and hold each other accountable.","<b>Spiritual mentorship.</b> Older, mature men mentor younger men in spiritual matters, family life, and leadership, with regular check ins and prayer.","<b>Life in the Spirit.</b> We teach the baptism of the Holy Spirit and the use of spiritual gifts in a man’s personal life and ministry.","<b>Prayer and fasting.</b> Weekly prayer gatherings, a strong personal prayer life, and corporate fasts before major events."]},
+  {e:"Service",h:"Where men <span class=\"serif\">serve</span>",k:"l",i:["<b>In the church:</b> ushering, sound and AV, security, and leading worship or prayer teams.","<b>In the community:</b> local evangelism and quarterly service projects to schools, prisons, and shelters.","<b>In missions:</b> going on short mission trips or giving to support missionary work at home and abroad."]}]},
+"m-women":{label:"Women’s Ministry",title:"Women of <span class=\"serif\">Excellence</span>",
+ mission:"Women of Excellence exists to empower women to grow spiritually, build meaningful relationships, and serve others in the love of Christ.",
+ intro:["The women of this house are called Women of Excellence. Women of all ages and backgrounds come together here to support, encourage, and inspire one another.","Through discipleship, mentorship, and ministry opportunities, women are given a platform to serve and lead, in the church and in the wider community. In their families, workplaces, and society, we encourage women to shine as ambassadors of Christ."],
+ facts:[["Ministry name","Women of Excellence"],["Who it is for","Women of all ages and backgrounds"],["What to expect","Bible study, prayer, fellowship, and service"]],
+ blocks:[
+  {e:"Our mission",h:"Four things <span class=\"serif\">we are here to do</span>",k:"c",i:[["Grow","Foster spiritual growth and maturity among women."],["Belong","Cultivate a community of support, encouragement, and accountability."],["Serve and lead","Provide opportunities for women to serve and lead in the church and community."],["Live it out","Equip women to live out their faith in their families, workplaces, and society."]]},
+  {e:"Programs and activities",h:"What we <span class=\"serif\">do together</span>",k:"r",i:[["Bible studies and discipleship","Regular Bible study groups and one on one discipleship, in person and online, on topics that address spiritual growth and practical life."],["Prayer","Regular prayer meetings and prayer chains for the church, the community, and personal requests. Women carry each other in prayer."],["Fellowship","Luncheons, dinners, retreats, game nights, and book clubs. Space to connect outside of formal ministry."],["Outreach and service","Volunteering at local shelters, organizing charity drives, and mentoring. Women use their gifts to reach people in need."],["Conferences and special events","An annual women’s conference and special events with guest speakers, worship, and workshops."]]},
+  {e:"The team",h:"How the ministry <span class=\"serif\">is run</span>",k:"l",i:["<b>Ministry leader.</b> A spiritually mature woman with a heart for mentoring and discipling other women. She oversees the vision and planning.","<b>Ministry team.</b> Women gifted in teaching, hospitality, events, discipleship, outreach, and administration.","<b>Volunteers.</b> Women with a servant’s heart who help with childcare, refreshments, registration, and event setup."]}]},
+"m-children":{label:"Children’s Ministry",title:"Raising children <span class=\"serif\">who know Jesus</span>",
+ mission:"The Children’s Ministry nurtures the spiritual, emotional, and social growth of children, and introduces them to the gospel in ways they can understand. Our aim is godly children who know, love, and serve Jesus Christ.",
+ intro:["This is one of the most vital areas of GLIC. It is a place where young hearts are nurtured to grow in their faith and in their understanding of God’s Word.","Through interactive lessons, creative activities, and Spirit filled worship, we teach the truths of Scripture in a way that is engaging, age appropriate, and fun. Our teachers and volunteers make sure every child feels valued, supported, and encouraged to build a personal relationship with Jesus."],
+ facts:[["Meets","Every Sunday at 10:00 AM"],["Who it is for","Children of members and visitors"],["In 2027","Christmas Service with GLIC Children, December 25"]],
+ blocks:[
+  {e:"Our purpose",h:"Why this ministry <span class=\"serif\">exists</span>",k:"c",i:[["Teach the Word of God","A safe and engaging place for children to learn about God and develop biblical values."],["Spiritual formation","Faith nurtured through Bible lessons, worship, prayer, and fellowship that fit each age."],["Family support","We partner with parents and guardians to lay a solid spiritual foundation early."],["Fellowship and fun","A positive, enjoyable place where children build friendships while experiencing God’s love."]]},
+  {e:"In the classroom",h:"How we <span class=\"serif\">teach</span>",k:"l",i:["<b>Age appropriate.</b> Lessons are tailored to each age group through storytelling, skits, songs, crafts, and Bible games.","<b>Bible based.</b> Every lesson lines up with biblical truth and points to the gospel, salvation, and godly living.","<b>Hands on.</b> Memory verses, role play, crafts, and games that reinforce the lesson.","<b>Praise and worship.</b> Songs, actions, and prayer are a regular part of the program."]},
+  {e:"Safety",h:"Your child is <span class=\"serif\">safe with us</span>",k:"r",i:[["Screened volunteers","Everyone who works with children undergoes a background check and signs our child protection policy."],["Sign in and sign out","Children are signed in by a parent or guardian. A matching identification system makes sure each child goes home with the right adult."],["Authorized pick up","Only people listed on the child’s registration form may pick up a child. Volunteers may ask for photo identification."],["Supervision","One adult for every five to ten children, depending on age."],["Prepared for emergencies","Volunteers are trained in evacuation procedures and first aid."]]},
+  {e:"The team",h:"Who serves <span class=\"serif\">your children</span>",k:"l",i:["<b>Ministry leader.</b> Plans the lessons, trains the volunteers, and keeps parents informed.","<b>Teachers.</b> Lead the Bible lessons, pray with the children, and model a Christian life.","<b>Assistants.</b> Help in the classroom, prepare materials, and give one on one attention.","<b>Check in volunteers.</b> Handle sign in and sign out at every service."]}]},
+"m-youth":{label:"Youth Ministry · Youth Aflame",title:"A generation <span class=\"serif\">on fire</span>",
+ mission:"Our vision is a generation of young people empowered by the Holy Spirit, grounded in the Word of God, and actively engaged in worship, service, and outreach, in the church and in their communities.",
+ intro:["The Youth Ministry is where young people are empowered to live boldly for Christ, build meaningful relationships, and make a lasting impact in their schools and communities.","We understand the challenges young people face today. Through engaging teaching, open discussion, and Spirit led activities, we equip our youth to stand firm in their faith. It is more than a gathering. It is a family where teens share their struggles and victories and grow together."],
+ facts:[["Also known as","Youth Aflame"],["Who it is for","Teenagers and young adults"],["In 2027","Youth Ablaze Conference in February, date to be confirmed"]],
+ blocks:[
+  {e:"Our purpose",h:"Four reasons <span class=\"serif\">we exist</span>",k:"c",i:[["Discipleship","To guide the spiritual growth of young people until they are passionate followers of Jesus Christ."],["Fellowship","To give every young person a place to belong, with friendships built on accountability, love, and support."],["Service and outreach","To involve youth in local and global outreach so they make a difference where they live."],["Leadership","To prepare young people for service through mentoring, training, and real responsibility."]]},
+  {e:"Programs",h:"What a year <span class=\"serif\">looks like</span>",k:"r",i:[["Youth service","Young people gather for worship, relevant teaching, fellowship, and prayer ministry."],["Bible study and small groups","Weekly or every two weeks. Deep Bible study, discussion, prayer, and accountability."],["Prayer meetings","Focused prayer for personal needs, the church, and the world."],["Conferences and retreats","Times set apart for spiritual renewal and deeper friendships."],["Mission trips and service","Evangelism in schools and neighborhoods, feeding the homeless, and serving in local shelters."],["Social events","Sports, movie nights, concerts, and outings that build friendships."]]},
+  {e:"Core values",h:"What we will <span class=\"serif\">not compromise</span>",k:"l",i:["<b>Biblical foundation.</b> Every teaching, activity, and relationship is rooted in Scripture.","<b>Holy Spirit empowerment.</b> Young people experience the power of the Holy Spirit in worship, prayer, and service.","<b>Community.</b> A safe, loving place where every young person is known.","<b>Service and outreach.</b> Evangelism and mission, close to home and far away.","<b>Mentorship.</b> We invest in young leaders who will serve the church and society."]},
+  {e:"Parents",h:"We work <span class=\"serif\">with the family</span>",k:"l",i:["Parents play the most important role in a young person’s spiritual growth. We keep parents informed about what their children are learning.","We hold parent meetings to share the vision of the youth ministry and upcoming events.","Parents are welcome to take part in youth events and to volunteer."]}]},
+"m-hospitality":{label:"Hospitality",title:"The welcome <span class=\"serif\">of the house</span>",
+ mission:"Hospitality makes sure that every guest and every member is received, refreshed, and cared for, so that newcomers feel welcome, accepted, and part of the church family.",
+ intro:["The first thing a visitor meets at GLIC is a person, not a program. The Hospitality team serves alongside the ushers and the New Member team so that nobody walks in or out of this building unnoticed.","If you love people and enjoy making others feel at home, this is your post."],
+ facts:[["Works with","Ushers and the New Member team"],["Who can serve","Anyone with a warm heart for people"],["Where you will find us","At the doors and at every event"]],
+ blocks:[
+  {e:"What we do",h:"From the door <span class=\"serif\">to the family</span>",k:"c",i:[["Welcome newcomers","Greet first time visitors during services, offer information about the church, and make them feel at home."],["Connect people","Help new people find friends, a small group, and a place to serve."],["Follow up","New members receive a personal call or message after they visit."],["Care at events","Refreshments and practical care at services and special events."]]},
+  {e:"Why it matters",h:"People stay where <span class=\"serif\">they are loved</span>",k:"l",i:["We want every new member to feel valued, supported, and spiritually nurtured.","We help new members connect with church life and form real relationships.","We walk with new members through their first seasons of faith so they are never alone."]}]},
+"m-ushers":{label:"Ushers Ministry · Protocol",title:"Ushers <span class=\"serif\">Without Borders</span>",
+ mission:"The Protocol Ministry makes sure that every service, special event, and gathering runs smoothly and with dignity, in an atmosphere of order, reverence, and hospitality.",
+ intro:["Our ushers are known as Ushers Without Borders. This team keeps order and excellence, with a spirit of hospitality that reflects the love of Christ.","The ministry is the bridge between the congregation and the leadership, so that worship and ministry can take place without distraction. If you have a heart for serving with excellence and attention to detail, this is a great place to be."],
+ facts:[["Also known as","Protocol Ministry"],["Arrival","At least 30 minutes before service"],["Serves at","Every service and special event"]],
+ blocks:[
+  {e:"Responsibilities",h:"What the team <span class=\"serif\">takes care of</span>",k:"c",i:[["Welcome","Greet every member, visitor, and special guest with warmth, respect, and kindness."],["Seating","Guide people to their seats in an orderly and respectful way."],["Service flow","Keep prayers, Sunday School, announcements, worship, and preaching moving without disruption."],["Movement","Direct people in and out of the sanctuary quietly during the service."],["Special guests","Receive visiting ministers and dignitaries, reserve their seats, and attend to their needs."]]},
+  {e:"On a Sunday",h:"Before the <span class=\"serif\">first song</span>",k:"l",i:["The team arrives at least 30 minutes early.","Seating areas are checked and tidied, and the platform is set.","Ushers take their posts at the doors to greet and seat people as they arrive.","Special guests are met personally and escorted to reserved seating."]}]},
+"m-prayer":{label:"Intercessors · Prayer Ministry",title:"The spiritual <span class=\"serif\">heartbeat</span>",
+ mission:"The Prayer Ministry exists to cultivate a strong prayer culture in the church and to lead the congregation in intercession and spiritual warfare.",
+ intro:["Prayer is foundational to worship at GLIC. Our intercessors stand in faith for the needs of our members, our community, and the global church, through intercession, petition, thanksgiving, and praise.","This ministry also covers the pastoral and leadership teams in prayer, so that every part of the church rests on a foundation of prayer. If you have a heart for intercession and a burden to see God move, we invite you to join us."],
+ facts:[["Also known as","Prayer Ministry"],["Prayer meetings","Held regularly, at least weekly"],["In 2027","7 Days of Prayer and Fasting, January 4 to 10"]],
+ blocks:[
+  {e:"How we pray",h:"Four kinds of <span class=\"serif\">prayer meeting</span>",k:"c",i:[["Corporate prayer","Scheduled prayer for the whole congregation or for specific ministry groups."],["Intercessory prayer","Focused prayer for church leadership, members, ministries, the city, and the nations."],["Healing prayer","Meetings where people are prayed for physically, emotionally, and spiritually."],["Prayer vigils","Extended prayer, including night vigils and 24 hour prayer in shifts."]]},
+  {e:"The team",h:"Who stands <span class=\"serif\">in the gap</span>",k:"r",i:[["Intercessors","Commit to regular prayer for the church, the community, our leaders, and the world."],["Prayer warriors","Take part in prayer meetings and act as spiritual watchmen over the church. They may be asked to fast and pray for specific causes."],["Prayer leaders","Lead prayer during meetings and keep the atmosphere of prayer focused."],["Prayer request coordinator","Receives prayer requests from the congregation and makes sure each one is prayed over. Requests are kept confidential."]]},
+  {e:"On the 2027 calendar",h:"Seasons of <span class=\"serif\">prayer and fasting</span>",k:"l",i:["<b>GLIC Annual 7 Days of Prayer and Fasting.</b> Monday, January 4 to Sunday, January 10. Theme: 7 Access Keys for 2027.","<b>TACNAM National Fasting.</b> Friday, March 26 to Sunday, March 28."]}]},
+"m-outreach":{label:"Evangelism Ministry · Outreach",title:"Hands and feet <span class=\"serif\">of Jesus</span>",
+ mission:"The Outreach Ministry exists to fulfill the Great Commission: to take the gospel of Jesus Christ to our community and to the world through evangelism, community service, and missions.",
+ intro:["We are passionate about sharing the love of Jesus. Locally, we bring hope and practical help to people in need through community service projects and outreach events.","Globally, we support Kingdom work in other nations through mission trips and partnerships, so that the Gospel reaches the ends of the earth. If you have a heart for reaching the lost and serving others, there is room for you here."],
+ facts:[["Also known as","Outreach Ministry"],["Who can serve","Every member"],["In 2027","GLIC Outreach Event in August, date to be confirmed"]],
+ blocks:[
+  {e:"Our purpose",h:"Five things <span class=\"serif\">we are sent to do</span>",k:"c",i:[["Evangelize","Share the gospel of Jesus Christ."],["Serve the community","Meet physical, emotional, and spiritual needs around us."],["Mobilize the church","Equip members to take part in outreach and mission work."],["Support missionaries","Partner with missionaries, sponsor mission trips, and give and pray."],["Demonstrate God’s love","Offer help, hope, and healing to people in need."]]},
+  {e:"How we reach people",h:"Evangelism <span class=\"serif\">in practice</span>",k:"r",i:[["Personal evangelism","Every member is encouraged to share their testimony, start conversations, and invite people to church."],["Outreach events","Street evangelism, park ministry, and evangelistic meetings that bring the message to the community."],["Community service","Food drives, service projects, and practical help for our neighbors."],["Online","We use our website and social media to share the gospel and invite people to services."],["Follow up","After an outreach, volunteers stay in touch with everyone who showed interest in the gospel or the church."]]}]},
+"m-marriage":{label:"Marriage Committee · Marriage and Family Ministry",title:"Marriages and families <span class=\"serif\">that thrive</span>",
+ mission:"The Marriage and Family Ministry nurtures healthy relationships, strengthens families, and teaches biblical principles of marriage and family life.",
+ intro:["We believe strong, Christ centered marriages are the foundation of healthy families and communities. This ministry offers support, teaching, and counseling to married couples, families, and anyone seeking guidance in their relationships.","Newly married, long married, or raising a growing family, you will find encouragement, learning, and connection here."],
+ facts:[["Led by","Minister Ngem N."],["Who it is for","Couples, parents, and engaged couples"],["Premarital counseling","4 to 8 sessions with a mentor couple"]],
+ blocks:[
+  {e:"Our purpose",h:"What we are <span class=\"serif\">building</span>",k:"c",i:[["Strong marriages","Support and teaching that help couples build Christ centered marriages."],["Equipped families","Teaching, counseling, and activities that help families grow together."],["Prepared couples","Guidance for couples who are considering marriage."],["Healing and restoration","Counseling and resources for marriages and families under strain."],["Biblical parenting","Tools and principles for raising children in the ways of the Lord."],["Healthy homes","A loving and respectful environment for every member of the family."]]},
+  {e:"Programs",h:"How we <span class=\"serif\">help</span>",k:"r",i:[["Premarital counseling","Usually 4 to 8 sessions with a trained counselor or mentor couple. Topics include communication, conflict resolution, finances, intimacy, parenting, and spiritual life."],["Marriage enrichment","Retreats, seminars, and small group studies that deepen intimacy, improve communication, and help couples resolve conflict God’s way."],["Couples mentoring","Older, mature couples walk with younger couples through advice, prayer, and support."],["Parenting support","Teaching on discipline, prayer, family devotions, and the emotional and spiritual growth of children."],["Family events","Marriage retreats, family picnics, and date nights."]]},
+  {e:"The team",h:"Who walks <span class=\"serif\">with you</span>",k:"l",i:["<b>Marriage mentors.</b> Experienced couples who counsel, encourage, and pray with younger or struggling couples.","<b>Premarital counselors.</b> Trained couples who prepare engaged couples for marriage.","<b>Parenting coaches.</b> Parents with experience in biblical child rearing.","<b>Pastoral support.</b> Our pastors give spiritual guidance and prayer, and refer couples to professional Christian counselors when that is needed."]}]},
+"m-finance":{label:"Finance Ministry",title:"Faithful with <span class=\"serif\">every gift</span>",
+ mission:"The Finance Ministry manages the financial resources of the church with transparency, accountability, and stewardship, according to biblical principles.",
+ intro:["Every gift given at GLIC is handled with care. This ministry oversees income, expenses, budgeting, and financial reporting, so that the mission of the church is fully resourced and the church stays financially healthy.","The ministry also works with the pastors to teach biblical stewardship and to encourage a culture of generous giving."],
+ facts:[["Reports to","Pastoral leadership and the church Board"],["Budget","Approved by the Board every year"],["Giving","See the Donations page"]],
+ blocks:[
+  {e:"Our objectives",h:"What we are <span class=\"serif\">accountable for</span>",k:"c",i:[["Accountability","Every transaction is properly recorded, documented, and accounted for."],["Stewardship","Resources are managed responsibly to advance the mission of the church."],["Resourcing ministry","Ministry programs, outreach, and building needs are adequately funded."],["Generosity","We promote a culture of giving in line with biblical teaching on tithes and offerings."],["Integrity","The church operates within legal and ethical standards."]]},
+  {e:"Oversight",h:"How we stay <span class=\"serif\">transparent</span>",k:"l",i:["The church Board approves the annual budget and reviews financial reports regularly.","Regular audits are carried out so the finances of the church remain transparent.","All ministry spending is approved in advance by church leadership."]}]},
+"m-media":{label:"Media Department",title:"Carrying the message <span class=\"serif\">beyond the walls</span>",
+ mission:"The Media Ministry makes sure media and technology serve the mission and vision of the church: audio, video, lighting, social media, and multimedia for services, events, teaching, and outreach.",
+ intro:["What you see on the screens, hear through the speakers, and watch online on Sunday is the work of this team. They arrive early, serve behind the scenes, and stay until the last cable is put away.","If you have skill or interest in sound, cameras, lighting, editing, graphics, or social media, the Media Department will train you and put you to work."],
+ facts:[["Teams","Video, audio and lighting, social media"],["Online","YouTube and Facebook: glicdallas"],["Training","Provided for every team member"]],
+ blocks:[
+  {e:"Our purpose",h:"Why we do <span class=\"serif\">what we do</span>",k:"c",i:[["Enhance worship","Use modern technology to support worship and ministry."],["Communicate the gospel","Reach the congregation and the wider community clearly."],["Go online","Support the mission through online services, content, and social media."],["Support events","Give technical help for services, events, and church activities."],["Create resources","Produce multimedia that deepens spiritual engagement and evangelism."]]},
+  {e:"The teams",h:"Where you can <span class=\"serif\">serve</span>",k:"r",i:[["Video production","Captures and edits live streams, sermon recordings, worship services, and special events. Operates the cameras and the editing software."],["Audio and lighting","Runs the sound system, microphones, and live mixing, and operates the lighting for people in the room and online."],["Social media and website","Keeps the congregation informed and engaged on Facebook, Instagram, YouTube, and the other church platforms."]]}]}
+};
+const MORD=SLUG.filter(x=>MD[x]);
+function renderMin(slug){const d=MD[slug],i=SLUG.indexOf(slug),m=MIN[i],k=MORD.indexOf(slug),pv=MORD[(k-1+MORD.length)%MORD.length],nx=MORD[(k+1)%MORD.length];
+  const body=b=>b.k==='c'?`<div class="mis">${b.i.map(x=>`<div data-r><b>${x[0]}</b><p>${x[1]}</p></div>`).join('')}</div>`:b.k==='r'?`<dl class="rows" data-r>${b.i.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>`:`<ul class="ticks lg" data-r>${b.i.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  $('#mpage').innerHTML=`<div class="mhero mdh${m[4]?'':' noimg'}">${m[4]?`<img src="img/${m[4]}.jpg" alt="">`:''}<div class="wrap"><a class="back" href="#ministries">‹ All ministries</a><div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div><p class="eyebrow">${d.label}</p><h1>${d.title}</h1><p class="l">${d.mission}</p></div></div>
+  <div class="sec"><div class="wrap mgrid"><div class="mmain">${d.intro.map(t=>`<p data-r>${t}</p>`).join('')}</div><aside class="mside" data-r><svg class="ic" viewBox="0 0 38 38">${m[2]}</svg><dl>${d.facts.map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl><a class="btn solid" href="#connect"><span>Get involved</span></a></aside></div></div>
+  ${d.blocks.map((b,j)=>`<div class="sec${j%2?'':' alt'}"><div class="wrap"><p class="eyebrow" data-r>${b.e}</p><h2 data-r>${b.h}</h2>${body(b)}</div></div>`).join('')}
+  <div class="sec${d.blocks.length%2?'':' alt'}"><div class="wrap"><nav class="mnav" aria-label="More ministries"><a href="#${pv}"><small>Previous</small><b>‹ ${MIN[SLUG.indexOf(pv)][0]}</b></a><a href="#ministries" class="mid"><b>All ministries</b></a><a href="#${nx}" class="r"><small>Next</small><b>${MIN[SLUG.indexOf(nx)][0]} ›</b></a></nav></div></div>`;}
+/* announcements deck */
+const ANN=[['Announcements','GLIC 2026'],['Word of the Year 2026','Building Strong Foundations. Ephesians 2:20.'],['November Bible Studies','Topic: Possibility of Falling from Grace, with Chaplain Michael Chi and Lady Olive. Wednesdays at 7:00 PM on Zoom.'],['All Night Prayer','November 27 at 9 PM. Pray, seek, receive.'],['One Silent Night','GLIC Voices presents a Christmas concert. Saturday, December 12 at 6:00 PM.'],['End of Year Annual Thanksgiving','Three Sundays in December: December 6, 13, and 27. Reach out to the church to schedule your thanksgiving.'],['A Special Christmas Service','With GLIC Children. Sunday, December 20.'],['Baby Dedication','Sunday, December 6 at 10 AM at Global Light International Church.'],['We Celebrate and Stand With Each Other','Anniversaries, baby showers, child birth, dedications, bereavement, business launch, thanksgiving, or any special ceremony. Reach out to Pastor Julius in time so your day can be programmed.']];
+let ai=0,at=null;
+$('#stage').insertAdjacentHTML('afterbegin',ANN.map((a,i)=>`<img src="img/ann/s${String(i+1).padStart(2,'0')}.jpg" alt="${a[0]}. ${a[1]}"${i?' loading="lazy"':''}>`).join(''));
+$('#thumbs').innerHTML=ANN.map((a,i)=>`<button type="button" id="th${i}" data-i="${i}" aria-label="Slide ${i+1}: ${a[0]}"><img src="img/ann/s${String(i+1).padStart(2,'0')}.jpg" alt="" loading="lazy"></button>`).join('');
+function ann(n,user){ai=(n+ANN.length)%ANN.length;$$('#stage img').forEach((e,i)=>e.classList.toggle('on',i===ai));$$('#thumbs button').forEach((b,i)=>b.classList.toggle('on',i===ai));
+  $('#anCount').textContent=`Slide ${ai+1} of ${ANN.length}`;$('#anTitle').textContent=ANN[ai][0];$('#anNote').textContent=ANN[ai][1];
+  if(user){const b=$('#th'+ai),t=$('#thumbs');t.scrollTo({left:b.offsetLeft-t.clientWidth/2+75,behavior:reduce?'auto':'smooth'});}
+  clearTimeout(at);if(!reduce)at=setTimeout(()=>{if(current==='announcements'&&!document.hidden&&!$('#lb'))ann(ai+1);else at=setTimeout(()=>ann(ai),2000);},7000);}
+$('#anPrev').addEventListener('click',()=>ann(ai-1,1));$('#anNext').addEventListener('click',()=>ann(ai+1,1));
+$('#thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ann(+b.dataset.i,1);});
+$('#anFull').addEventListener('click',()=>{lbList=ANN.map((a,i)=>{const b=document.createElement('button');b.dataset.src=`img/ann/s${String(i+1).padStart(2,'0')}.jpg`;b.dataset.cap=a[0];b.innerHTML=`<img alt="${a[0]}">`;return b;});lbOpen(ai);});
+/* gallery buckets + lightbox */
+const total=GAL.reduce((n,g)=>n+g[3].length,0);
+$('#gfilter').innerHTML=`<button type="button" id="gf-all" data-b="all" aria-pressed="true">Everything <small>${total}</small></button>`+GAL.map(g=>`<button type="button" id="gf-${g[0]}" data-b="${g[0]}" aria-pressed="false">${g[1]} <small>${g[3].length}</small></button>`).join('');
+$('#buckets').innerHTML=GAL.map(g=>`<section class="bucket" data-b="${g[0]}"><header><h2>${g[1]}</h2><span>${String(g[3].length).padStart(2,'0')} photos</span></header><div class="gal">${g[3].map((f,i)=>`<figure style="--i:${i}"><button type="button" data-src="img/g/${f}.jpg" data-cap="${g[1]}" aria-label="Open photo ${i+1} of ${g[1]}"><img src="img/g/${f}.jpg" alt="${g[2]}" loading="lazy"></button></figure>`).join('')}</div></section>`).join('');
+$('#gfilter').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  $$('#gfilter button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $$('.bucket').forEach(sec=>{const on=b.dataset.b==='all'||sec.dataset.b===b.dataset.b;sec.hidden=!on;sec.classList.remove('pop');if(on){void sec.offsetWidth;sec.classList.add('pop');}});
+  const top=$('#buckets').getBoundingClientRect().top+scrollY-150;if(scrollY>top)scrollTo({top,behavior:reduce?'auto':'smooth'});
+});
+let lbList=[],lbI=0;
+function lbOpen(i){lbI=(i+lbList.length)%lbList.length;const b=lbList[lbI];let lb=$('#lb');
+  if(!lb){lb=document.createElement('div');lb.id='lb';lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-label','Photo viewer');
+    lb.innerHTML='<figure><img alt=""><figcaption></figcaption></figure><button type="button" class="x" aria-label="Close">✕</button><button type="button" class="pv" aria-label="Previous photo">‹</button><button type="button" class="nx" aria-label="Next photo">›</button>';
+    document.body.appendChild(lb);
+    lb.addEventListener('click',e=>{if(e.target.closest('.pv'))lbOpen(lbI-1);else if(e.target.closest('.nx'))lbOpen(lbI+1);else if(e.target.closest('.x')||!e.target.closest('img'))lb.remove();});}
+  const im=lb.querySelector('img');im.style.animation='none';void im.offsetWidth;im.style.animation='';im.src=b.dataset.src;im.alt=b.querySelector('img').alt;
+  lb.querySelector('figcaption').textContent=`${b.dataset.cap} · ${lbI+1} / ${lbList.length}`;}
+$('#buckets').addEventListener('click',e=>{const b=e.target.closest('button[data-src]');if(!b)return;lbList=$$('.bucket:not([hidden]) button[data-src]');lbOpen(lbList.indexOf(b));});
+addEventListener('keydown',e=>{const lb=$('#lb');if(!lb)return;if(e.key==='Escape')lb.remove();if(e.key==='ArrowRight')lbOpen(lbI+1);if(e.key==='ArrowLeft')lbOpen(lbI-1);});
+$('#usoc').innerHTML=SOC.map(s=>`<a href="${s[2]}" target="_blank" rel="noopener" aria-label="${s[0]}"><svg viewBox="0 0 34 34">${s[3]}</svg></a>`).join('');
+$('#fsoc2').innerHTML=$('#usoc').innerHTML;
+$('#fsoc').innerHTML=SOC.map(s=>`<li><a href="${s[2]}" target="_blank" rel="noopener"><svg viewBox="0 0 34 34">${s[3]}</svg><span><b>${s[0]}</b>${s[1]}</span></a></li>`).join('');
+$('#socials').innerHTML=SOC.map(s=>`<a class="soc" data-r href="${s[2]}" target="_blank" rel="noopener"><svg viewBox="0 0 34 34">${s[3]}</svg><div><b>${s[0]}</b><span>${s[1]}</span></div></a>`).join('');
+$('#vids').innerHTML=VID.map(v=>`<a class="vid" data-r href="${v[2]}" target="_blank" rel="noopener"><img src="${v[3]}" alt=""><span class="play"><svg viewBox="0 0 16 16"><path d="M3 1l11 7-11 7z"/></svg></span><span class="tx"><small>${v[0]}</small><b>${v[1]}</b></span></a>`).join('');
+$('#months').innerHTML=MONTHS.map((_,i)=>monthHTML(i+1)).join('');
+$$('#months .month').forEach(m=>m.setAttribute('data-r',''));
+$('#legend').innerHTML=Object.entries(CATS).map(([k,v])=>`<button type="button" id="lg-${k}" data-cat="${k}" aria-pressed="false" style="--c:${v.c}"><i></i>${v.n}</button>`).join('');
+const full=e=>`${new Date(Y,e.m-1,e.s).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}`;
+$('#commList').innerHTML=EV.filter(e=>e.c==='communion').map(e=>`<li>${full(e)}</li>`).join('');
+$('#bapList').innerHTML=EV.filter(e=>e.c==='baptism').map(e=>`<li>${full(e)} (${e.n})</li>`).join('');
+
+/* legend filter */
+let activeCat=null;
+$('#legend').addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  activeCat=activeCat===b.dataset.cat?null:b.dataset.cat;
+  $$('#legend button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.cat===activeCat));
+  $$('.evs li[data-cat]').forEach(li=>li.classList.toggle('dim',!!activeCat&&li.dataset.cat!==activeCat));
+  $$('.days .has').forEach(d=>d.classList.toggle('dim',!!activeCat&&!d.dataset.cats.split(' ').includes(activeCat)));
+});
+
+/* ---------- countdown + up next ---------- */
+const dated=EV.filter(e=>e.s).map(e=>({...e,start:new Date(Y,e.m-1,e.s),end:new Date(Y,e.m-1,(e.e||e.s),23,59,59)}));
+function upcoming(){const now=new Date();return dated.filter(e=>e.end>=now);}
+function paintNext(){
+  const up=upcoming(), nx=up[0];
+  if(!nx){$('#nxTitle').textContent='See you in the new year';$('#nxWhen').textContent='The 2027 calendar is complete.';return null;}
+  $('#nxCat').textContent=CATS[nx.c].n;
+  $('#nxTitle').textContent=nx.t;
+  const f=d=>d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  $('#nxWhen').textContent=(nx.e?`${f(nx.start)} to ${f(nx.end)}`:f(nx.start))+`, ${Y}`+(nx.n?` · ${nx.n}`:'');
+  $('#upnext').innerHTML=up.slice(1,5).map(e=>`<li><div class="d"><small>${MONTHS[e.m-1].slice(0,3)}</small><b>${e.s}</b></div><div><strong>${e.t}</strong><em>${when(e)}</em></div></li>`).join('');
+  return nx;
+}
+let nx=paintNext();
+function tick(){
+  if(!nx)return;
+  let ms=nx.start-new Date();
+  if(ms<0){ if(nx.end<new Date()){nx=paintNext();return;} ms=0; }
+  const s=Math.floor(ms/1000),p=(n)=>String(n).padStart(2,'0');
+  $('#cd').textContent=p(Math.floor(s/86400));$('#ch').textContent=p(Math.floor(s%86400/3600));$('#cm').textContent=p(Math.floor(s%3600/60));$('#cs').textContent=p(s%60);
+}
+tick();setInterval(tick,1000);
+
+/* ---------- router with curtain ---------- */
+const PAGES=['home','about','ministries','military','calendar','voices','gallery','announcements','donations','connect'];
+let io, current=null;
+function reveal(page){
+  if(reduce)return;
+  io&&io.disconnect();
+  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  const vh=innerHeight;
+  page.querySelectorAll('[data-r]').forEach((el,i)=>{
+    el.classList.remove('in');el.classList.add('rv');
+    const r=el.getBoundingClientRect();
+    el.style.setProperty('--d',(r.top<vh?Math.min(i,8)*.07:(i%4)*.08)+'s');
+    io.observe(el);
+  });
+}
+function show(name,first){
+  let page=name;
+  if(MD[name])page='ministry';else if(!PAGES.includes(name)){name='home';page='home';}
+  if(name===current)return;
+  const swap=()=>{
+    current=name;
+    if(page==='ministry')renderMin(name);
+    $$('#bbar a').forEach(a=>a.classList.toggle('on',a.dataset.p===(page==='ministry'?'ministries':name)));
+    if(page==='calendar')setTimeout(calStart,60);
+    $$('.page').forEach(p=>p.classList.toggle('on',p.dataset.page===page));
+    $$('.tabs a').forEach(a=>{const on=a.getAttribute('href')==='#'+(page==='ministry'?'ministries':name);if(!a.dataset.k){a.dataset.k=1;}on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on)a.scrollIntoView({block:'nearest',inline:'center'});});
+    scrollTo(0,0);
+    reveal($(`.page[data-page="${page}"]`));
+    {const lb=$('#lb');lb&&lb.remove();const md=$('#modal');md&&md.remove();}
+  };
+  if(first||reduce){swap();return;}
+  const c=$('#curtain');c.classList.remove('go');void c.offsetWidth;c.classList.add('go');
+  setTimeout(swap,430);
+}
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+/* ---------- card spotlight + tilt ---------- */
+document.addEventListener('pointermove',e=>{
+  const c=e.target.closest&&e.target.closest('.card');if(!c||reduce)return;
+  const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');
+  c.style.transform=`perspective(900px) rotateX(${(.5-y)*6}deg) rotateY(${(x-.5)*7}deg) translateY(-4px)`;
+});
+document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.card');if(c&&!c.contains(e.relatedTarget))c.style.transform='';});
+
+/* ---------- mobile menu ---------- */
+const mbtn=$('#mbtn'),topEl=$('.top');
+function menu(open){if(open)document.documentElement.classList.remove('hdr-off');topEl.classList.toggle('open',open);document.documentElement.classList.toggle('menu-open',open);mbtn.setAttribute('aria-expanded',open);mbtn.setAttribute('aria-label',open?'Close menu':'Open menu');$('#bmore').setAttribute('aria-expanded',open);$('#bmore').classList.toggle('on',open);}
+$('#bmore').addEventListener('click',()=>menu(!topEl.classList.contains('open')));
+$('#bbar').addEventListener('click',e=>{if(e.target.closest('a'))menu(false);});
+mbtn.addEventListener('click',()=>menu(!topEl.classList.contains('open')));
+$('#tabs').addEventListener('click',e=>{if(e.target.closest('a'))menu(false);});
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false);});
+topEl.addEventListener('click',e=>{if(e.target===topEl)menu(false);});
+/* ---------- calendar month strip (phones) ---------- */
+const mj=$('#mjump'),mo=$('#months');
+mj.innerHTML=MONTHS.map((m,i)=>`<button type="button" id="mj${i}" data-i="${i}">${m.slice(0,3)}</button>`).join('');
+function mjOn(i){$$('#mjump button').forEach((b,k)=>b.classList.toggle('on',k===i));const b=$('#mj'+i);mj.scrollTo({left:b.offsetLeft-mj.clientWidth/2+b.offsetWidth/2,behavior:'smooth'});}
+const isRow=()=>getComputedStyle(mo).display==='flex';
+mj.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const el=mo.children[+b.dataset.i];if(isRow())mo.scrollTo({left:el.offsetLeft-(mo.clientWidth-el.offsetWidth)/2,behavior:reduce?'auto':'smooth'});else scrollTo({top:el.getBoundingClientRect().top+scrollY-130,behavior:reduce?'auto':'smooth'});mjOn(+b.dataset.i);});
+let mjT;mo.addEventListener('scroll',()=>{clearTimeout(mjT);mjT=setTimeout(()=>{const c=mo.scrollLeft+mo.clientWidth/2;let best=0,bd=1e9;[...mo.children].forEach((el,i)=>{const d=Math.abs(el.offsetLeft+el.offsetWidth/2-c);if(d<bd){bd=d;best=i;}});mjOn(best);},80);},{passive:true});
+function calStart(){const now=new Date(),nxt=EV.find(e=>e.s&&new Date(Y,e.m-1,(e.e||e.s),23,59)>=now),i=nxt?nxt.m-1:0;mjOn(i);if(isRow()){const el=mo.children[i];mo.scrollTo({left:el.offsetLeft-(mo.clientWidth-el.offsetWidth)/2});}}
+/* ---------- scroll progress + swipe in photo viewer ---------- */
+let lastY=0;const prog=$('#prog');addEventListener('scroll',()=>{topEl.classList.toggle('scrolled',scrollY>50);const y=scrollY,de=document.documentElement;if(y>lastY+8&&y>140&&!topEl.classList.contains('open'))de.classList.add('hdr-off');else if(y<lastY-8||y<80)de.classList.remove('hdr-off');lastY=y;const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${h>0?Math.min(1,scrollY/h):0})`;},{passive:true});
+let tx=null;document.addEventListener('touchstart',e=>{if($('#lb'))tx=e.touches[0].clientX;},{passive:true});
+document.addEventListener('touchend',e=>{if(tx===null||!$('#lb'))return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>48)lbOpen(lbI+(dx<0?1:-1));},{passive:true});
+/* ---------- about index ---------- */
+const chs=$$('.ch');
+$('#aindex').innerHTML=chs.map((c,i)=>`<button type="button" id="ai${i}" data-i="${i}">${c.dataset.ch}</button>`).join('');
+$('#aindex').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const y=chs[+b.dataset.i].getBoundingClientRect().top+scrollY-96;scrollTo({top:y,behavior:reduce?'auto':'smooth'});});
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=chs.indexOf(e.target);$$('#aindex button').forEach((b,k)=>b.classList.toggle('on',k===i));}}),{rootMargin:'-20% 0px -65% 0px'});
+const spy2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const b=$('#ai'+chs.indexOf(e.target)),t=$('#aindex');if(b&&t.scrollWidth>t.clientWidth)t.scrollTo({left:b.offsetLeft-t.clientWidth/2+b.offsetWidth/2,behavior:'smooth'});}}),{rootMargin:'-20% 0px -65% 0px'});chs.forEach(c=>spy2.observe(c));
+chs.forEach(c=>{spy.observe(c);c.setAttribute('data-r','');});
+/* ---------- copy buttons ---------- */
+$$('.copy[data-copy]').forEach(b=>b.addEventListener('click',()=>{
+  const t=b.dataset.copy,label=b.textContent,done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent=label,1600);};
+  const fall=()=>{const el=b.previousElementSibling;el.hidden=false;const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected';setTimeout(()=>b.textContent=label,1600);};
+  try{navigator.clipboard.writeText(t).then(done,fall);}catch(_){fall();}
+}));
+
+show(location.hash.slice(1)||'home',true);
+ann(0);
+
+</script>
+
+</body></html>
